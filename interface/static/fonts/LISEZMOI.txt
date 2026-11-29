@@ -1,0 +1,1 @@
+Les polices IBM Plex (licence SIL Open Font License 1.1) sont téléchargées à la construction de l image Docker par telecharger_polices.py.

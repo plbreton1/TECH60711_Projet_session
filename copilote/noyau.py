@@ -56,6 +56,28 @@ def inventaire_sources(dossier: dict) -> dict:
     return sources
 
 
+def _type_cote(cote: str) -> str:
+    """F (formulaire), P (produit), C (courriel), T (appel), N (note), D (document)."""
+    return "F" if cote.startswith("F:") else "P" if cote.startswith("P:") else cote[:1]
+
+
+def sources_detaillees(dossier: dict) -> dict:
+    """Comme inventaire_sources, avec le type et la provenance de chaque cote.
+
+    Provenance « boss » : l'information vient du dossier BOSS.
+    Provenance « nota_bene » : elle a été ajoutée dans Nota Bene (appel transcrit, courriel collé, note du conseiller).
+    """
+    provenance = {}
+    for cle in ("notes_anterieures", "documents_deposes", "courriels"):
+        for e in dossier.get(cle, []):
+            provenance[e["id"]] = e.get("provenance", "boss")
+    for t in dossier.get("transcriptions", []):
+        for tour in t["tours"]:
+            provenance[tour["id"]] = t.get("provenance", "boss")
+    return {cote: {"texte": texte, "type": _type_cote(cote), "provenance": provenance.get(cote, "boss")}
+            for cote, texte in inventaire_sources(dossier).items()}
+
+
 def source_valide(ident: str, sources: dict) -> bool:
     """Valide si l'identifiant existe, ou s'il désigne un groupe existant (ex. « F:emploi », « T1 »)."""
     if ident in sources:

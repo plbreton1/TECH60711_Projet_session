@@ -1,4 +1,4 @@
-"""Service copilote : API qui génère le brouillon et gère l'approbation."""
+"""Service Nota Bene : lit le dossier, reçoit les ajouts du conseiller, génère le brouillon et gère l'approbation."""
 import json
 import os
 import time
@@ -13,15 +13,15 @@ from pydantic import BaseModel
 
 import boss_adaptateur as boss
 from llm import appeler_llm
-from noyau import ampleur_correction, construire_messages, inventaire_sources, note_en_texte, valider
+from noyau import ampleur_correction, construire_messages, note_en_texte, sources_detaillees, valider
 
 DATA = Path(os.getenv("DATA_DIR", Path(__file__).parent / "data"))
 TRANSCRIPTION_URL = os.getenv("TRANSCRIPTION_URL", "http://localhost:8002")
-for sous in ("brouillons", "corrections", "appels"):
+for sous in ("brouillons", "corrections", "appels", "courriels", "notes"):
     (DATA / sous).mkdir(parents=True, exist_ok=True)
 JOURNAL = DATA / "journal_audit.jsonl"
 
-app = FastAPI(title="Copilote du conseiller hypothécaire")
+app = FastAPI(title="Nota Bene")
 
 
 def journaliser(evenement: str, **details):
@@ -29,16 +29,26 @@ def journaliser(evenement: str, **details):
         f.write(json.dumps({"horodatage": datetime.now().isoformat(timespec="seconds"), "evenement": evenement, **details}, ensure_ascii=False) + "\n")
 
 
-def dossier_complet(dossier_id: str) -> dict:
-    """Dossier lu dans BOSS + appels transcrits par le copilote.
+AJOUTS = {"appels": "transcriptions", "courriels": "courriels", "notes": "notes_anterieures"}
 
-    BOSS ne capte pas les appels : les transcriptions sont des données propres au copilote,
-    conservées de son côté et ajoutées au dossier au moment de l'analyse.
+
+def dossier_complet(dossier_id: str) -> dict:
+    """Dossier lu dans BOSS + informations ajoutées dans Nota Bene.
+
+    BOSS ne capte pas les appels, et le conseiller peut ajouter des courriels et des notes :
+    ces ajouts sont conservés par Nota Bene (provenance « nota_bene ») et fusionnés au dossier.
     """
     dossier = boss.lire_dossier(dossier_id)
-    for f in sorted((DATA / "appels" / dossier_id).glob("*.json")):
-        dossier.setdefault("transcriptions", []).append(json.loads(f.read_text(encoding="utf-8")))
+    for sous, cle in AJOUTS.items():
+        for f in sorted((DATA / sous / dossier_id).glob("*.json"), key=lambda p: p.stat().st_mtime):
+            dossier.setdefault(cle, []).append(json.loads(f.read_text(encoding="utf-8")))
     return dossier
+
+
+def enregistrer_ajout(sous: str, dossier_id: str, element: dict):
+    dossier_ajouts = DATA / sous / dossier_id
+    dossier_ajouts.mkdir(parents=True, exist_ok=True)
+    (dossier_ajouts / f"{element['id']}.json").write_text(json.dumps(element, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 @app.get("/sante")
@@ -58,8 +68,43 @@ def dossier(dossier_id: str):
 
 @app.get("/dossiers/{dossier_id}/sources")
 def sources(dossier_id: str):
-    """Texte de chaque source citable, pour afficher les extraits cités dans l'interface."""
-    return inventaire_sources(dossier_complet(dossier_id))
+    """Chaque cote citable avec son texte, son type et sa provenance (BOSS ou Nota Bene)."""
+    return sources_detaillees(dossier_complet(dossier_id))
+
+
+class Courriel(BaseModel):
+    date: str
+    de: str
+    objet: str
+    corps: str
+
+
+@app.post("/dossiers/{dossier_id}/courriels", status_code=201)
+def ajouter_courriel(dossier_id: str, courriel: Courriel):
+    if not courriel.corps.strip():
+        raise HTTPException(400, "Le courriel est vide.")
+    dossier = dossier_complet(dossier_id)
+    element = {"id": f"C{len(dossier.get('courriels', [])) + 1}", "provenance": "nota_bene", **courriel.model_dump()}
+    enregistrer_ajout("courriels", dossier_id, element)
+    journaliser("courriel_ajoute", dossier_id=dossier_id, cote=element["id"])
+    return element
+
+
+class NoteConseiller(BaseModel):
+    auteur: str
+    texte: str
+
+
+@app.post("/dossiers/{dossier_id}/notes", status_code=201)
+def ajouter_note(dossier_id: str, note: NoteConseiller):
+    if not note.texte.strip():
+        raise HTTPException(400, "La note est vide.")
+    dossier = dossier_complet(dossier_id)
+    element = {"id": f"N{len(dossier.get('notes_anterieures', [])) + 1}", "provenance": "nota_bene",
+               "date": datetime.now().date().isoformat(), **note.model_dump()}
+    enregistrer_ajout("notes", dossier_id, element)
+    journaliser("note_ajoutee", dossier_id=dossier_id, cote=element["id"])
+    return element
 
 
 @app.post("/dossiers/{dossier_id}/appels")
@@ -82,13 +127,12 @@ async def ajouter_appel(dossier_id: str, request: Request, consentement: bool = 
         "date": date or datetime.now().date().isoformat(),
         "type": "appel_client",
         "origine": f"audio transcrit localement (Whisper {resultat['modele']})",
+        "provenance": "nota_bene",
         "consentement_enregistrement": True,
         "tours": [{"id": f"T{numero}-{i:02d}", "debut": s["debut"], "texte": s["texte"]}
                   for i, s in enumerate(resultat["segments"], start=1)],
     }
-    dossier_appels = DATA / "appels" / dossier_id
-    dossier_appels.mkdir(parents=True, exist_ok=True)
-    (dossier_appels / f"T{numero}.json").write_text(json.dumps(transcription, ensure_ascii=False, indent=2), encoding="utf-8")
+    enregistrer_ajout("appels", dossier_id, transcription)
     journaliser("appel_transcrit", dossier_id=dossier_id, transcription=transcription["id"],
                 duree_audio_s=resultat["duree_audio_s"], duree_traitement_s=resultat["duree_traitement_s"])
     return {**transcription, "duree_audio_s": resultat["duree_audio_s"], "duree_traitement_s": resultat["duree_traitement_s"]}
@@ -101,7 +145,7 @@ def generer_brouillon(dossier_id: str):
     try:
         brut = appeler_llm(construire_messages(dossier), dossier)
     except Exception as e:  # erreur de clé, de modèle ou de format
-        raise HTTPException(502, f"Échec de l'appel au LLM : {e}")
+        raise HTTPException(502, f"L'analyse n'a pas abouti : {e}")
     resultat = valider(brut, dossier)
     resultat.update({
         "brouillon_id": uuid.uuid4().hex[:8],

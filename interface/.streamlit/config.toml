@@ -1,12 +1,59 @@
-[theme]
-base = "light"
-primaryColor = "#1F3A5F"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#EEF2F6"
-textColor = "#1B2A3A"
+[server]
+maxUploadSize = 50
+enableStaticServing = true
 
 [client]
 toolbarMode = "minimal"
 
-[server]
-maxUploadSize = 50
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Regular.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Medium.woff2"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-SemiBold.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Regular.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Medium.woff2"
+weight = 500
+style = "normal"
+
+[theme]
+base = "light"
+font = "IBM Plex Sans"
+headingFont = "IBM Plex Sans"
+codeFont = "IBM Plex Mono"
+baseFontSize = 14
+primaryColor = "#17406B"
+backgroundColor = "#F7F5F0"
+secondaryBackgroundColor = "#EEEAE2"
+textColor = "#0B2440"
+linkColor = "#17406B"
+codeBackgroundColor = "#EEEAE2"
+borderColor = "#DED9CF"
+showWidgetBorder = true
+baseRadius = "6px"
+
+[theme.sidebar]
+backgroundColor = "#0B2440"
+secondaryBackgroundColor = "#112F52"
+textColor = "#C9D1DA"
+primaryColor = "#C29545"
+borderColor = "#112F52"

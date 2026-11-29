@@ -1,6 +1,6 @@
-# Copilote du conseiller hypothécaire — prototype
+# Nota Bene — prototype
 
-Prototype du travail de session TECH 60711 (HEC Montréal). Le copilote aide le conseiller à **consolider** un dossier (faits tirés des échanges, informations manquantes, contradictions), puis à le **transmettre** au souscripteur (note-client et résumé avec points d'attention). Le conseiller relit, corrige et approuve ; seule une note approuvée est écrite dans BOSS.
+Prototype du travail de session TECH 60711 (HEC Montréal). Nota Bene aide le conseiller hypothécaire à **consolider** un dossier (faits tirés des échanges, informations manquantes, contradictions), puis à le **transmettre** au souscripteur (note-client et résumé avec points d'attention). Le conseiller relit, corrige et approuve ; seule une note approuvée est écrite dans BOSS.
 
 > Données entièrement synthétiques. BOSS est simulé par une API factice.
 
@@ -19,26 +19,27 @@ Seul prérequis : [Docker Desktop](https://www.docker.com/products/docker-deskto
    ```
 
    La première fois, comptez quelques minutes. C'est prêt quand le terminal affiche `You can now view your Streamlit app`.
-4. Ouvrir http://localhost:8501, choisir le dossier **D-001** et suivre les 4 étapes à l'écran :
-   1. **Ajouter un appel** (facultatif) : cocher le consentement, s'enregistrer 30 secondes en jouant le client, puis transcrire ;
-   2. **Analyser le dossier** ;
-   3. **Consolider** : parcourir les écarts signalés et leurs extraits cités ;
-   4. **Transmettre** : corriger la note, puis l'approuver pour l'écrire dans le faux BOSS.
+4. Ouvrir http://localhost:8501. Choisir le dossier dans la barre latérale (un dossier par client), puis suivre les onglets :
+   1. **01 Ajout** : ajouter ce qui s'est dit hors de BOSS : un appel (cocher le consentement, puis s'enregistrer ou téléverser un fichier), un courriel ou une note ;
+   2. **02 Consultation** : voir toutes les sources du dossier, séparées entre « Dossier BOSS » et « Ajouté dans Nota Bene », chacune avec sa cote (`C1`, `T1-02`…) ;
+   3. **03 Analyse** : lancer l'analyse ;
+   4. **04 Consolidation** : parcourir les écarts relevés, leurs cotes et leurs extraits, et les cocher une fois réglés ;
+   5. **05 Transmission** : corriger le résumé et la note, puis approuver pour écrire la note dans le faux BOSS.
 5. Pour arrêter : `Ctrl + C` dans le terminal, puis `docker compose down`.
 
 À savoir :
-- D-001 est un dossier fictif dans lequel nous avons caché 6 écarts (don des parents non déclaré, changement d'emploi, revenu différent, carte de crédit omise, deux lettres manquantes). En mode `openai`, le copilote devrait les signaler.
+- D-001 est un dossier fictif dans lequel nous avons caché 6 écarts (don des parents non déclaré, changement d'emploi, revenu différent, carte de crédit omise, deux lettres manquantes). En mode `openai`, Nota Bene devrait les relever.
 - La première transcription télécharge le modèle Whisper (quelques centaines de Mo, une seule fois). Un appel de deux minutes se transcrit en environ une minute. Pour aller plus vite : `WHISPER_MODEL=base` dans `.env`.
 - Le fichier `.env` contient votre clé : il ne doit jamais être versionné (il est exclu par `.gitignore`).
 
 ## Comment ça fonctionne
 
-0. (Facultatif) Le conseiller enregistre ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée du copilote.
-1. Le copilote lit le dossier dans le faux BOSS (formulaire, produit, notes, documents, courriels) et y ajoute les appels transcrits.
+0. (Facultatif) Le conseiller enregistre ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée de Nota Bene.
+1. Nota Bene lit le dossier dans le faux BOSS (formulaire, produit, notes, documents, courriels) et y ajoute les appels, courriels et notes ajoutés par le conseiller.
 2. Le LLM produit les signalements, les points d'attention, le résumé et le brouillon de note. Chaque élément cite ses sources.
-3. Le copilote vérifie les sources citées : un élément sans source valide est marqué « non sourcé » (garde-fou contre les informations inventées).
+3. Nota Bene vérifie les sources citées : un élément sans source valide est marqué « non sourcé » (garde-fou contre les informations inventées).
 4. Le conseiller corrige dans l'interface, puis approuve ou rejette.
-5. Si la note est approuvée, elle est écrite dans le faux BOSS. L'ampleur de la correction est enregistrée pour améliorer le copilote.
+5. Si la note est approuvée, elle est écrite dans le faux BOSS. L'ampleur de la correction est enregistrée pour évaluer la qualité des brouillons.
 
 ## Architecture
 
@@ -52,11 +53,11 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 | Dossier | Contenu |
 |---|---|
 | `faux_boss/` | API factice et dossiers synthétiques (`data/dossiers/*.json`) |
-| `copilote/` | Service copilote. `boss_adaptateur.py` est le **seul** module qui connaît BOSS. |
+| `copilote/` | Service principal de Nota Bene (nom technique : copilote). `boss_adaptateur.py` est le **seul** module qui connaît BOSS. |
 | `copilote/noyau.py` | Sources citables, messages au LLM, contrôles, mesures (Python standard) |
 | `copilote/config/` | Gabarit de note, points d'attention et prompt système (provisoires) |
 | `transcription/` | Service Whisper local (faster-whisper, sur le processeur) |
-| `interface/` | Écran du conseiller, en parcours guidé de 4 étapes |
+| `interface/` | Écran du conseiller (Streamlit) : identité visuelle Nota Bene dans `ui.py`, `.streamlit/config.toml` et `static/` |
 | `mesures/` | Écarts cachés dans chaque dossier (`attendus/`) et script de mesure de performance |
 | `tests/` | Tests du cœur, sans réseau ni LLM |
 
