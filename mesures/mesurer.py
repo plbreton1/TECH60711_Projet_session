@@ -1,6 +1,6 @@
-"""Évalue le copilote sur les dossiers synthétiques dont les écarts sont connus.
+"""Mesure la performance du copilote sur les dossiers synthétiques dont les écarts sont connus.
 
-Usage (services lancés) : python evaluation/evaluer.py [--url http://localhost:8000] [--repetitions 3]
+Usage (services lancés) : python mesures/mesurer.py [--url http://localhost:8000] [--repetitions 3]
 Les LLM ne sont pas déterministes : répéter chaque dossier donne une idée de la stabilité.
 """
 import argparse
