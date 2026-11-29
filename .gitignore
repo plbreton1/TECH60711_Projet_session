@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 copilote/data/
 faux_boss/data/notes_ecrites/
-evaluation/resultats.json
+mesures/resultats.json
 
 transcription/modeles/

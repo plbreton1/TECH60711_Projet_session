@@ -4,14 +4,41 @@ Prototype du travail de session TECH 60711 (HEC Montréal). Le copilote aide le 
 
 > Données entièrement synthétiques. BOSS est simulé par une API factice.
 
-## Parcours démontré
+## Essayer le prototype en 5 minutes
+
+Seul prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et démarré.
+
+1. Dans le dossier du projet, copier `.env.example` sous le nom `.env`.
+2. Choisir le mode dans `.env` :
+   - **sans clé** : `LLM_MODE=fictif`. Tout le parcours fonctionne, mais l'analyse renvoie une réponse fixe : elle ne démontre pas l'IA ;
+   - **avec l'IA** : `LLM_MODE=openai`, votre propre clé (https://platform.openai.com/api-keys) dans `OPENAI_API_KEY` et le nom exact d'un modèle (https://platform.openai.com/docs/models) dans `OPENAI_MODEL`.
+3. Lancer, dans un terminal ouvert dans le dossier du projet :
+
+   ```bash
+   docker compose up --build
+   ```
+
+   La première fois, comptez quelques minutes. C'est prêt quand le terminal affiche `You can now view your Streamlit app`.
+4. Ouvrir http://localhost:8501, choisir le dossier **D-001** et suivre les 4 étapes à l'écran :
+   1. **Ajouter un appel** (facultatif) : cocher le consentement, s'enregistrer 30 secondes en jouant le client, puis transcrire ;
+   2. **Analyser le dossier** ;
+   3. **Consolider** : parcourir les écarts signalés et leurs extraits cités ;
+   4. **Transmettre** : corriger la note, puis l'approuver pour l'écrire dans le faux BOSS.
+5. Pour arrêter : `Ctrl + C` dans le terminal, puis `docker compose down`.
+
+À savoir :
+- D-001 est un dossier fictif dans lequel nous avons caché 6 écarts (don des parents non déclaré, changement d'emploi, revenu différent, carte de crédit omise, deux lettres manquantes). En mode `openai`, le copilote devrait les signaler.
+- La première transcription télécharge le modèle Whisper (quelques centaines de Mo, une seule fois). Un appel de deux minutes se transcrit en environ une minute. Pour aller plus vite : `WHISPER_MODEL=base` dans `.env`.
+- Le fichier `.env` contient votre clé : il ne doit jamais être versionné (il est exclu par `.gitignore`).
+
+## Comment ça fonctionne
 
 0. (Facultatif) Le conseiller enregistre ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée du copilote.
 1. Le copilote lit le dossier dans le faux BOSS (formulaire, produit, notes, documents, courriels) et y ajoute les appels transcrits.
 2. Le LLM produit les signalements, les points d'attention, le résumé et le brouillon de note. Chaque élément cite ses sources.
 3. Le copilote vérifie les sources citées : un élément sans source valide est marqué « non sourcé » (garde-fou contre les informations inventées).
 4. Le conseiller corrige dans l'interface, puis approuve ou rejette.
-5. Si la note est approuvée, elle est écrite dans le faux BOSS. L'ampleur de la correction est enregistrée pour l'évaluation.
+5. Si la note est approuvée, elle est écrite dans le faux BOSS. L'ampleur de la correction est enregistrée pour améliorer le copilote.
 
 ## Architecture
 
@@ -26,51 +53,12 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 |---|---|
 | `faux_boss/` | API factice et dossiers synthétiques (`data/dossiers/*.json`) |
 | `copilote/` | Service copilote. `boss_adaptateur.py` est le **seul** module qui connaît BOSS. |
-| `copilote/noyau.py` | Sources citables, messages au LLM, contrôles, évaluation (Python standard) |
+| `copilote/noyau.py` | Sources citables, messages au LLM, contrôles, mesures (Python standard) |
 | `copilote/config/` | Gabarit de note, points d'attention et prompt système (provisoires) |
 | `transcription/` | Service Whisper local (faster-whisper, sur le processeur) |
 | `interface/` | Écran du conseiller, en parcours guidé de 4 étapes |
-| `evaluation/` | Écarts plantés dans chaque dossier (`attendus/`) et script d'évaluation |
+| `mesures/` | Écarts cachés dans chaque dossier (`attendus/`) et script de mesure de performance |
 | `tests/` | Tests du cœur, sans réseau ni LLM |
-
-## Lancer le prototype
-
-Prérequis : Docker Desktop.
-
-1. Copier `.env.example` sous le nom `.env`.
-2. Créer **votre propre** clé sur https://platform.openai.com/api-keys et la mettre dans `OPENAI_API_KEY`.
-3. Indiquer le nom exact du modèle dans `OPENAI_MODEL` (liste : https://platform.openai.com/docs/models).
-4. Lancer :
-
-   ```bash
-   docker compose up --build
-   ```
-
-5. Ouvrir http://localhost:8501.
-
-La première transcription télécharge le modèle Whisper (quelques centaines de Mo, une seule fois, conservé dans `transcription/modeles/`). Sur un ordinateur ordinaire, un appel de deux minutes se transcrit en environ une minute avec le modèle `small`. Pour aller plus vite, mettre `WHISPER_MODEL=base` dans `.env`.
-
-Pour tester sans clé : `LLM_MODE=fictif` dans `.env`. Le copilote renvoie alors une réponse fixe : utile pour vérifier l'installation, mais **ne démontre pas l'IA**.
-
-Le fichier `.env` ne doit jamais être versionné (il est dans `.gitignore`).
-
-## Évaluer
-
-Chaque dossier synthétique contient des écarts plantés volontairement, décrits dans `evaluation/attendus/`. Ces fichiers ne sont jamais envoyés au copilote.
-
-```bash
-python evaluation/evaluer.py --repetitions 3
-```
-
-Le script mesure, pour chaque dossier :
-- le **rappel** des signalements : part des écarts plantés détectés ;
-- la **précision** : part des signalements qui correspondent à un écart planté ;
-- le rappel et la précision des points d'attention ;
-- le nombre d'éléments **non sourcés**, à garder à zéro (l'erreur la plus grave est une information inventée).
-
-Répéter les essais donne une idée de la stabilité : un LLM ne répond pas toujours la même chose.
-
-Tests du cœur : `python -m unittest discover tests`
 
 ## Correspondance avec les requis fonctionnels
 
@@ -98,5 +86,25 @@ Tests du cœur : `python -m unittest discover tests`
 - **Pas d'authentification** (RF-14).
 - **Fournisseur de LLM** : OpenAI pour le prototype, avec des données synthétiques. Le choix pour la production dépend de la Loi 25 et du lieu d'hébergement des données.
 - **Gabarit, points d'attention et prompt provisoires** : à valider par l'équipe et, idéalement, par des souscripteurs.
-- **Peu de dossiers** : les mesures d'évaluation sont indicatives, pas statistiquement solides.
+- **Peu de dossiers** : les mesures de performance sont indicatives, pas statistiquement solides.
 - **Le contrôle des sources vérifie qu'une source existe, pas qu'elle appuie vraiment l'affirmation.** C'est pourquoi la relecture humaine reste obligatoire.
+
+## Comment nous avons obtenu les chiffres du rapport
+
+Cette section n'est pas nécessaire pour essayer le prototype. Elle documente comment nous avons mesuré la performance du copilote.
+
+Chaque dossier synthétique contient des écarts cachés volontairement, décrits dans `mesures/attendus/`. Ces fichiers ne sont jamais envoyés au copilote : ils servent de « bonnes réponses ».
+
+```bash
+python mesures/mesurer.py --repetitions 3
+```
+
+Le script mesure, pour chaque dossier :
+- le **rappel** : part des écarts cachés que le copilote signale ;
+- la **précision** : part des signalements qui correspondent à un vrai écart (les autres sont des fausses alertes) ;
+- le rappel et la précision des points d'attention ;
+- le nombre d'éléments **non sourcés**, à garder à zéro : l'erreur la plus grave est une information inventée.
+
+Chaque dossier est analysé plusieurs fois, parce qu'un LLM ne répond pas toujours la même chose. Les résultats sont enregistrés dans `mesures/resultats.json`.
+
+Tests du cœur, sans réseau ni LLM : `python -m unittest discover tests`
