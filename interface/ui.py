@@ -36,113 +36,103 @@ STATUTS_FAIT = {"nouveau": ("Nouveau", "contexte"), "contradiction": ("Contradic
 
 CSS = f"""
 <style>
+  @font-face {{ font-family: "Lora"; font-weight: 600; font-style: normal;
+                src: url("app/static/fonts/Lora-SemiBold.woff2") format("woff2"); }}
+
   .block-container {{ padding-top: 1.75rem; max-width: 1200px; }}
   [data-testid="stHeader"] {{ background: transparent; }}
+  .mono {{ font-family:"IBM Plex Mono", Consolas, monospace; }}
+  .legende {{ color:{PIERRE[500]}; font-size:13px; line-height:18px; margin:-6px 0 14px; }}
 
-  /* Barre latérale claire */
-  [data-testid="stSidebar"] {{ border-right: 1px solid #E1E7EF; }}
+  /* ===== Barre latérale : bloc de marque marine, puis liste des clients ===== */
+  [data-testid="stSidebar"] {{ border-right: 1px solid #E1E7EF; overflow-x: hidden; }}
+  [data-testid="stSidebarContent"] {{ background: linear-gradient({MARINE_900} 0 9rem, #FFFFFF 9rem); }}
+  [data-testid="stSidebarHeader"] {{ background: {MARINE_900}; }}
+  [data-testid="stSidebarHeader"] button, [data-testid="stSidebarHeader"] svg {{ color: {CREME} !important; }}
+  .marque {{ background: {MARINE_900}; margin: -1.25rem -60px 18px; padding: 6px 60px 34px; }}
+  .marque img {{ width: 172px; display: block; }}
+  .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+                 color:{PIERRE[500]}; margin:4px 0 6px; }}
 
-  /* Panneaux : st.container(border=True, key="panneau-...") */
-  [class*="st-key-panneau"] {{ background: #FFFFFF; border-radius: 14px !important; border-color: #E1E7EF !important;
+  [class*="st-key-liste-clients"] [role="radiogroup"] {{ gap: 2px; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
+      border-left:3px solid transparent; cursor:pointer; transition: background .15s; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label > div:not(:has(p)) {{ display:none !important; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label input {{ display:none; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label:hover {{ background:{MARINE_50}; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label:has(input:checked) {{ background:{MARINE_50}; border-left-color:{OR_FOND_CLAIR}; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] > label p {{ font-weight:600; color:{MARINE_900}; }}
+
+  /* ===== Le dossier : un onglet de chemise posé sur une feuille ===== */
+  .dossier {{ margin: 0 0 18px; }}
+  .onglet {{ display:inline-block; background:{MARINE_900}; color:{CREME}; border-radius:10px 10px 0 0;
+             padding:7px 18px 6px; font-size:12px; letter-spacing:.12em; border-top:2px solid {OR_FOND_FONCE}; }}
+  .onglet .mono {{ font-weight:500; }}
+  .feuille {{ position:relative; overflow:hidden; background:#FBF8F1; border:1px solid #E6DCC6;
+              border-radius:0 14px 14px 14px; padding:22px 26px 16px; box-shadow: 0 1px 2px rgba(11,36,64,.05); }}
+  .toit-filigrane {{ position:absolute; right:-30px; top:-6px; width:300px; opacity:.13; pointer-events:none; }}
+  .f-haut {{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; position:relative; }}
+  .f-identite {{ border-left:3px solid {OR_FOND_CLAIR}; padding-left:14px; }}
+  .f-nom {{ font-family:"Lora", Georgia, serif; font-weight:600; font-size:32px; line-height:38px; color:{MARINE_900}; }}
+  .f-sous {{ color:{PIERRE[500]}; font-size:13px; margin-top:4px; }}
+  .tampon {{ font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:6px 12px;
+             border:2px solid currentColor; outline:1px solid currentColor; outline-offset:2px; border-radius:3px;
+             transform: rotate(-3deg); white-space:nowrap; margin:6px 6px 0 0; background:rgba(255,255,255,.55); }}
+  .registre {{ display:grid; grid-template-columns: repeat(5, 1fr); margin-top:20px; border-top:1px solid #E6DCC6;
+               position:relative; }}
+  .registre > div {{ padding:12px 16px 4px; border-left:1px solid #E6DCC6; }}
+  .registre > div:first-child {{ border-left:none; padding-left:0; }}
+  .registre .lib {{ display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:{PIERRE[500]}; }}
+  .registre .val {{ display:block; font-size:22px; line-height:30px; font-weight:600; color:{MARINE_900};
+                    font-variant-numeric: tabular-nums; }}
+  .f-pied {{ color:{PIERRE[500]}; font-size:12px; margin-top:10px; position:relative; }}
+
+  /* ===== Frise des étapes : chevrons accolés, comme le toit du logo ===== */
+  [class*="st-key-carte-frise"] {{ margin-bottom: 6px; }}
+  .frise-titre {{ font-size:12px; color:{PIERRE[500]}; margin-bottom:2px; }}
+  .frise-titre b {{ color:{MARINE_900}; font-weight:600; }}
+  [class*="st-key-carte-frise"] [data-testid="stHorizontalBlock"] {{ gap: 4px !important; }}
+  [class*="st-key-pas-"] {{ width:100% !important; }}
+  [class*="st-key-pas-"] .stButton, [class*="st-key-pas-"] button {{ width:100%; }}
+  [class*="st-key-pas-"] button {{ min-height:46px; border:none !important; box-shadow:none !important; border-radius:0 !important;
+      padding:0 26px !important; cursor:pointer; transition: filter .15s;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }}
+  [class*="st-key-pas-1-"] button {{ clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+      border-radius: 10px 0 0 10px !important; }}
+  [class*="st-key-pas-5-"] button {{ clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%);
+      border-radius: 0 10px 10px 0 !important; }}
+  [class*="st-key-pas-"] button p {{ font-size:13px; font-weight:500; white-space:nowrap; }}
+  [class*="st-key-pas-"][class*="-fait"] button {{ background:{MARINE_700} !important; }}
+  [class*="st-key-pas-"][class*="-fait"] button p {{ color:{CREME}; }}
+  [class*="st-key-pas-"][class*="-encours"] button {{ background:{OR_FOND_FONCE} !important; }}
+  [class*="st-key-pas-"][class*="-encours"] button p {{ color:{MARINE_900}; font-weight:700; }}
+  [class*="st-key-pas-"][class*="-afaire"] button {{ background:#DCE4EE !important; }}
+  [class*="st-key-pas-"][class*="-afaire"] button p {{ color:{MARINE_700}; }}
+  [class*="st-key-pas-"] button:hover {{ filter: brightness(1.1); }}
+  [class*="st-key-pas-"] button:hover p {{ text-decoration: underline; text-underline-offset: 3px; }}
+
+  /* ===== Panneaux ===== */
+  [class*="st-key-panneau"] {{ background:#FFFFFF; border-radius:14px !important; border-color:#E1E7EF !important;
                                box-shadow: 0 1px 2px rgba(11,36,64,.04), 0 2px 8px rgba(11,36,64,.04); }}
+  [class*="st-key-panneau"] h3 {{ color:{MARINE_900}; }}
   [class*="st-key-panneau-approbation"] {{ border-top: 3px solid {MARINE_700} !important; }}
-  [class*="st-key-carte"] {{ border-radius: 10px !important; border-color: #E7E3DA !important; background:#FFFFFF; }}
-
-  /* Ligne d'écart non sourcé : seul élément avec une bordure de couleur */
+  [class*="st-key-carte-M"] {{ border-radius:10px !important; border-color:#E1E7EF !important; background:#FFFFFF; }}
   [class*="st-key-nonsource"] {{ border-left: 3px solid {ROUGE}; padding-left: 12px; }}
   [class*="st-key-traite"] {{ opacity: .55; }}
 
-  /* Chiffres tabulaires */
-  .montant, .paire .val, .mesure .val {{ font-variant-numeric: tabular-nums; }}
-
-  /* Losanges */
+  /* ===== Petits composants ===== */
   .etq {{ display:inline-block; font-size:11px; font-weight:600; line-height:16px; letter-spacing:.04em;
           text-transform:uppercase; padding:2px 8px; border-radius:6px; vertical-align:middle; white-space:nowrap; }}
-
-  /* En-tête du dossier */
-  .ariane {{ color:{PIERRE[500]}; font-size:12px; margin-bottom:4px; }}
-  .entete {{ display:flex; align-items:center; gap:12px; }}
-  .entete .nom {{ font-size:26px; line-height:32px; font-weight:600; color:{MARINE_900}; letter-spacing:-.01em; }}
-  .sous-titre {{ color:{PIERRE[500]}; font-size:14px; margin:6px 0 8px; }}
-  .cle {{ font-family:"IBM Plex Mono", Consolas, monospace; font-weight:500; color:{MARINE_900};
-          background:{PIERRE[100]}; padding:1px 6px; border-radius:4px; }}
-  .mono {{ font-family:"IBM Plex Mono", Consolas, monospace; }}
-
-  /* Légende sous un titre */
-  .legende {{ color:{PIERRE[500]}; font-size:13px; line-height:18px; margin:-6px 0 14px; }}
-
-  /* Barre latérale : sections et paires libellé / valeur */
-  .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-                 color:{PIERRE[500]}; margin:22px 0 6px; }}
-  .paire {{ display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:4px 0;
-            border-bottom:1px solid #F0EDE7; }}
+  .paire {{ display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:4px 0; border-bottom:1px solid #F0EDE7; }}
   .paire:last-child {{ border-bottom:none; }}
   .paire .lib {{ color:{PIERRE[500]}; }}
-  .paire .val {{ color:{MARINE_900}; font-weight:500; text-align:right; }}
-
-  /* Mesures */
-  .mesure {{ background:#F6F5F2; border-radius:10px; padding:10px 14px; }}
+  .paire .val {{ color:{MARINE_900}; font-weight:500; text-align:right; font-variant-numeric: tabular-nums; }}
+  .mesure {{ background:{MARINE_50}; border-radius:10px; padding:10px 14px; }}
   .mesure .lib {{ display:block; color:{PIERRE[500]}; font-size:12px; }}
-  .mesure .val {{ display:block; font-size:22px; line-height:30px; font-weight:600; color:{MARINE_900}; }}
-
-  /* Frise des étapes : boutons ronds reliés par une ligne */
-  [class*="st-key-pas-"] {{ position: relative; width: 100% !important; }}
-  [class*="st-key-pas-"] .stButton, [class*="st-key-pas-"] button {{ width: 100%; }}
-  [class*="st-key-pas-"] button {{ background: transparent !important; border: none !important; box-shadow: none !important;
-                                   padding: 46px 4px 2px !important; min-height: 0 !important; position: relative; }}
-  [class*="st-key-pas-"] button p {{ font-size: 13px; font-weight: 500; color: {PIERRE[500]}; }}
-  [class*="st-key-pas-"] button:hover p {{ color: {MARINE_700}; }}
-  [class*="st-key-pas-"] button::before {{ position: absolute; top: 2px; left: 50%; transform: translateX(-50%); z-index: 2;
-      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font: 600 14px "IBM Plex Mono", Consolas, monospace; background: #FFFFFF; color: {PIERRE[500]};
-      border: 2px solid {PIERRE[200]}; box-sizing: border-box; }}
-  [class*="st-key-pas-"]:not([class*="-5-"])::after {{ content: ""; position: absolute; top: 20px; height: 2px; z-index: 0;
-      left: calc(50% + 24px); right: calc(-50% - 1rem + 24px); background: {PIERRE[200]}; }}
-  [class*="st-key-pas-"][class*="-fait"]::after {{ background: {MARINE_700} !important; }}
-  [class*="st-key-pas-"][class*="-fait"] button::before {{ background: {MARINE_700}; border-color: {MARINE_700}; color: #FFFFFF; }}
-  [class*="st-key-pas-"][class*="-encours"] button::before {{ background: {MARINE_900}; border-color: {MARINE_900}; color: #FFFFFF;
-      box-shadow: 0 0 0 4px rgba(194,149,69,.35); }}
-  [class*="st-key-pas-"][class*="-encours"] button p {{ color: {MARINE_900}; font-weight: 600; }}
-  /* Bandeau du dossier : la couleur de la marque en haut de page */
-  .bandeau {{ background: {MARINE_900}; border-radius: 14px; padding: 20px 24px 18px; margin: 0 0 16px;
-              border-bottom: 3px solid {OR_FOND_FONCE}; color: {CREME}; }}
-  .b-haut {{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }}
-  .b-ariane {{ color:{PIERRE[300]}; font-size:12px; }}
-  .b-ariane .mono {{ color:#FFFFFF; }}
-  .b-nom {{ font-size:26px; line-height:34px; font-weight:600; color:#FFFFFF; letter-spacing:-.01em; }}
-  .b-sous {{ color:{PIERRE[300]}; font-size:13px; margin-top:2px; }}
-  .b-chiffres {{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }}
-  .b-chiffre {{ flex:1; min-width:130px; background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10);
-                border-radius:10px; padding:8px 12px; }}
-  .b-chiffre .lib {{ display:block; color:{PIERRE[300]}; font-size:12px; }}
-  .b-chiffre .val {{ display:block; color:#FFFFFF; font-size:18px; line-height:26px; font-weight:600; font-variant-numeric: tabular-nums; }}
-
-  /* Liste des clients (barre latérale) : boutons radio présentés en lignes */
-  [class*="st-key-liste-clients"] [role="radiogroup"] {{ gap: 2px; }}
-  [class*="st-key-liste-clients"] label[data-baseweb="radio"] {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
-      border-left:3px solid transparent; cursor:pointer; transition: background .15s; }}
-  [class*="st-key-liste-clients"] label[data-baseweb="radio"] > div:first-child {{ display:none; }}
-  [class*="st-key-liste-clients"] label[data-baseweb="radio"]:hover {{ background:{MARINE_50}; }}
-  [class*="st-key-liste-clients"] label[data-baseweb="radio"]:has(input:checked) {{ background:{MARINE_50};
-      border-left-color:{OR_FOND_CLAIR}; }}
-  [class*="st-key-liste-clients"] label[data-baseweb="radio"] p {{ font-weight:600; color:{MARINE_900}; }}
-
-  /* Carte de la frise : les étapes se lisent comme des boutons */
-  [class*="st-key-carte-frise"] {{ background:#FFFFFF; border:1px solid #E1E7EF; border-radius:14px; padding:12px 16px 6px; }}
-  .frise-titre {{ font-size:12px; font-weight:600; color:{MARINE_900}; text-transform:uppercase; letter-spacing:.06em; }}
-  .frise-titre span {{ text-transform:none; letter-spacing:0; font-weight:400; color:{PIERRE[500]}; }}
-  [class*="st-key-pas-"] button {{ cursor:pointer; border-radius:10px !important; transition: background .15s; }}
-  [class*="st-key-pas-"] button:hover {{ background:{MARINE_50} !important; }}
-  [class*="st-key-pas-"] button:hover::before {{ border-color:{MARINE_700}; }}
-  [class*="st-key-pas-"] button:hover p {{ text-decoration: underline; text-underline-offset: 3px; }}
-  [class*="st-key-pas-"][class*="-afaire"] button::before {{ background:{MARINE_50}; border-color:#C5D3E3; color:{MARINE_700}; }}
-
-  /* Titres de panneau en marine, onglets et mesures teintés */
-  [class*="st-key-panneau"] h3 {{ color:{MARINE_900}; }}
-  .mesure {{ background:{MARINE_50} !important; }}
+  .mesure .val {{ display:block; font-size:22px; line-height:30px; font-weight:600; color:{MARINE_900};
+                  font-variant-numeric: tabular-nums; }}
 </style>
 """
-
 
 def appliquer_style():
     st.markdown(CSS, unsafe_allow_html=True)
@@ -204,13 +194,6 @@ def heure_qc(moment=None):
     return f"{moment.day} {mois[moment.month - 1]} {moment.year}, {moment.hour} h {moment.minute:02d}"
 
 
-def css_frise(etapes):
-    """Numéro (ou crochet) dans le rond de chaque étape de la frise. etapes : liste de (rang, etat)."""
-    regles = [f'.st-key-pas-{rang}-{etat} button::before {{ content: "{"✓" if etat == "fait" else rang}"; }}'
-              for rang, etat in etapes]
-    st.markdown("<style>" + "\n".join(regles) + "</style>", unsafe_allow_html=True)
-
-
 def date_courte(iso):
     """« 2026-11-29T19:12 » -> « 29 nov. » (ou « 29 nov. 2025 » si ce n'est pas l'année en cours)."""
     try:
@@ -226,3 +209,12 @@ def pastille_statut(statut):
     """Statut du dossier dans la liste, en couleur (Markdown de Streamlit)."""
     couleur = {"Note approuvée": "green", "Analysé": "blue", "Brouillon rejeté": "gray"}.get(statut, "orange")
     return f":{couleur}[{statut}]"
+
+
+TOIT_SVG = ('<svg class="toit-filigrane" viewBox="8 9 32 11.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+            '<path d="M8.0,20.0 L24.0,9.5 L40.0,20.0 L24.0,13.9 Z" fill="#A87C32"/></svg>')
+COULEURS_TAMPON = {"succes": "#1E6B3A", "contexte": "#1F4E85", "neutre": "#5A6573", "manquant": "#8A5300"}
+
+
+def tampon(texte, style="neutre"):
+    return f'<div class="tampon" style="color:{COULEURS_TAMPON.get(style, "#5A6573")}">{html.escape(texte)}</div>'

@@ -1,7 +1,7 @@
-"""Télécharge les polices IBM Plex (licence SIL OFL) à la construction de l'image Docker.
+"""Télécharge les polices IBM Plex et Lora (licence SIL OFL) à la construction de l'image Docker.
 
 Elles sont servies localement par l'application. Si le téléchargement échoue (pas de réseau),
-l'interface utilise les polices de secours (Arial, Consolas) : rien ne bloque.
+l'interface utilise les polices de secours (Arial, Consolas, Georgia) : rien ne bloque.
 """
 import pathlib
 import urllib.request
@@ -13,6 +13,7 @@ POLICES = {
     "IBMPlexSans-SemiBold": ("ibm-plex-sans", 600),
     "IBMPlexMono-Regular": ("ibm-plex-mono", 400),
     "IBMPlexMono-Medium": ("ibm-plex-mono", 500),
+    "Lora-SemiBold": ("lora", 600),
 }
 dossier = pathlib.Path(__file__).parent / "static" / "fonts"
 dossier.mkdir(parents=True, exist_ok=True)

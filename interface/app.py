@@ -69,7 +69,8 @@ sante = sante or {"mode_llm": "inconnu"}
 par_id = {d["id"]: d for d in dossiers}
 
 with st.sidebar:
-    st.markdown('<img src="app/static/nota-bene-logo-horizontal-fonce.svg" height="36" alt="Nota Bene">', unsafe_allow_html=True)
+    st.markdown('<div class="marque"><img src="app/static/nota-bene-logo-principal-clair.svg" alt="Nota Bene"></div>',
+                unsafe_allow_html=True)
     st.markdown(f'<div class="rail-titre">Dossiers clients · {len(dossiers)}</div>', unsafe_allow_html=True)
     recherche = st.text_input("Rechercher un dossier", placeholder="Rechercher un nom ou un numéro",
                               label_visibility="collapsed", icon=":material/search:")
@@ -114,15 +115,15 @@ releve, _ = api("GET", f"/dossiers/{dossier_id}/courriels/releve")
 # ---------- Bandeau du dossier ----------
 
 if decision and decision["approuve"]:
-    statut = ui.etiquette("Note approuvée", "succes")
+    statut = ui.tampon("Note approuvée", "succes")
 elif decision:
-    statut = ui.etiquette("Brouillon rejeté", "neutre")
+    statut = ui.tampon("Brouillon rejeté", "neutre")
 elif not res:
-    statut = ui.etiquette("À analyser", "neutre")
+    statut = ui.tampon("À analyser", "neutre")
 elif nb_ecarts and nb_traites == nb_ecarts:
-    statut = ui.etiquette("Prêt à transmettre", "contexte")
+    statut = ui.tampon("Prêt à transmettre", "contexte")
 else:
-    statut = ui.etiquette("En consolidation", "contexte")
+    statut = ui.tampon("En consolidation", "contexte")
 
 
 def nb_type(type_):
@@ -140,14 +141,18 @@ chiffres = [
 ]
 sources_txt = " · ".join([ui.pluriel(nb_type("C"), "courriel"), ui.pluriel(nb_type("T"), "appel"),
                           ui.pluriel(nb_type("D"), "document"), ui.pluriel(nb_type("N"), "note")])
+adresse = f.get("propriete", {}).get("adresse", "")
 st.markdown(
-    '<div class="bandeau">'
-    f'<div class="b-haut"><div><div class="b-ariane">Dossier <span class="mono">{dossier_id}</span> · {f.get("propriete", {}).get("adresse", "")}</div>'
-    f'<div class="b-nom">{f["emprunteur"]["nom"]}</div>'
-    f'<div class="b-sous">{prod["type"]} · {prod["terme"]} · amortissement {prod.get("amortissement_ans", "—")} ans · {sources_txt}</div></div>'
-    f'<div>{statut}</div></div>'
-    '<div class="b-chiffres">' + "".join(f'<div class="b-chiffre"><span class="lib">{lib}</span><span class="val">{val}</span></div>'
-                                         for lib, val in chiffres) + '</div></div>',
+    '<div class="dossier">'
+    f'<div class="onglet">DOSSIER <span class="mono">{dossier_id}</span></div>'
+    '<div class="feuille">' + ui.TOIT_SVG +
+    f'<div class="f-haut"><div class="f-identite"><div class="f-nom">{f["emprunteur"]["nom"]}</div>'
+    f'<div class="f-sous">{adresse} · {prod["type"]} · {prod["terme"]} · amortissement {prod.get("amortissement_ans", "—")} ans</div></div>'
+    f'{statut}</div>'
+    '<div class="registre">' + "".join(f'<div><span class="lib">{lib}</span><span class="val">{val}</span></div>'
+                                       for lib, val in chiffres) + '</div>'
+    f'<div class="f-pied">Sources au dossier : {sources_txt}</div>'
+    '</div></div>',
     unsafe_allow_html=True)
 
 # ---------- Frise des étapes (cliquable) ----------
@@ -163,14 +168,17 @@ faits = {
 }
 etats = [(rang, "encours" if cle == vue else "fait" if faits[cle] else "afaire")
          for rang, (cle, _) in enumerate(ETAPES, start=1)]
-ui.css_frise(etats)
+rang_actuel = next(rang for rang, (cle, _) in enumerate(ETAPES, start=1) if cle == vue)
+nb_faites = sum(faits.values())
 with st.container(key="carte-frise"):
-    st.markdown('<div class="frise-titre">Étapes du dossier <span>· cliquez sur une étape pour y aller</span></div>',
+    st.markdown(f'<div class="frise-titre"><b>Étape {rang_actuel} sur 5 · {dict(ETAPES)[vue]}</b> · '
+                f'{ui.pluriel(nb_faites, "étape terminée", "étapes terminées")} · cliquez sur une étape pour y aller</div>',
                 unsafe_allow_html=True)
     colonnes = st.columns(5)
     for (rang, etat_), (cle, nom), colonne in zip(etats, ETAPES, colonnes):
         with colonne:
-            if st.button(nom, key=f"pas-{rang}-{etat_}", help=f"Aller à l'étape {rang} : {nom}"):
+            etiquette_pas = f"✓  {nom}" if etat_ == "fait" else f"{rang}  {nom}"
+            if st.button(etiquette_pas, key=f"pas-{rang}-{etat_}", help=f"Aller à l'étape {rang} : {nom}"):
                 aller_a(cle)
 
 if etat("message"):
