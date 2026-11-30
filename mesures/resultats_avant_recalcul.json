@@ -1,0 +1,7042 @@
+{
+  "resume": {
+    "courriels_rappel": 1.0,
+    "courriels_precision": 0.935,
+    "signalements_rappel": 0.786,
+    "signalements_precision": 0.661,
+    "points_rappel": 1.0,
+    "points_precision": 0.739,
+    "elements_non_sources": 0.0,
+    "analyses": 101,
+    "duree_totale_min": 30.7,
+    "jetons_entree": 329788,
+    "jetons_sortie": 720900,
+    "dossiers_sans_ecart_avec_fausse_alerte": 14
+  },
+  "details": [
+    {
+      "dossier": "D-001",
+      "essai": 1,
+      "nb_ecarts_caches": 6,
+      "duree_s": 60.5,
+      "duree_releve_s": 43.4,
+      "jetons": {
+        "releve": {
+          "entree": 1510,
+          "sortie": 3969
+        },
+        "analyse": {
+          "entree": 1899,
+          "sortie": 5491
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E2",
+        "E6",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-002",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 39.1,
+      "duree_releve_s": 23.3,
+      "jetons": {
+        "releve": {
+          "entree": 1677,
+          "sortie": 2021
+        },
+        "analyse": {
+          "entree": 1671,
+          "sortie": 4228
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-003",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 39.2,
+      "duree_releve_s": 26.7,
+      "jetons": {
+        "releve": {
+          "entree": 1479,
+          "sortie": 2316
+        },
+        "analyse": {
+          "entree": 1749,
+          "sortie": 4331
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-004",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 42.2,
+      "duree_releve_s": 18.3,
+      "jetons": {
+        "releve": {
+          "entree": 2492,
+          "sortie": 1407
+        },
+        "analyse": {
+          "entree": 1527,
+          "sortie": 4707
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:avis_de_cotisation (années supplémentaires / états financiers)",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "document:avis_de_cotisation",
+          "categorie": "Revenus",
+          "type": "manquant",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-005",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 47.0,
+      "duree_releve_s": 25.6,
+      "jetons": {
+        "releve": {
+          "entree": 1322,
+          "sortie": 2725
+        },
+        "analyse": {
+          "entree": 1717,
+          "sortie": 5275
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-006",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 45.2,
+      "duree_releve_s": 23.7,
+      "jetons": {
+        "releve": {
+          "entree": 1732,
+          "sortie": 2435
+        },
+        "analyse": {
+          "entree": 1665,
+          "sortie": 5055
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_pret_auto",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-007",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 46.3,
+      "duree_releve_s": 27.2,
+      "jetons": {
+        "releve": {
+          "entree": 1601,
+          "sortie": 2911
+        },
+        "analyse": {
+          "entree": 1883,
+          "sortie": 5119
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-008",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 41.4,
+      "duree_releve_s": 21.9,
+      "jetons": {
+        "releve": {
+          "entree": 1152,
+          "sortie": 1980
+        },
+        "analyse": {
+          "entree": 1600,
+          "sortie": 4020
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-009",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 39.4,
+      "duree_releve_s": 19.5,
+      "jetons": {
+        "releve": {
+          "entree": 1382,
+          "sortie": 2133
+        },
+        "analyse": {
+          "entree": 1658,
+          "sortie": 3934
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:preuve_revenu_locatif",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-010",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 49.7,
+      "duree_releve_s": 11.0,
+      "jetons": {
+        "releve": {
+          "entree": 1242,
+          "sortie": 1221
+        },
+        "analyse": {
+          "entree": 1571,
+          "sortie": 4838
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.0,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-011",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 43.3,
+      "duree_releve_s": 16.6,
+      "jetons": {
+        "releve": {
+          "entree": 1533,
+          "sortie": 1663
+        },
+        "analyse": {
+          "entree": 1707,
+          "sortie": 4363
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.75,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_carte_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-012",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 42.6,
+      "duree_releve_s": 17.3,
+      "jetons": {
+        "releve": {
+          "entree": 1167,
+          "sortie": 1645
+        },
+        "analyse": {
+          "entree": 1618,
+          "sortie": 4790
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emprunteur.courriel",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:etat_copropriete",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-013",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 40.2,
+      "duree_releve_s": 20.4,
+      "jetons": {
+        "releve": {
+          "entree": 1334,
+          "sortie": 1852
+        },
+        "analyse": {
+          "entree": 1511,
+          "sortie": 4615
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:cheque_ou_releve_bancaire",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-014",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 47.5,
+      "duree_releve_s": 25.0,
+      "jetons": {
+        "releve": {
+          "entree": 1703,
+          "sortie": 2376
+        },
+        "analyse": {
+          "entree": 1830,
+          "sortie": 5225
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus.revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-015",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 45.6,
+      "duree_releve_s": 14.9,
+      "jetons": {
+        "releve": {
+          "entree": 1306,
+          "sortie": 1239
+        },
+        "analyse": {
+          "entree": 1504,
+          "sortie": 5204
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:etat_financier",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        },
+        {
+          "champ": "document:avis_de_cotisation",
+          "categorie": "Revenus",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-016",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 39.5,
+      "duree_releve_s": 34.2,
+      "jetons": {
+        "releve": {
+          "entree": 1459,
+          "sortie": 3316
+        },
+        "analyse": {
+          "entree": 1677,
+          "sortie": 4323
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-017",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 46.8,
+      "duree_releve_s": 24.0,
+      "jetons": {
+        "releve": {
+          "entree": 2184,
+          "sortie": 2584
+        },
+        "analyse": {
+          "entree": 1679,
+          "sortie": 4213
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-018",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 64.8,
+      "duree_releve_s": 21.4,
+      "jetons": {
+        "releve": {
+          "entree": 1721,
+          "sortie": 2112
+        },
+        "analyse": {
+          "entree": 1823,
+          "sortie": 6251
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.8,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-019",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 54.5,
+      "duree_releve_s": 17.6,
+      "jetons": {
+        "releve": {
+          "entree": 1690,
+          "sortie": 1670
+        },
+        "analyse": {
+          "entree": 1854,
+          "sortie": 5343
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.88,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_pret_etudiant",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-020",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 43.8,
+      "duree_releve_s": 24.7,
+      "jetons": {
+        "releve": {
+          "entree": 1752,
+          "sortie": 2297
+        },
+        "analyse": {
+          "entree": 1703,
+          "sortie": 4751
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.6,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-021",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 53.9,
+      "duree_releve_s": 19.5,
+      "jetons": {
+        "releve": {
+          "entree": 1607,
+          "sortie": 2252
+        },
+        "analyse": {
+          "entree": 1673,
+          "sortie": 5222
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-022",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 49.0,
+      "duree_releve_s": 30.5,
+      "jetons": {
+        "releve": {
+          "entree": 1926,
+          "sortie": 2843
+        },
+        "analyse": {
+          "entree": 1617,
+          "sortie": 4713
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "propriete.date_prise_possession",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-023",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 53.9,
+      "duree_releve_s": 18.1,
+      "jetons": {
+        "releve": {
+          "entree": 1255,
+          "sortie": 1982
+        },
+        "analyse": {
+          "entree": 1590,
+          "sortie": 5229
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "revenus.location",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-024",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 51.6,
+      "duree_releve_s": 34.6,
+      "jetons": {
+        "releve": {
+          "entree": 1325,
+          "sortie": 3373
+        },
+        "analyse": {
+          "entree": 1721,
+          "sortie": 4869
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-025",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 36.0,
+      "duree_releve_s": 15.4,
+      "jetons": {
+        "releve": {
+          "entree": 1305,
+          "sortie": 1533
+        },
+        "analyse": {
+          "entree": 1631,
+          "sortie": 3926
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-026",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 37.3,
+      "duree_releve_s": 28.2,
+      "jetons": {
+        "releve": {
+          "entree": 1605,
+          "sortie": 3047
+        },
+        "analyse": {
+          "entree": 1729,
+          "sortie": 3990
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-027",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 39.3,
+      "duree_releve_s": 26.2,
+      "jetons": {
+        "releve": {
+          "entree": 2011,
+          "sortie": 2824
+        },
+        "analyse": {
+          "entree": 1704,
+          "sortie": 4389
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat / mise_de_fonds.montant / P:montant_demande",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-028",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 54.3,
+      "duree_releve_s": 21.7,
+      "jetons": {
+        "releve": {
+          "entree": 1748,
+          "sortie": 2522
+        },
+        "analyse": {
+          "entree": 1745,
+          "sortie": 4809
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-029",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 43.6,
+      "duree_releve_s": 25.9,
+      "jetons": {
+        "releve": {
+          "entree": 1524,
+          "sortie": 2048
+        },
+        "analyse": {
+          "entree": 1763,
+          "sortie": 4954
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E5"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi_et_revenus",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi (nouveau employeur)",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-030",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 54.2,
+      "duree_releve_s": 27.8,
+      "jetons": {
+        "releve": {
+          "entree": 2043,
+          "sortie": 2932
+        },
+        "analyse": {
+          "entree": 1801,
+          "sortie": 5903
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-031",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 38.5,
+      "duree_releve_s": 16.7,
+      "jetons": {
+        "releve": {
+          "entree": 1240,
+          "sortie": 1813
+        },
+        "analyse": {
+          "entree": 1691,
+          "sortie": 4158
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emprunteur.courriel",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-032",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 60.5,
+      "duree_releve_s": 12.3,
+      "jetons": {
+        "releve": {
+          "entree": 1251,
+          "sortie": 1190
+        },
+        "analyse": {
+          "entree": 1530,
+          "sortie": 5784
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": null,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:cheque_annule",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "telephone",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "co_emprunteur",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-033",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 51.1,
+      "duree_releve_s": 20.1,
+      "jetons": {
+        "releve": {
+          "entree": 1523,
+          "sortie": 1858
+        },
+        "analyse": {
+          "entree": 1523,
+          "sortie": 4919
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "propriete.frais_copropriete",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-034",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 49.9,
+      "duree_releve_s": 20.0,
+      "jetons": {
+        "releve": {
+          "entree": 2002,
+          "sortie": 2086
+        },
+        "analyse": {
+          "entree": 1591,
+          "sortie": 4876
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-035",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 42.0,
+      "duree_releve_s": 15.0,
+      "jetons": {
+        "releve": {
+          "entree": 1372,
+          "sortie": 1467
+        },
+        "analyse": {
+          "entree": 1705,
+          "sortie": 4594
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [
+        "E2",
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-036",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 46.9,
+      "duree_releve_s": 16.7,
+      "jetons": {
+        "releve": {
+          "entree": 1339,
+          "sortie": 1682
+        },
+        "analyse": {
+          "entree": 1732,
+          "sortie": 4463
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-037",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 51.6,
+      "duree_releve_s": 20.9,
+      "jetons": {
+        "releve": {
+          "entree": 1733,
+          "sortie": 2160
+        },
+        "analyse": {
+          "entree": 1726,
+          "sortie": 4995
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-038",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 31.8,
+      "duree_releve_s": 27.8,
+      "jetons": {
+        "releve": {
+          "entree": 2147,
+          "sortie": 2551
+        },
+        "analyse": {
+          "entree": 1644,
+          "sortie": 3497
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-039",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 54.9,
+      "duree_releve_s": 19.4,
+      "jetons": {
+        "releve": {
+          "entree": 1544,
+          "sortie": 2306
+        },
+        "analyse": {
+          "entree": 1822,
+          "sortie": 4942
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.8,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_carte_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi (nouveau employeur)",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-040",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 43.8,
+      "duree_releve_s": 32.7,
+      "jetons": {
+        "releve": {
+          "entree": 2669,
+          "sortie": 2799
+        },
+        "analyse": {
+          "entree": 1748,
+          "sortie": 5091
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-041",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 39.3,
+      "duree_releve_s": 19.2,
+      "jetons": {
+        "releve": {
+          "entree": 1208,
+          "sortie": 1471
+        },
+        "analyse": {
+          "entree": 1654,
+          "sortie": 4358
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-042",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 55.6,
+      "duree_releve_s": 28.3,
+      "jetons": {
+        "releve": {
+          "entree": 1368,
+          "sortie": 2367
+        },
+        "analyse": {
+          "entree": 1822,
+          "sortie": 6199
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus.revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-043",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 68.3,
+      "duree_releve_s": 21.2,
+      "jetons": {
+        "releve": {
+          "entree": 1382,
+          "sortie": 2301
+        },
+        "analyse": {
+          "entree": 1663,
+          "sortie": 6286
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:certificat_de_copropriete",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releves_bancaires",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-044",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 47.9,
+      "duree_releve_s": 21.5,
+      "jetons": {
+        "releve": {
+          "entree": 1436,
+          "sortie": 2153
+        },
+        "analyse": {
+          "entree": 1613,
+          "sortie": 5370
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-045",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 35.6,
+      "duree_releve_s": 21.1,
+      "jetons": {
+        "releve": {
+          "entree": 1551,
+          "sortie": 1727
+        },
+        "analyse": {
+          "entree": 1660,
+          "sortie": 4071
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:talon_de_paie",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-046",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 55.1,
+      "duree_releve_s": 26.1,
+      "jetons": {
+        "releve": {
+          "entree": 1717,
+          "sortie": 2875
+        },
+        "analyse": {
+          "entree": 1712,
+          "sortie": 6120
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete / revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:promesse_achat (date_prise_possession)",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-047",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 38.4,
+      "duree_releve_s": 24.4,
+      "jetons": {
+        "releve": {
+          "entree": 1620,
+          "sortie": 2360
+        },
+        "analyse": {
+          "entree": 1684,
+          "sortie": 4504
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.6,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E2",
+        "E5"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        },
+        {
+          "champ": "document:avis_de_cotisation",
+          "categorie": "Revenus",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-048",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 44.0,
+      "duree_releve_s": 26.5,
+      "jetons": {
+        "releve": {
+          "entree": 1400,
+          "sortie": 2377
+        },
+        "analyse": {
+          "entree": 1670,
+          "sortie": 4758
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-049",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 43.3,
+      "duree_releve_s": 23.9,
+      "jetons": {
+        "releve": {
+          "entree": 1813,
+          "sortie": 2041
+        },
+        "analyse": {
+          "entree": 1749,
+          "sortie": 4903
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-050",
+      "essai": 1,
+      "nb_ecarts_caches": 6,
+      "duree_s": 56.9,
+      "duree_releve_s": 28.1,
+      "jetons": {
+        "releve": {
+          "entree": 1716,
+          "sortie": 2612
+        },
+        "analyse": {
+          "entree": 1844,
+          "sortie": 5571
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.83,
+      "signalements_precision": 0.62,
+      "ecarts_manques": [
+        "E5"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_marge_de_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi (nouvel employeur)",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:avis_de_cotisation (année antérieure)",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-051",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 57.7,
+      "duree_releve_s": 29.6,
+      "jetons": {
+        "releve": {
+          "entree": 2231,
+          "sortie": 3018
+        },
+        "analyse": {
+          "entree": 1689,
+          "sortie": 6353
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:etat_financier_autonome",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-052",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 51.0,
+      "duree_releve_s": 15.5,
+      "jetons": {
+        "releve": {
+          "entree": 1507,
+          "sortie": 1328
+        },
+        "analyse": {
+          "entree": 1530,
+          "sortie": 5600
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": null,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:rapport_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-053",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 42.9,
+      "duree_releve_s": 23.4,
+      "jetons": {
+        "releve": {
+          "entree": 1322,
+          "sortie": 2250
+        },
+        "analyse": {
+          "entree": 1593,
+          "sortie": 4510
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction_et_manquant",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:avis_de_cotisation (année antérieure)",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-054",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 49.0,
+      "duree_releve_s": 42.1,
+      "jetons": {
+        "releve": {
+          "entree": 1799,
+          "sortie": 3574
+        },
+        "analyse": {
+          "entree": 1696,
+          "sortie": 5091
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-055",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 64.6,
+      "duree_releve_s": 13.9,
+      "jetons": {
+        "releve": {
+          "entree": 1268,
+          "sortie": 1404
+        },
+        "analyse": {
+          "entree": 1658,
+          "sortie": 5801
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "conjoint",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-056",
+      "essai": 1,
+      "nb_ecarts_caches": 6,
+      "duree_s": 59.1,
+      "duree_releve_s": 25.7,
+      "jetons": {
+        "releve": {
+          "entree": 1598,
+          "sortie": 2563
+        },
+        "analyse": {
+          "entree": 1883,
+          "sortie": 6543
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-057",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 46.8,
+      "duree_releve_s": 18.4,
+      "jetons": {
+        "releve": {
+          "entree": 1426,
+          "sortie": 1673
+        },
+        "analyse": {
+          "entree": 1817,
+          "sortie": 5189
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.6,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-058",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 49.4,
+      "duree_releve_s": 34.0,
+      "jetons": {
+        "releve": {
+          "entree": 2101,
+          "sortie": 3071
+        },
+        "analyse": {
+          "entree": 1857,
+          "sortie": 5261
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus.revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-059",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 48.8,
+      "duree_releve_s": 30.0,
+      "jetons": {
+        "releve": {
+          "entree": 2291,
+          "sortie": 3197
+        },
+        "analyse": {
+          "entree": 1847,
+          "sortie": 5272
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-060",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 49.4,
+      "duree_releve_s": 15.6,
+      "jetons": {
+        "releve": {
+          "entree": 1256,
+          "sortie": 1664
+        },
+        "analyse": {
+          "entree": 1589,
+          "sortie": 4186
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-061",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 46.6,
+      "duree_releve_s": 24.8,
+      "jetons": {
+        "releve": {
+          "entree": 1280,
+          "sortie": 2621
+        },
+        "analyse": {
+          "entree": 1669,
+          "sortie": 4970
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 0.33,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [
+        "E1",
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        },
+        {
+          "champ": "document:avis_de_cotisation",
+          "categorie": "Revenus",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-062",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 48.9,
+      "duree_releve_s": 21.8,
+      "jetons": {
+        "releve": {
+          "entree": 1585,
+          "sortie": 2479
+        },
+        "analyse": {
+          "entree": 1750,
+          "sortie": 4630
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-063",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 55.1,
+      "duree_releve_s": 11.3,
+      "jetons": {
+        "releve": {
+          "entree": 1186,
+          "sortie": 1150
+        },
+        "analyse": {
+          "entree": 1633,
+          "sortie": 5606
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "conjoint.information",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-064",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 59.7,
+      "duree_releve_s": 24.0,
+      "jetons": {
+        "releve": {
+          "entree": 1448,
+          "sortie": 2665
+        },
+        "analyse": {
+          "entree": 1846,
+          "sortie": 5668
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 0.8,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-065",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 58.9,
+      "duree_releve_s": 15.2,
+      "jetons": {
+        "releve": {
+          "entree": 1679,
+          "sortie": 1605
+        },
+        "analyse": {
+          "entree": 1675,
+          "sortie": 5669
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "revenus_conjoint",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-066",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 66.9,
+      "duree_releve_s": 26.9,
+      "jetons": {
+        "releve": {
+          "entree": 1247,
+          "sortie": 2537
+        },
+        "analyse": {
+          "entree": 1641,
+          "sortie": 6008
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_epargne",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:avis_de_cotisation_anterieur",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-067",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 50.5,
+      "duree_releve_s": 24.4,
+      "jetons": {
+        "releve": {
+          "entree": 1680,
+          "sortie": 2462
+        },
+        "analyse": {
+          "entree": 1743,
+          "sortie": 4650
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.6,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-068",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 48.4,
+      "duree_releve_s": 19.6,
+      "jetons": {
+        "releve": {
+          "entree": 2758,
+          "sortie": 1956
+        },
+        "analyse": {
+          "entree": 1799,
+          "sortie": 4520
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.8,
+      "signalements_precision": 0.8,
+      "ecarts_manques": [
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-069",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 41.4,
+      "duree_releve_s": 28.2,
+      "jetons": {
+        "releve": {
+          "entree": 2238,
+          "sortie": 3074
+        },
+        "analyse": {
+          "entree": 1693,
+          "sortie": 4302
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-070",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 45.5,
+      "duree_releve_s": 21.8,
+      "jetons": {
+        "releve": {
+          "entree": 1584,
+          "sortie": 2220
+        },
+        "analyse": {
+          "entree": 1464,
+          "sortie": 5000
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.0,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:revenus_travailleur_autonome",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:informations_conjoint",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "document:avis_de_cotisation",
+          "categorie": "Revenus",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-071",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 43.2,
+      "duree_releve_s": 13.0,
+      "jetons": {
+        "releve": {
+          "entree": 1383,
+          "sortie": 1183
+        },
+        "analyse": {
+          "entree": 1719,
+          "sortie": 4700
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "conjoint",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-072",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 53.6,
+      "duree_releve_s": 13.4,
+      "jetons": {
+        "releve": {
+          "entree": 1336,
+          "sortie": 1471
+        },
+        "analyse": {
+          "entree": 1602,
+          "sortie": 4993
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": true,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-073",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 51.9,
+      "duree_releve_s": 14.3,
+      "jetons": {
+        "releve": {
+          "entree": 2007,
+          "sortie": 1511
+        },
+        "analyse": {
+          "entree": 1597,
+          "sortie": 4886
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-074",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 50.7,
+      "duree_releve_s": 18.2,
+      "jetons": {
+        "releve": {
+          "entree": 1193,
+          "sortie": 1817
+        },
+        "analyse": {
+          "entree": 1646,
+          "sortie": 5324
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.33,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-075",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 40.7,
+      "duree_releve_s": 22.1,
+      "jetons": {
+        "releve": {
+          "entree": 1408,
+          "sortie": 2284
+        },
+        "analyse": {
+          "entree": 1690,
+          "sortie": 4311
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus.revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-076",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 49.2,
+      "duree_releve_s": 25.1,
+      "jetons": {
+        "releve": {
+          "entree": 1636,
+          "sortie": 2271
+        },
+        "analyse": {
+          "entree": 1694,
+          "sortie": 5245
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-077",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 50.8,
+      "duree_releve_s": 19.0,
+      "jetons": {
+        "releve": {
+          "entree": 1745,
+          "sortie": 1648
+        },
+        "analyse": {
+          "entree": 1574,
+          "sortie": 5317
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:rapport_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releves_bancaires",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-078",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 40.8,
+      "duree_releve_s": 20.6,
+      "jetons": {
+        "releve": {
+          "entree": 1298,
+          "sortie": 1514
+        },
+        "analyse": {
+          "entree": 1631,
+          "sortie": 4523
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.75,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus.type",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-079",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 48.3,
+      "duree_releve_s": 30.2,
+      "jetons": {
+        "releve": {
+          "entree": 1418,
+          "sortie": 2369
+        },
+        "analyse": {
+          "entree": 1695,
+          "sortie": 5302
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:talon_de_paie",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-080",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 55.0,
+      "duree_releve_s": 20.1,
+      "jetons": {
+        "releve": {
+          "entree": 1570,
+          "sortie": 2220
+        },
+        "analyse": {
+          "entree": 1566,
+          "sortie": 4660
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contexte",
+          "champ": "emploi.type_revenu",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds.montant",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "emprunteur.conjoint",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-081",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 67.3,
+      "duree_releve_s": 16.7,
+      "jetons": {
+        "releve": {
+          "entree": 1554,
+          "sortie": 1737
+        },
+        "analyse": {
+          "entree": 1775,
+          "sortie": 5898
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [
+        "E2",
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-082",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 49.9,
+      "duree_releve_s": 19.8,
+      "jetons": {
+        "releve": {
+          "entree": 1160,
+          "sortie": 2161
+        },
+        "analyse": {
+          "entree": 1612,
+          "sortie": 4959
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-083",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 65.3,
+      "duree_releve_s": 35.1,
+      "jetons": {
+        "releve": {
+          "entree": 2242,
+          "sortie": 3659
+        },
+        "analyse": {
+          "entree": 1799,
+          "sortie": 5258
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-084",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 71.2,
+      "duree_releve_s": 16.6,
+      "jetons": {
+        "releve": {
+          "entree": 1397,
+          "sortie": 1797
+        },
+        "analyse": {
+          "entree": 1732,
+          "sortie": 5699
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-085",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 42.8,
+      "duree_releve_s": 21.1,
+      "jetons": {
+        "releve": {
+          "entree": 1294,
+          "sortie": 1687
+        },
+        "analyse": {
+          "entree": 1571,
+          "sortie": 4725
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "document:rapport_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releves_bancaires",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-086",
+      "essai": 1,
+      "nb_ecarts_caches": 5,
+      "duree_s": 40.8,
+      "duree_releve_s": 24.3,
+      "jetons": {
+        "releve": {
+          "entree": 1531,
+          "sortie": 2579
+        },
+        "analyse": {
+          "entree": 1751,
+          "sortie": 4543
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.6,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E1",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-087",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 31.6,
+      "duree_releve_s": 12.5,
+      "jetons": {
+        "releve": {
+          "entree": 1152,
+          "sortie": 873
+        },
+        "analyse": {
+          "entree": 1600,
+          "sortie": 3306
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "passifs",
+          "categorie": "Dettes",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-088",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 40.1,
+      "duree_releve_s": 29.1,
+      "jetons": {
+        "releve": {
+          "entree": 1720,
+          "sortie": 3186
+        },
+        "analyse": {
+          "entree": 1715,
+          "sortie": 4201
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:talon_de_paie",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-089",
+      "essai": 1,
+      "nb_ecarts_caches": 6,
+      "duree_s": 52.4,
+      "duree_releve_s": 30.7,
+      "jetons": {
+        "releve": {
+          "entree": 1647,
+          "sortie": 3455
+        },
+        "analyse": {
+          "entree": 1986,
+          "sortie": 5677
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.75,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse / propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "revenus.revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-090",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 42.4,
+      "duree_releve_s": 14.1,
+      "jetons": {
+        "releve": {
+          "entree": 1276,
+          "sortie": 1446
+        },
+        "analyse": {
+          "entree": 1552,
+          "sortie": 4637
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.67,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "emprunteur.conjoint_revenu",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-091",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 36.0,
+      "duree_releve_s": 31.5,
+      "jetons": {
+        "releve": {
+          "entree": 1683,
+          "sortie": 2996
+        },
+        "analyse": {
+          "entree": 1678,
+          "sortie": 3920
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-092",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 46.1,
+      "duree_releve_s": 18.2,
+      "jetons": {
+        "releve": {
+          "entree": 1333,
+          "sortie": 1860
+        },
+        "analyse": {
+          "entree": 1725,
+          "sortie": 4960
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.75,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [
+        "E3"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        },
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        },
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-093",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 68.6,
+      "duree_releve_s": 9.4,
+      "jetons": {
+        "releve": {
+          "entree": 1182,
+          "sortie": 863
+        },
+        "analyse": {
+          "entree": 1630,
+          "sortie": 5376
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.0,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": null,
+      "points_precision": null,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "revenu_annuel_brut",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "co_emprunteur",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "montant_demande",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "type": "contradiction",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-094",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 63.3,
+      "duree_releve_s": 30.2,
+      "jetons": {
+        "releve": {
+          "entree": 1406,
+          "sortie": 2431
+        },
+        "analyse": {
+          "entree": 1559,
+          "sortie": 4924
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": null,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "propriete.frais_copropriete",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "propriete.taxes_municipales",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "propriete.charges_services",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:rapport_credit",
+          "categorie": "Dettes",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:piece_identite",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-095",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 42.5,
+      "duree_releve_s": 22.9,
+      "jetons": {
+        "releve": {
+          "entree": 1320,
+          "sortie": 2274
+        },
+        "analyse": {
+          "entree": 1662,
+          "sortie": 4599
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 0.67,
+      "ecarts_manques": [
+        "E2",
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "revenus",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        },
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-096",
+      "essai": 1,
+      "nb_ecarts_caches": 0,
+      "duree_s": 59.0,
+      "duree_releve_s": 18.4,
+      "jetons": {
+        "releve": {
+          "entree": 1177,
+          "sortie": 1953
+        },
+        "analyse": {
+          "entree": 1512,
+          "sortie": 5163
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": null,
+      "signalements_precision": 0.0,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "manquant",
+          "champ": "revenus_conjoint",
+          "categorie": "Revenus",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "personnes_a_charge",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": []
+    },
+    {
+      "dossier": "D-097",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 40.9,
+      "duree_releve_s": 44.1,
+      "jetons": {
+        "releve": {
+          "entree": 1754,
+          "sortie": 3805
+        },
+        "analyse": {
+          "entree": 1805,
+          "sortie": 4411
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.33,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:talon_de_paie",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contradiction",
+          "champ": "propriete.adresse",
+          "categorie": "Propriété",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "emploi",
+          "categorie": "Emploi",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_emploi",
+          "categorie": "Emploi",
+          "type": "manquant",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-098",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 46.9,
+      "duree_releve_s": 11.3,
+      "jetons": {
+        "releve": {
+          "entree": 1297,
+          "sortie": 1136
+        },
+        "analyse": {
+          "entree": 1574,
+          "sortie": 5122
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.usage",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "emploi.type_revenu",
+          "categorie": "Emploi",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contexte",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-099",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 48.3,
+      "duree_releve_s": 19.8,
+      "jetons": {
+        "releve": {
+          "entree": 1152,
+          "sortie": 1910
+        },
+        "analyse": {
+          "entree": 1602,
+          "sortie": 4347
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.75,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds.provenance",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:lettre_don",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "manquant",
+          "champ": "document:releve_bancaire_preuve_economies",
+          "categorie": "Autre",
+          "vrai": false,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": true
+        }
+      ]
+    },
+    {
+      "dossier": "D-100",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 45.8,
+      "duree_releve_s": 20.0,
+      "jetons": {
+        "releve": {
+          "entree": 1399,
+          "sortie": 1791
+        },
+        "analyse": {
+          "entree": 1630,
+          "sortie": 4116
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.5,
+      "signalements_precision": 1.0,
+      "ecarts_manques": [
+        "E2"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "type": "contradiction",
+          "retrouve": true
+        },
+        {
+          "champ": "document:lettre_de_don",
+          "categorie": "Mise de fonds",
+          "type": "manquant",
+          "retrouve": false
+        }
+      ]
+    },
+    {
+      "dossier": "D-101",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 44.4,
+      "duree_releve_s": 26.3,
+      "jetons": {
+        "releve": {
+          "entree": 2590,
+          "sortie": 2844
+        },
+        "analyse": {
+          "entree": 1667,
+          "sortie": 4764
+        }
+      },
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0,
+      "releves": [
+        {
+          "type": "contradiction",
+          "champ": "propriete.prix_achat",
+          "categorie": "Propriété",
+          "vrai": true,
+          "hors_boss": true,
+          "non_source": false
+        },
+        {
+          "type": "contexte",
+          "champ": "mise_de_fonds",
+          "categorie": "Mise de fonds",
+          "vrai": false,
+          "hors_boss": false,
+          "non_source": false
+        }
+      ],
+      "caches": [
+        {
+          "champ": "propriete",
+          "categorie": "Propriété",
+          "type": "contradiction",
+          "retrouve": true
+        }
+      ]
+    }
+  ]
+}
