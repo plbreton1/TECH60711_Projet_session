@@ -22,7 +22,8 @@ for nom, (famille, graisse) in POLICES.items():
     if cible.exists():
         continue
     try:
-        urllib.request.urlretrieve(BASE.format(famille=famille, graisse=graisse), cible)
+        with urllib.request.urlopen(BASE.format(famille=famille, graisse=graisse), timeout=10) as rep:
+            cible.write_bytes(rep.read())
         print(f"Police téléchargée : {nom}")
     except Exception as e:  # pas de réseau : on garde les polices de secours
         print(f"Police non téléchargée ({nom}) : {e}")
