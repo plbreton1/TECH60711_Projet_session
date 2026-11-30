@@ -1,0 +1,14 @@
+{
+  "dossier": "D-080",
+  "signalements": [],
+  "points_attention": [
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M132"
+  ],
+  "_genere": {
+    "ecarts": [],
+    "graine_dossier": 80
+  }
+}

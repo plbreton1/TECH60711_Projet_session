@@ -1,0 +1,70 @@
+{
+  "id": "D-003",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Amélie Vachon",
+      "date_naissance": "1990-10-18",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 0,
+      "courriel": "amelie.vachon@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Structures Laurentides (fictif)",
+      "poste": "Ingénieure civile",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2022-12"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 66000
+    },
+    "propriete": {
+      "adresse": "2377, chemin du Lac, Rimouski",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 159000
+    },
+    "mise_de_fonds": {
+      "montant": 39800,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 520,
+        "solde": 10600
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 119200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Rimouski."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

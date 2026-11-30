@@ -1,0 +1,51 @@
+{
+  "dossier": "D-029",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 13 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Technologies Aurore (fictif)), en probation"
+    },
+    {
+      "id": "E4",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E5",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 124 000 $ au formulaire, environ 112 000 $ selon l'appel"
+    }
+  ],
+  "points_attention": [
+    "provenance_mise_de_fonds",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M51",
+    "M52"
+  ],
+  "_genere": {
+    "ecarts": [
+      "don",
+      "revenu",
+      "emploi"
+    ],
+    "graine_dossier": 29
+  }
+}

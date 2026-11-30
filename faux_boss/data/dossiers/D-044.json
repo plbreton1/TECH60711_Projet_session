@@ -1,0 +1,76 @@
+{
+  "id": "D-044",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Gabriel Ouellet",
+      "date_naissance": "1966-02-07",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 2,
+      "courriel": "gabriel.ouellet@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Consultant en marketing",
+      "type_revenu": "Travailleur autonome",
+      "depuis": "2014-07"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 60000
+    },
+    "propriete": {
+      "adresse": "1116, rue des Bouleaux, Gatineau",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 248000
+    },
+    "mise_de_fonds": {
+      "montant": 19800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 730,
+        "solde": 21100
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 228200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Gatineau."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "avis_de_cotisation",
+      "date": "2025-05-03",
+      "description": "Avis de cotisation 2024"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

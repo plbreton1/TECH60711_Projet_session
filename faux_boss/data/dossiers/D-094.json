@@ -1,0 +1,70 @@
+{
+  "id": "D-094",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Maxime Lapointe",
+      "date_naissance": "1984-06-24",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 3,
+      "courriel": "maxime.lapointe@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicien comptable",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2023-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 97500
+    },
+    "propriete": {
+      "adresse": "2333, rue Notre-Dame, Longueuil",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 369000
+    },
+    "mise_de_fonds": {
+      "montant": 55400,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 570,
+        "solde": 31300
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 313600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

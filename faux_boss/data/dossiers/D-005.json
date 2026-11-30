@@ -1,0 +1,70 @@
+{
+  "id": "D-005",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Étienne Poirier",
+      "date_naissance": "1997-05-15",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "etienne.poirier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtier en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2019-08"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 136500
+    },
+    "propriete": {
+      "adresse": "2048, rue du Collège, Terrebonne",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 571000
+    },
+    "mise_de_fonds": {
+      "montant": 28600,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 310,
+        "solde": 28400
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 542400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-24",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Terrebonne."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

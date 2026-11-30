@@ -1,0 +1,53 @@
+{
+  "dossier": "D-058",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 17 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 130 000 $ au formulaire, environ 150 000 $ selon l'appel"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~18 100 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E5",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 648 000 $ au formulaire, 655 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "provenance_mise_de_fonds"
+  ],
+  "courriels_pertinents": [
+    "M99",
+    "M100",
+    "M101"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix",
+      "dette",
+      "revenu",
+      "don"
+    ],
+    "graine_dossier": 58
+  }
+}

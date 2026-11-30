@@ -1,0 +1,64 @@
+{
+  "id": "D-087",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Émilie Mercier",
+      "date_naissance": "1993-10-15",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "emilie.mercier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "CIUSSS de la Rive (fictif)",
+      "poste": "Infirmière clinicienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2012-02"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 97500
+    },
+    "propriete": {
+      "adresse": "2451, avenue Cartier, Lévis",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 438000
+    },
+    "mise_de_fonds": {
+      "montant": 65700,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 30,
+    "montant_demande": 372300
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-29",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Lévis."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

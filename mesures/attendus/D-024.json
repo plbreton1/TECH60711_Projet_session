@@ -1,0 +1,47 @@
+{
+  "dossier": "D-024",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 31 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~7 500 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E4",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "provenance_mise_de_fonds",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M43",
+    "M44"
+  ],
+  "_genere": {
+    "ecarts": [
+      "don",
+      "dette",
+      "locatif"
+    ],
+    "graine_dossier": 24
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "dossier": "D-067",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 11 800 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Laboratoires Sentinelle (fictif)), en probation"
+    },
+    {
+      "id": "E4",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E5",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~20 600 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "provenance_mise_de_fonds",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M115",
+    "M116"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi",
+      "don",
+      "dette"
+    ],
+    "graine_dossier": 67
+  }
+}

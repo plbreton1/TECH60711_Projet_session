@@ -1,0 +1,31 @@
+{
+  "dossier": "D-062",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~8 200 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 434 000 $ au formulaire, 446 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M107",
+    "M108"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix",
+      "dette"
+    ],
+    "graine_dossier": 62
+  }
+}

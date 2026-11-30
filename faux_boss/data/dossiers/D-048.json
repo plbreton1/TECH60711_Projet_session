@@ -1,0 +1,64 @@
+{
+  "id": "D-048",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Antoine Martel",
+      "date_naissance": "1967-08-05",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 2,
+      "courriel": "antoine.martel@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Pharmacie du Quartier (fictif)",
+      "poste": "Pharmacien",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2013-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 116500
+    },
+    "propriete": {
+      "adresse": "97, rue du Collège, Drummondville",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 370000
+    },
+    "mise_de_fonds": {
+      "montant": 92500,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 277500
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Drummondville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

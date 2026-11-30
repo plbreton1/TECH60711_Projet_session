@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 import boss_adaptateur as boss
 from llm import appeler_llm, releve_fictif
-from noyau import (ampleur_correction, construire_messages, construire_messages_releve, note_en_texte,
+from noyau import (ampleur_correction, construire_messages, construire_messages_releve, note_en_texte, prefiltrer,
                    sources_detaillees, valider, valider_releve)
 
 DATA = Path(os.getenv("DATA_DIR", Path(__file__).parent / "data"))
@@ -31,7 +31,8 @@ def journaliser(evenement: str, **details):
 
 
 AJOUTS = {"appels": "transcriptions", "courriels": "courriels"}
-BOITE = Path(os.getenv("BOITE_COURRIEL", Path(__file__).parent / "simulation" / "boite_courriel.json"))
+SIMULATION = Path(os.getenv("SIMULATION_DIR", Path(__file__).parent / "simulation"))
+BOITE = SIMULATION / "boite_courriel.json"
 
 
 def dossier_complet(dossier_id: str) -> dict:
@@ -42,6 +43,9 @@ def dossier_complet(dossier_id: str) -> dict:
     et fusionnés au dossier. Les notes restent dans BOSS, seule source pour les notes.
     """
     dossier = boss.lire_dossier(dossier_id)
+    appels_simules = SIMULATION / "appels" / f"{dossier_id}.json"  # appels déjà transcrits (données synthétiques)
+    if appels_simules.exists():
+        dossier.setdefault("transcriptions", []).extend(json.loads(appels_simules.read_text(encoding="utf-8")))
     for sous, cle in AJOUTS.items():
         for f in sorted((DATA / sous / dossier_id).glob("*.json"), key=lambda p: p.stat().st_mtime):
             dossier.setdefault(cle, []).append(json.loads(f.read_text(encoding="utf-8")))
@@ -128,13 +132,17 @@ def relever_courriels(dossier_id: str):
     """Parcourt la boîte courriel du conseiller et retient les courriels qui concernent ce dossier."""
     dossier = dossier_complet(dossier_id)
     boite = lire_boite()
+    candidats = prefiltrer(boite, dossier)  # 1. recherche large (nom, courriel, adresse, employeur)
     debut = time.perf_counter()
-    try:
-        brut = appeler_llm(construire_messages_releve(dossier, boite), dossier, fictif=lambda d: releve_fictif(boite, d))
-    except Exception as e:
-        raise HTTPException(502, f"Le relevé des courriels n'a pas abouti : {e}")
-    releve = {"date": datetime.now().isoformat(timespec="minutes"), "parcourus": len(boite),
-              "duree_s": round(time.perf_counter() - debut, 1), "courriels": valider_releve(brut, dossier, boite)}
+    brut = {"courriels": []}
+    if candidats:  # 2. tri par le sens, par le modèle de langue
+        try:
+            brut = appeler_llm(construire_messages_releve(dossier, candidats), dossier, fictif=lambda d: releve_fictif(candidats, d))
+        except Exception as e:
+            raise HTTPException(502, f"Le relevé des courriels n'a pas abouti : {e}")
+    releve = {"date": datetime.now().isoformat(timespec="minutes"), "parcourus": len(boite), "candidats": len(candidats),
+              "duree_s": round(time.perf_counter() - debut, 1), "jetons": brut.get("_jetons"),
+              "courriels": valider_releve(brut, dossier, candidats)}
     (DATA / "releves" / f"{dossier_id}.json").write_text(json.dumps(releve, ensure_ascii=False, indent=2), encoding="utf-8")
     journaliser("courriels_releves", dossier_id=dossier_id, parcourus=len(boite), retenus=[c["id"] for c in releve["courriels"]])
     return dernier_releve(dossier_id)

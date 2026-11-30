@@ -1,0 +1,37 @@
+{
+  "dossier": "D-037",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Coopérative du Nord (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~5 300 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M64"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "emploi"
+    ],
+    "graine_dossier": 37
+  }
+}

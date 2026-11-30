@@ -1,0 +1,70 @@
+{
+  "id": "D-069",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Mathieu Fortin",
+      "date_naissance": "1991-02-01",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 0,
+      "courriel": "mathieu.fortin@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Solutions Nordiques (fictif)",
+      "poste": "Analyste en informatique",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2017-07"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 56000
+    },
+    "propriete": {
+      "adresse": "1068, rue des Pins, Montréal",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 308000
+    },
+    "mise_de_fonds": {
+      "montant": 24600,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 290,
+        "solde": 22900
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 283400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-24",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Montréal."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

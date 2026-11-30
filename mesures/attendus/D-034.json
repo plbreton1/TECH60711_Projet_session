@@ -1,0 +1,23 @@
+{
+  "dossier": "D-034",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~3 600 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M59"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette"
+    ],
+    "graine_dossier": 34
+  }
+}

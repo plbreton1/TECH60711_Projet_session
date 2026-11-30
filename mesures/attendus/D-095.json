@@ -1,0 +1,45 @@
+{
+  "dossier": "D-095",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 15 800 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Clinique Horizon (fictif)), en probation"
+    },
+    {
+      "id": "E4",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    }
+  ],
+  "points_attention": [
+    "provenance_mise_de_fonds",
+    "stabilite_emploi",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M156",
+    "M157"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi",
+      "don"
+    ],
+    "graine_dossier": 95
+  }
+}

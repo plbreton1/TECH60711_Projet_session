@@ -24,7 +24,10 @@ def appeler_llm(messages: list, dossier: dict, fictif=None) -> dict:
         messages=messages,
         response_format={"type": "json_object"},
     )
-    return json.loads(reponse.choices[0].message.content)
+    resultat = json.loads(reponse.choices[0].message.content)
+    if reponse.usage:  # pour estimer les coûts réels
+        resultat["_jetons"] = {"entree": reponse.usage.prompt_tokens, "sortie": reponse.usage.completion_tokens}
+    return resultat
 
 
 def reponse_fictive(dossier: dict) -> dict:

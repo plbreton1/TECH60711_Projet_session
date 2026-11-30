@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T1",
+    "date": "2026-10-12",
+    "type": "appel_client",
+    "consentement_enregistrement": true,
+    "provenance": "nota_bene",
+    "origine": "appel transcrit dans Nota Bene (enregistrement sur deux canaux)",
+    "tours": [
+      {
+        "id": "T1-01",
+        "locuteur": "Conseiller",
+        "texte": "Bonjour, merci de prendre le temps. J'aimerais valider quelques éléments de votre demande pour l'achat à Longueuil."
+      },
+      {
+        "id": "T1-02",
+        "locuteur": "Client",
+        "texte": "Oui, bien sûr, allez-y."
+      },
+      {
+        "id": "T1-03",
+        "locuteur": "Conseiller",
+        "texte": "Parfait, merci. Je vous reviens avec les prochaines étapes."
+      },
+      {
+        "id": "T1-04",
+        "locuteur": "Client",
+        "texte": "Merci, bonne journée."
+      }
+    ]
+  }
+]

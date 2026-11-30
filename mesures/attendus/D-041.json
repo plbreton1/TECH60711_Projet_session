@@ -1,0 +1,30 @@
+{
+  "dossier": "D-041",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 124 500 $ au formulaire, environ 137 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~8 200 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M71"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "revenu"
+    ],
+    "graine_dossier": 41
+  }
+}

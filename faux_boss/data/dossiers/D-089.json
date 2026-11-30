@@ -1,0 +1,70 @@
+{
+  "id": "D-089",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Audrey Lefebvre",
+      "date_naissance": "1978-02-16",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "audrey.lefebvre@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtière en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2015-01"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 135500
+    },
+    "propriete": {
+      "adresse": "1262, rue de la Gare, Granby",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 446000
+    },
+    "mise_de_fonds": {
+      "montant": 89200,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 570,
+        "solde": 18000
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 356800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-20",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Granby."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

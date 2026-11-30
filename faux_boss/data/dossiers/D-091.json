@@ -1,0 +1,70 @@
+{
+  "id": "D-091",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Émilie Gagné",
+      "date_naissance": "1969-07-19",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 2,
+      "courriel": "emilie.gagne@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicienne comptable",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2018-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 97500
+    },
+    "propriete": {
+      "adresse": "2457, rue des Bouleaux, Trois-Rivières",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 276000
+    },
+    "mise_de_fonds": {
+      "montant": 41400,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 520,
+        "solde": 30600
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 234600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-24",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Trois-Rivières."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

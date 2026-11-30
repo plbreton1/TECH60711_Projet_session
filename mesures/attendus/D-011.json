@@ -1,0 +1,39 @@
+{
+  "dossier": "D-011",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 101 000 $ au formulaire, environ 111 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~7 700 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E3",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M23"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "revenu",
+      "dette"
+    ],
+    "graine_dossier": 11
+  }
+}

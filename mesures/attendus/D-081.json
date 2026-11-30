@@ -1,0 +1,45 @@
+{
+  "dossier": "D-081",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 21 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 58 000 $ au formulaire, environ 52 000 $ selon l'appel"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~3 100 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "provenance_mise_de_fonds"
+  ],
+  "courriels_pertinents": [
+    "M133",
+    "M134"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu",
+      "dette",
+      "don"
+    ],
+    "graine_dossier": 81
+  }
+}

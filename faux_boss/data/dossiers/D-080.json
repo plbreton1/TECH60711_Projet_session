@@ -1,0 +1,70 @@
+{
+  "id": "D-080",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Émilie Benali",
+      "date_naissance": "1990-03-28",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 2,
+      "courriel": "emilie.benali@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Distribution Delta (fictif)",
+      "poste": "Représentante des ventes",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2013-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 113000
+    },
+    "propriete": {
+      "adresse": "2861, rue Wellington, Longueuil",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 574000
+    },
+    "mise_de_fonds": {
+      "montant": 57400,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 450,
+        "solde": 25500
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 516600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-22",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

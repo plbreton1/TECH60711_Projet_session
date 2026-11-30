@@ -1,0 +1,70 @@
+{
+  "id": "D-026",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Gabriel Thibault",
+      "date_naissance": "1977-07-01",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 0,
+      "courriel": "gabriel.thibault@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Centre de services scolaire des Rivières (fictif)",
+      "poste": "Enseignant",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2023-04"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 75000
+    },
+    "propriete": {
+      "adresse": "334, rue Racine, Laval",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 387000
+    },
+    "mise_de_fonds": {
+      "montant": 77400,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 380,
+        "solde": 28100
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 309600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Laval."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

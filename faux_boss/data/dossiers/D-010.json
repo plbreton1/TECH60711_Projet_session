@@ -1,0 +1,70 @@
+{
+  "id": "D-010",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Antoine Desjardins",
+      "date_naissance": "1975-02-22",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 1,
+      "courriel": "antoine.desjardins@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Massothérapeute",
+      "type_revenu": "Travailleur autonome",
+      "depuis": "2021-05"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 85500
+    },
+    "propriete": {
+      "adresse": "2288, boulevard des Laurentides, Drummondville",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 230000
+    },
+    "mise_de_fonds": {
+      "montant": 23000,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 207000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Drummondville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "avis_de_cotisation",
+      "date": "2025-05-03",
+      "description": "Avis de cotisation 2024"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

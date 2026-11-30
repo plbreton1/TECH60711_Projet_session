@@ -1,0 +1,64 @@
+{
+  "id": "D-025",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Julie Bouchard",
+      "date_naissance": "1977-03-08",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "julie.bouchard@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Usinage Précis (fictif)",
+      "poste": "Technicienne en génie mécanique",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2023-05"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 138000
+    },
+    "propriete": {
+      "adresse": "127, rue Notre-Dame, Sherbrooke",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 505000
+    },
+    "mise_de_fonds": {
+      "montant": 25200,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 479800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Sherbrooke."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,36 @@
+{
+  "dossier": "D-045",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Groupe Cèdre (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 116 500 $ au formulaire, environ 128 000 $ selon l'appel"
+    }
+  ],
+  "points_attention": [
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M77"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu",
+      "emploi"
+    ],
+    "graine_dossier": 45
+  }
+}

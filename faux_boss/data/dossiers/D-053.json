@@ -1,0 +1,64 @@
+{
+  "id": "D-053",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Noémie Martel",
+      "date_naissance": "1984-07-08",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 0,
+      "courriel": "noemie.martel@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtière en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2023-09"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 105000
+    },
+    "propriete": {
+      "adresse": "406, rue du Collège, Rimouski",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 378000
+    },
+    "mise_de_fonds": {
+      "montant": 56700,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 321300
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-20",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Rimouski."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "D-006",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Alexandre Gagnon",
+      "date_naissance": "1973-09-08",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 3,
+      "courriel": "alexandre.gagnon@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Air Fleuve (fictif)",
+      "poste": "Agent de bord",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2021-04"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 58500
+    },
+    "propriete": {
+      "adresse": "506, rue Principale, Gatineau",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 264000
+    },
+    "mise_de_fonds": {
+      "montant": 26400,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 450,
+        "solde": 31100
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 237600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Gatineau."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

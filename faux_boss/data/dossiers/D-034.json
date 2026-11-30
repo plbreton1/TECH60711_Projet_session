@@ -1,0 +1,64 @@
+{
+  "id": "D-034",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Jonathan Nguyen",
+      "date_naissance": "1984-03-14",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 0,
+      "courriel": "jonathan.nguyen@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Solutions Nordiques (fictif)",
+      "poste": "Analyste en informatique",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2019-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 133000
+    },
+    "propriete": {
+      "adresse": "2070, rue Champlain, Saint-Jérôme",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 407000
+    },
+    "mise_de_fonds": {
+      "montant": 32600,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 374400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Saint-Jérôme."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

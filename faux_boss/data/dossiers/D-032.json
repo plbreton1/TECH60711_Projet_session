@@ -1,0 +1,64 @@
+{
+  "id": "D-032",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Amélie Lévesque",
+      "date_naissance": "1973-10-28",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "amelie.levesque@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Ville de Bellerive (fictif)",
+      "poste": "Conseillère en ressources humaines",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2016-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 99000
+    },
+    "propriete": {
+      "adresse": "703, rue des Bouleaux, Drummondville",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 265000
+    },
+    "mise_de_fonds": {
+      "montant": 26500,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 238500
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Drummondville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

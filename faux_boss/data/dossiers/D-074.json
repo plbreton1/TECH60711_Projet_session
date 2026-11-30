@@ -1,0 +1,64 @@
+{
+  "id": "D-074",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Chloé Rousseau",
+      "date_naissance": "1972-09-02",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 2,
+      "courriel": "chloe.rousseau@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Pharmacie du Quartier (fictif)",
+      "poste": "Pharmacienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2013-05"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 77000
+    },
+    "propriete": {
+      "adresse": "2401, rue Racine, Gatineau",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 374000
+    },
+    "mise_de_fonds": {
+      "montant": 93500,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 280500
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Gatineau."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

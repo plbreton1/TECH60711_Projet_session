@@ -1,0 +1,64 @@
+{
+  "id": "D-095",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Julie Girard",
+      "date_naissance": "1974-02-13",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "julie.girard@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtière en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2021-08"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 58500
+    },
+    "propriete": {
+      "adresse": "191, rue de la Gare, Lévis",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 198000
+    },
+    "mise_de_fonds": {
+      "montant": 15800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 30,
+    "montant_demande": 182200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Lévis."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

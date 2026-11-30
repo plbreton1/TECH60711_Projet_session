@@ -1,0 +1,70 @@
+{
+  "id": "D-040",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Chloé Lavoie",
+      "date_naissance": "1998-07-09",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 3,
+      "courriel": "chloe.lavoie@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Ville de Bellerive (fictif)",
+      "poste": "Conseillère en ressources humaines",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2018-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 57500
+    },
+    "propriete": {
+      "adresse": "2378, rue de la Gare, Laval",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 251000
+    },
+    "mise_de_fonds": {
+      "montant": 50200,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 630,
+        "solde": 15200
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 200800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Laval."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

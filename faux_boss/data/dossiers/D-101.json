@@ -1,0 +1,70 @@
+{
+  "id": "D-101",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Olivier Lavoie",
+      "date_naissance": "1988-03-04",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 0,
+      "courriel": "olivier.lavoie@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Air Fleuve (fictif)",
+      "poste": "Agent de bord",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2023-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 79000
+    },
+    "propriete": {
+      "adresse": "2318, avenue Cartier, Trois-Rivières",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 214000
+    },
+    "mise_de_fonds": {
+      "montant": 42800,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 630,
+        "solde": 23300
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 171200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Trois-Rivières."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -8,9 +8,10 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "copilote"))
 from llm import releve_fictif, reponse_fictive  # noqa: E402
 from noyau import (comparer, comparer_releve, construire_messages, construire_messages_releve, inventaire_sources,  # noqa: E402
-                   source_valide, sources_detaillees, valider, valider_releve)
+                   prefiltrer, source_valide, sources_detaillees, valider, valider_releve)
 
 DOSSIER = json.loads((RACINE / "faux_boss/data/dossiers/D-001.json").read_text(encoding="utf-8"))
+DOSSIER["transcriptions"] = json.loads((RACINE / "copilote/simulation/appels/D-001.json").read_text(encoding="utf-8"))
 ATTENDUS = json.loads((RACINE / "mesures/attendus/D-001.json").read_text(encoding="utf-8"))
 BOITE = json.loads((RACINE / "copilote/simulation/boite_courriel.json").read_text(encoding="utf-8"))["courriels"]
 JOINT = {"id": "C1", "boite_id": "M1", "provenance": "boite_courriel", "date": "2026-10-14", "de": "cliente", "objet": "x", "corps": "don de 15 000 $"}
@@ -45,7 +46,7 @@ class TestNoyau(unittest.TestCase):
     def test_releve_filtre_et_valide(self):
         brut = {"courriels": [
             {"id": "M1", "raison": "don", "faits": [{"texte": "Don de 15 000 $", "statut": "contradiction", "cotes": ["F:mise_de_fonds.provenance", "X9"]}]},
-            {"id": "M99", "raison": "inexistant", "faits": []},          # n'existe pas dans la boîte : retiré
+            {"id": "M9999", "raison": "inexistant", "faits": []},          # n'existe pas dans la boîte : retiré
             {"id": "M1", "raison": "doublon", "faits": []},              # doublon : retiré
             {"id": "M4", "raison": "propriété", "faits": [{"texte": "Promesse acceptée", "statut": "bizarre"}]}]}
         r = valider_releve(brut, DOSSIER, BOITE)
@@ -53,6 +54,16 @@ class TestNoyau(unittest.TestCase):
         self.assertEqual(r[0]["faits"][0]["cotes"], ["F:mise_de_fonds.provenance"])  # cote inventée retirée
         self.assertEqual(r[1]["faits"][0]["statut"], "nouveau")                      # statut inconnu normalisé
         self.assertEqual(comparer_releve(r, ATTENDUS), {"courriels_rappel": 0.67, "courriels_precision": 1.0})
+
+    def test_prefiltre(self):
+        # recherche large : courriel de la cliente, adresse de la propriété, et l'homonyme M8 (à écarter par le tri)
+        self.assertEqual([c["id"] for c in prefiltrer(BOITE, DOSSIER)], ["M1", "M4", "M6", "M8"])
+
+    def test_correspondance_documents(self):
+        attendu = {"signalements": [{"id": "E", "type": "manquant", "champ": "document:lettre_de_don"}], "points_attention": []}
+        for champ, ok in (("document:lettre_don_parents", True), ("document:lettre_emploi", False), ("mise_de_fonds", False)):
+            r = {"signalements": [{"type": "manquant", "champ": champ}], "points_attention": []}
+            self.assertEqual(comparer(r, attendu)["signalements_rappel"], 1.0 if ok else 0.0, champ)
 
     def test_releve_fictif_et_prompt(self):
         r = valider_releve(releve_fictif(BOITE, DOSSIER), DOSSIER, BOITE)

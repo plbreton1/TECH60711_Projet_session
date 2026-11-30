@@ -28,7 +28,7 @@ Seul prérequis : [Docker Desktop](https://www.docker.com/products/docker-deskto
 5. Pour arrêter : `Ctrl + C` dans le terminal, puis `docker compose down`.
 
 À savoir :
-- La boîte courriel simulée (`copilote/simulation/boite_courriel.json`) contient 7 courriels fictifs : 3 concernent D-001 (dont un de la courtière immobilière, qui ne vient pas de la cliente), les autres concernent d'autres clients ou sont sans rapport. BOSS ne stocke pas les courriels : c'est pourquoi ils sont dans une boîte à part.
+- La boîte courriel simulée (`copilote/simulation/boite_courriel.json`) contient les courriels de tous les dossiers, des courriels sans rapport et des pièges. Pour D-001, 3 courriels sont pertinents, dont un de la courtière immobilière, qui ne vient pas de la cliente ; M8 est un homonyme à écarter. Nota Bene fait d'abord une recherche large (nom, courriel, adresse, employeur), puis le modèle trie par le sens. BOSS ne stocke ni les courriels ni les appels : c'est pourquoi ils sont à part.
 - D-001 est un dossier fictif dans lequel nous avons caché 6 écarts (don des parents non déclaré, changement d'emploi, revenu différent, carte de crédit omise, deux lettres manquantes). En mode `openai`, Nota Bene devrait les relever.
 - La première transcription télécharge le modèle Whisper (quelques centaines de Mo, une seule fois). Un appel de deux minutes se transcrit en environ une minute. Pour aller plus vite : `WHISPER_MODEL=base` dans `.env`.
 - Le fichier `.env` contient votre clé : il ne doit jamais être versionné (il est exclu par `.gitignore`).
@@ -59,7 +59,9 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 | `copilote/config/` | Gabarit de note, points d'attention et prompt système (provisoires) |
 | `transcription/` | Service Whisper local (faster-whisper, sur le processeur) |
 | `interface/` | Écran du conseiller (Streamlit) : identité visuelle Nota Bene dans `ui.py`, `.streamlit/config.toml` et `static/` |
-| `mesures/` | Écarts cachés dans chaque dossier (`attendus/`) et script de mesure de performance |
+| `copilote/simulation/` | Boîte courriel simulée et appels déjà transcrits (données synthétiques) |
+| `generation/` | Générateur des dossiers synthétiques |
+| `mesures/` | Bonnes réponses de chaque dossier (`attendus/`), script et environnement de mesure |
 | `tests/` | Tests du cœur, sans réseau ni LLM |
 
 ## Correspondance avec les requis fonctionnels
@@ -94,20 +96,40 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 
 ## Comment nous avons obtenu les chiffres du rapport
 
-Cette section n'est pas nécessaire pour essayer le prototype. Elle documente comment nous avons mesuré la performance du copilote.
+Cette section n'est pas nécessaire pour essayer le prototype. Elle documente comment nous avons mesuré la performance de Nota Bene.
 
-Chaque dossier synthétique contient des écarts cachés volontairement, décrits dans `mesures/attendus/`. Ces fichiers ne sont jamais envoyés au copilote : ils servent de « bonnes réponses ».
+### Les données synthétiques
+
+`generation/generer_dossiers.py` génère 100 dossiers fictifs (D-002 à D-101) avec une graine fixe : relancer le script redonne exactement les mêmes dossiers. D-001 est le dossier fait à la main pour la démo et n'est jamais modifié.
+
+- Profils variés : salariés, travailleurs autonomes, revenus à commission, 15 villes, mises de fonds de 5 % à 25 %.
+- De 0 à 4 écarts cachés par dossier, tirés au hasard (don familial non déclaré, changement d'emploi, revenu différent, dette omise, prix différent selon la courtière immobilière, intention de louer, avis de cotisation manquant). Environ 15 % des dossiers n'ont aucun écart, pour mesurer les fausses alertes.
+- Pour chaque dossier : un appel déjà transcrit, avec les locuteurs identifiés (comme un enregistrement sur deux canaux), et des courriels dans la boîte simulée. La boîte contient aussi des courriels sans rapport et des pièges : des homonymes de clients.
+- Les « bonnes réponses » (écarts cachés, points d'attention attendus, courriels pertinents) sont écrites automatiquement dans `mesures/attendus/`. Elles ne sont jamais envoyées à Nota Bene.
+
+Limite : des dossiers générés par gabarits sont moins variés que de vrais dossiers ; les résultats sont donc probablement optimistes.
+
+### L'environnement de mesure
+
+Les mesures tournent avec le même code, mais dans un **environnement séparé** (`docker-compose.mesures.yml`) dont les données sont dans `mesures/donnees/`. La démo n'est jamais modifiée. Arrêter d'abord la démo (`docker compose down`), puis :
 
 ```bash
-python mesures/mesurer.py --repetitions 3
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml up --build -d
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml run --rm mesures --limite 10
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml run --rm mesures
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml down
 ```
 
-Le script mesure, pour chaque dossier :
-- le **rappel** : part des écarts cachés que le copilote signale ;
-- la **précision** : part des signalements qui correspondent à un vrai écart (les autres sont des fausses alertes) ;
-- le rappel et la précision des points d'attention ;
-- le nombre d'éléments **non sourcés**, à garder à zéro : l'erreur la plus grave est une information inventée.
+La deuxième commande fait un essai sur 10 dossiers (pour estimer le coût), la troisième mesure tous les dossiers. Options : `--dossiers D-001,D-002`, `--repetitions 3`.
 
-Chaque dossier est analysé plusieurs fois, parce qu'un LLM ne répond pas toujours la même chose. Les résultats sont enregistrés dans `mesures/resultats.json`.
+Pour chaque dossier, le script fait ce que ferait le conseiller : repérer les courriels du dossier, les ajouter, puis lancer l'analyse. Il mesure :
+- le **tri des courriels** : rappel (courriels pertinents retenus) et précision (courriels retenus qui sont vraiment pertinents) ;
+- le **rappel des écarts** : part des écarts cachés que Nota Bene relève ;
+- la **précision des écarts** : part des écarts relevés qui correspondent à un écart caché (les autres sont des fausses alertes) ;
+- le rappel et la précision des **points d'attention** ;
+- le nombre d'éléments **non sourcés**, à garder à zéro : l'erreur la plus grave est une information inventée ;
+- les **jetons consommés**, pour calculer le coût réel par dossier.
+
+Les résultats sont enregistrés dans `mesures/resultats.json` (résumé et détail par dossier).
 
 Tests du cœur, sans réseau ni LLM : `python -m unittest discover tests`

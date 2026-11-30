@@ -1,0 +1,64 @@
+{
+  "id": "D-060",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Olivier Bélanger",
+      "date_naissance": "1981-02-26",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 0,
+      "courriel": "olivier.belanger@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicien comptable",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2017-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 61500
+    },
+    "propriete": {
+      "adresse": "1518, rue Saint-Denis, Montréal",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 273000
+    },
+    "mise_de_fonds": {
+      "montant": 54600,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 218400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-20",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Montréal."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

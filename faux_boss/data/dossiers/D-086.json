@@ -1,0 +1,70 @@
+{
+  "id": "D-086",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Isabelle Lapointe",
+      "date_naissance": "1974-07-01",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 3,
+      "courriel": "isabelle.lapointe@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicienne comptable",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2017-02"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 69500
+    },
+    "propriete": {
+      "adresse": "627, avenue du Parc, Sherbrooke",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 243000
+    },
+    "mise_de_fonds": {
+      "montant": 60800,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 530,
+        "solde": 24300
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 182200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-29",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Sherbrooke."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,31 @@
+{
+  "dossier": "D-025",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~13 300 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere"
+  ],
+  "courriels_pertinents": [
+    "M45"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "dette"
+    ],
+    "graine_dossier": 25
+  }
+}

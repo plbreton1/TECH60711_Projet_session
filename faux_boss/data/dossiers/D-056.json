@@ -1,0 +1,70 @@
+{
+  "id": "D-056",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Audrey Cloutier",
+      "date_naissance": "1975-07-09",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "audrey.cloutier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Structures Laurentides (fictif)",
+      "poste": "Ingénieure civile",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2020-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 101000
+    },
+    "propriete": {
+      "adresse": "1308, rue des Bouleaux, Blainville",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 379000
+    },
+    "mise_de_fonds": {
+      "montant": 75800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 320,
+        "solde": 29300
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 303200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-22",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Blainville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

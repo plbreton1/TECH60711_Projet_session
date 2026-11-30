@@ -1,0 +1,64 @@
+{
+  "id": "D-070",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Karim Gagné",
+      "date_naissance": "1969-09-21",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 3,
+      "courriel": "karim.gagne@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Graphiste à son compte",
+      "type_revenu": "Travailleur autonome",
+      "depuis": "2014-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 133500
+    },
+    "propriete": {
+      "adresse": "2353, rue Principale, Longueuil",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 692000
+    },
+    "mise_de_fonds": {
+      "montant": 138400,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 553600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-29",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

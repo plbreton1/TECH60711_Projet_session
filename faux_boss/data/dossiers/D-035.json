@@ -1,0 +1,76 @@
+{
+  "id": "D-035",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Gabriel Gauthier",
+      "date_naissance": "1971-10-18",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 0,
+      "courriel": "gabriel.gauthier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Consultant en marketing",
+      "type_revenu": "Travailleur autonome",
+      "depuis": "2019-12"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 104000
+    },
+    "propriete": {
+      "adresse": "1230, rue de la Gare, Granby",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 350000
+    },
+    "mise_de_fonds": {
+      "montant": 70000,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 450,
+        "solde": 14600
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 280000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Granby."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "avis_de_cotisation",
+      "date": "2025-05-03",
+      "description": "Avis de cotisation 2024"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

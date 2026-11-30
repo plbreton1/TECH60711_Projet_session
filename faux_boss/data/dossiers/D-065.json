@@ -1,0 +1,76 @@
+{
+  "id": "D-065",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Isabelle Benali",
+      "date_naissance": "1968-12-13",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "isabelle.benali@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Entrepreneur en rénovation",
+      "type_revenu": "Travailleuse autonome",
+      "depuis": "2019-01"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 49500
+    },
+    "propriete": {
+      "adresse": "2586, rue du Collège, Laval",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 279000
+    },
+    "mise_de_fonds": {
+      "montant": 22300,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 560,
+        "solde": 13300
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 256700
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Laval."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "avis_de_cotisation",
+      "date": "2025-05-03",
+      "description": "Avis de cotisation 2024"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

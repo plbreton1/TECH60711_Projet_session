@@ -1,0 +1,70 @@
+{
+  "id": "D-055",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Karim Pelletier",
+      "date_naissance": "2000-02-05",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 3,
+      "courriel": "karim.pelletier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Air Fleuve (fictif)",
+      "poste": "Agent de bord",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2023-04"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 56500
+    },
+    "propriete": {
+      "adresse": "2024, rue Principale, Gatineau",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 264000
+    },
+    "mise_de_fonds": {
+      "montant": 39600,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 320,
+        "solde": 24800
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 224400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-20",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Gatineau."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

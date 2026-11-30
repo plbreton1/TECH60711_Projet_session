@@ -1,0 +1,70 @@
+{
+  "id": "D-068",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Étienne Lavoie",
+      "date_naissance": "1983-06-20",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 2,
+      "courriel": "etienne.lavoie@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Pharmacie du Quartier (fictif)",
+      "poste": "Pharmacien",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2016-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 75500
+    },
+    "propriete": {
+      "adresse": "1772, rue Principale, Québec",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 353000
+    },
+    "mise_de_fonds": {
+      "montant": 88200,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 290,
+        "solde": 9900
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 264800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Québec."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

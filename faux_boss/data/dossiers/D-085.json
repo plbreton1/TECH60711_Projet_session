@@ -1,0 +1,70 @@
+{
+  "id": "D-085",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Maude Lévesque",
+      "date_naissance": "1975-08-10",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "maude.levesque@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "CIUSSS de la Rive (fictif)",
+      "poste": "Infirmière clinicienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2012-09"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 120500
+    },
+    "propriete": {
+      "adresse": "653, rue des Bouleaux, Lévis",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 460000
+    },
+    "mise_de_fonds": {
+      "montant": 36800,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 420,
+        "solde": 22700
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 423200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Lévis."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "D-036",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Guillaume Rousseau",
+      "date_naissance": "1984-03-28",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 3,
+      "courriel": "guillaume.rousseau@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Air Fleuve (fictif)",
+      "poste": "Agent de bord",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2018-12"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 116500
+    },
+    "propriete": {
+      "adresse": "1435, rue des Bouleaux, Longueuil",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 469000
+    },
+    "mise_de_fonds": {
+      "montant": 93800,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 640,
+        "solde": 16000
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 375200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-27",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

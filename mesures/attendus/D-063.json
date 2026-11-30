@@ -1,0 +1,23 @@
+{
+  "dossier": "D-063",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Marge de crédit (~5 000 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M109"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette"
+    ],
+    "graine_dossier": 63
+  }
+}

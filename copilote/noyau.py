@@ -8,6 +8,8 @@
 """
 import difflib
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 CONFIG = Path(__file__).parent / "config"
@@ -108,6 +110,31 @@ def construire_messages(dossier: dict) -> list:
 STATUTS_FAIT = {"nouveau", "contradiction", "confirme"}
 
 
+def _sans_accents(texte: str) -> str:
+    return unicodedata.normalize("NFD", (texte or "").lower()).encode("ascii", "ignore").decode()
+
+
+def prefiltrer(boite: list, dossier: dict) -> list:
+    """Recherche large avant le tri par le sens : garde les courriels qui mentionnent le client
+    (courriel, nom de famille), l'adresse de la propriété ou l'employeur déclaré."""
+    f = dossier.get("formulaire", {})
+    nom = re.sub(r"\(.*?\)", "", f.get("emprunteur", {}).get("nom", ""))
+    termes = {f.get("emprunteur", {}).get("courriel", "")}
+    termes |= {mot for mot in nom.split()[1:] if len(mot) > 2}                  # nom(s) de famille
+    adresse = re.sub(r"\(.*?\)", "", f.get("propriete", {}).get("adresse", ""))
+    termes.add(adresse.split(",")[0] + "," + adresse.split(",")[1] if adresse.count(",") >= 1 else adresse)  # « 123, rue des Érables »
+    employeur = re.sub(r"\(.*?\)", "", f.get("emploi", {}).get("employeur", "")).strip()
+    if len(employeur) > 4:
+        termes.add(employeur)
+    termes = {_sans_accents(t).strip() for t in termes if t and t.strip()}
+    retenus = []
+    for c in boite:
+        texte = _sans_accents(" ".join([c.get("de", ""), c.get("a", ""), c.get("objet", ""), c.get("corps", "")]))
+        if any(t in texte for t in termes):
+            retenus.append(c)
+    return retenus
+
+
 def construire_messages_releve(dossier: dict, boite: list) -> list:
     prompt = (CONFIG / "prompt_releve.md").read_text(encoding="utf-8")
     sources = inventaire_sources(dossier)
@@ -184,7 +211,24 @@ def note_en_texte(resultat: dict) -> str:
 
 # ---------- Évaluation ----------
 
+MOTS_VIDES = {"de", "du", "d", "la", "le", "les", "des", "l", "document", "documents"}
+
+
+def _mots_document(champ: str) -> set:
+    return {m for m in re.split(r"[^a-z]+", _sans_accents(champ.split(":", 1)[-1])) if m and m not in MOTS_VIDES}
+
+
 def _correspond(attendu: dict, obtenu: dict) -> bool:
+    """Même champ (ou sous-champ). Pour un document attendu, il suffit qu'un mot clé coïncide
+    (« document:lettre_de_don » ~ « document:lettre_don_parents »)."""
+    a_doc, o_doc = attendu["champ"].startswith("document:"), (obtenu.get("champ") or "").startswith("document:")
+    if a_doc or o_doc:
+        mots_a, mots_o = _mots_document(attendu["champ"]), _mots_document(obtenu.get("champ") or "")
+        return a_doc and o_doc and bool(mots_a & mots_o - {"lettre", "preuve", "releve", "attestation"})
+    return _correspond_champ(attendu, obtenu)
+
+
+def _correspond_champ(attendu: dict, obtenu: dict) -> bool:
     # Correspondance sur le champ seulement : « contradiction » et « contexte » se chevauchent souvent.
     a, o = attendu["champ"].lower(), (obtenu.get("champ") or "").lower()
     return o == a or o.startswith(a + ".") or o.startswith(a + "_")

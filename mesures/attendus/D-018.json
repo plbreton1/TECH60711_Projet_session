@@ -1,0 +1,45 @@
+{
+  "dossier": "D-018",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Studio Prisme (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Marge de crédit (~13 400 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 288 000 $ au formulaire, 280 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M32",
+    "M33"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "emploi",
+      "prix"
+    ],
+    "graine_dossier": 18
+  }
+}

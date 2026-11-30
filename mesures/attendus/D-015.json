@@ -1,0 +1,31 @@
+{
+  "dossier": "D-015",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:avis_de_cotisation",
+      "description": "Un seul avis de cotisation pour un travailleur autonome (deux années requises)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M28"
+  ],
+  "_genere": {
+    "ecarts": [
+      "avis_manquant",
+      "locatif"
+    ],
+    "graine_dossier": 15
+  }
+}

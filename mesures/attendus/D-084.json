@@ -1,0 +1,44 @@
+{
+  "dossier": "D-084",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Technologies Aurore (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 105 000 $ au formulaire, environ 94 000 $ selon l'appel"
+    },
+    {
+      "id": "E4",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M140"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "emploi",
+      "revenu"
+    ],
+    "graine_dossier": 84
+  }
+}

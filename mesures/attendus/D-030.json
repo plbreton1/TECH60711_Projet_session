@@ -1,0 +1,54 @@
+{
+  "dossier": "D-030",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 21 400 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~4 800 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 268 000 $ au formulaire, 260 000 $ selon la promesse acceptée"
+    },
+    {
+      "id": "E5",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "provenance_mise_de_fonds"
+  ],
+  "courriels_pertinents": [
+    "M53",
+    "M54",
+    "M55"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "prix",
+      "don",
+      "locatif"
+    ],
+    "graine_dossier": 30
+  }
+}

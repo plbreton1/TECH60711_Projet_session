@@ -1,0 +1,38 @@
+{
+  "dossier": "D-061",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 62 500 $ au formulaire, environ 56 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    },
+    {
+      "id": "E3",
+      "type": "manquant",
+      "champ": "document:avis_de_cotisation",
+      "description": "Un seul avis de cotisation pour un travailleur autonome (deux années requises)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M106"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "revenu",
+      "avis_manquant"
+    ],
+    "graine_dossier": 61
+  }
+}

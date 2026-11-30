@@ -1,0 +1,31 @@
+{
+  "dossier": "D-082",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 20 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    }
+  ],
+  "points_attention": [
+    "provenance_mise_de_fonds",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M135",
+    "M136"
+  ],
+  "_genere": {
+    "ecarts": [
+      "don"
+    ],
+    "graine_dossier": 82
+  }
+}

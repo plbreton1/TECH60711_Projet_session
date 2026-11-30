@@ -1,0 +1,52 @@
+[
+  {
+    "id": "T1",
+    "date": "2026-11-20",
+    "type": "appel_client",
+    "consentement_enregistrement": true,
+    "provenance": "nota_bene",
+    "origine": "appel transcrit dans Nota Bene (enregistrement sur deux canaux)",
+    "tours": [
+      {
+        "id": "T1-01",
+        "locuteur": "Conseiller",
+        "texte": "Bonjour, merci de prendre le temps. J'aimerais valider quelques éléments de votre demande pour l'achat à Laval."
+      },
+      {
+        "id": "T1-02",
+        "locuteur": "Cliente",
+        "texte": "Oui, bien sûr, allez-y."
+      },
+      {
+        "id": "T1-03",
+        "locuteur": "Conseiller",
+        "texte": "Est-ce que votre situation d'emploi a changé depuis notre premier contact ?"
+      },
+      {
+        "id": "T1-04",
+        "locuteur": "Cliente",
+        "texte": "Oui, justement : j'ai accepté un poste chez Technologies Aurore. Je commence dans trois semaines, avec une période de probation de trois mois."
+      },
+      {
+        "id": "T1-05",
+        "locuteur": "Conseiller",
+        "texte": "Avez-vous d'autres dettes que celles indiquées au formulaire ?"
+      },
+      {
+        "id": "T1-06",
+        "locuteur": "Cliente",
+        "texte": "Ah oui, j'oubliais : carte de crédit avec un solde d'environ 3 000 $."
+      },
+      {
+        "id": "T1-07",
+        "locuteur": "Conseiller",
+        "texte": "Parfait, merci. Je vous reviens avec les prochaines étapes."
+      },
+      {
+        "id": "T1-08",
+        "locuteur": "Cliente",
+        "texte": "Merci, bonne journée."
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "id": "D-045",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Guillaume Cloutier",
+      "date_naissance": "1973-03-05",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 3,
+      "courriel": "guillaume.cloutier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Électricité Boréal (fictif)",
+      "poste": "Électricien",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2020-02"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 116500
+    },
+    "propriete": {
+      "adresse": "2238, avenue du Parc, Granby",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 433000
+    },
+    "mise_de_fonds": {
+      "montant": 65000,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 368000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-24",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Granby."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

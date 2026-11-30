@@ -1,0 +1,70 @@
+{
+  "id": "D-016",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Karine Cloutier",
+      "date_naissance": "1965-10-21",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 2,
+      "courriel": "karine.cloutier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Électricité Boréal (fictif)",
+      "poste": "Électricienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2023-10"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 53000
+    },
+    "propriete": {
+      "adresse": "789, rue Notre-Dame, Drummondville",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 199000
+    },
+    "mise_de_fonds": {
+      "montant": 19900,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 490,
+        "solde": 15600
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 179100
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Drummondville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

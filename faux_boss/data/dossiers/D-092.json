@@ -1,0 +1,70 @@
+{
+  "id": "D-092",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Guillaume Diallo",
+      "date_naissance": "2000-05-21",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 3,
+      "courriel": "guillaume.diallo@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Structures Laurentides (fictif)",
+      "poste": "Ingénieur civil",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2021-07"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 85000
+    },
+    "propriete": {
+      "adresse": "670, boulevard des Laurentides, Blainville",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 335000
+    },
+    "mise_de_fonds": {
+      "montant": 83800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 530,
+        "solde": 11800
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 30,
+    "montant_demande": 251200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-22",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Blainville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

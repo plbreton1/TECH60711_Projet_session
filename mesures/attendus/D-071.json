@@ -1,0 +1,37 @@
+{
+  "dossier": "D-071",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Technologies Aurore (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~6 400 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M122"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "emploi"
+    ],
+    "graine_dossier": 71
+  }
+}

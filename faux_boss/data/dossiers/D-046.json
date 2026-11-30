@@ -1,0 +1,70 @@
+{
+  "id": "D-046",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Rosalie Gagné",
+      "date_naissance": "1971-04-10",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 1,
+      "courriel": "rosalie.gagne@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Électricité Boréal (fictif)",
+      "poste": "Électricienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2012-09"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 116000
+    },
+    "propriete": {
+      "adresse": "939, rue de la Gare, Sherbrooke",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 419000
+    },
+    "mise_de_fonds": {
+      "montant": 21000,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 540,
+        "solde": 26100
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 398000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Sherbrooke."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

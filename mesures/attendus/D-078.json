@@ -1,0 +1,32 @@
+{
+  "dossier": "D-078",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Marge de crédit (~8 900 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M130"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "locatif"
+    ],
+    "graine_dossier": 78
+  }
+}

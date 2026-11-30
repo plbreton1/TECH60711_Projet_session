@@ -1,0 +1,70 @@
+{
+  "id": "D-097",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Valérie Gagné",
+      "date_naissance": "1992-03-27",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 2,
+      "courriel": "valerie.gagne@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Solutions Nordiques (fictif)",
+      "poste": "Analyste en informatique",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2018-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 55500
+    },
+    "propriete": {
+      "adresse": "1108, rue Champlain, Saguenay",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 193000
+    },
+    "mise_de_fonds": {
+      "montant": 29000,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 400,
+        "solde": 31400
+      }
+    ]
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 164000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-24",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Saguenay."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

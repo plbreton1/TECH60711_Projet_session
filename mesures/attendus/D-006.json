@@ -1,0 +1,22 @@
+{
+  "dossier": "D-006",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 264 000 $ au formulaire, 276 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [],
+  "courriels_pertinents": [
+    "M16",
+    "M17"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix"
+    ],
+    "graine_dossier": 6
+  }
+}

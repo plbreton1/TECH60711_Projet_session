@@ -1,0 +1,30 @@
+{
+  "dossier": "D-002",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 76 500 $ au formulaire, environ 65 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere"
+  ],
+  "courriels_pertinents": [
+    "M9"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu",
+      "locatif"
+    ],
+    "graine_dossier": 2
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "D-033",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Karine Morin",
+      "date_naissance": "1980-02-13",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 1,
+      "courriel": "karine.morin@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtière en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2018-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 128500
+    },
+    "propriete": {
+      "adresse": "1398, rue Laurier, Saint-Jérôme",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 557000
+    },
+    "mise_de_fonds": {
+      "montant": 27800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 529200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Saint-Jérôme."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

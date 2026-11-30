@@ -1,0 +1,37 @@
+{
+  "dossier": "D-040",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Groupe Cèdre (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 251 000 $ au formulaire, 271 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M69",
+    "M70"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi",
+      "prix"
+    ],
+    "graine_dossier": 40
+  }
+}

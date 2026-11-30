@@ -1,0 +1,64 @@
+{
+  "id": "D-038",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Maxime Fortin",
+      "date_naissance": "1971-02-25",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 0,
+      "courriel": "maxime.fortin@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Centre de services scolaire des Rivières (fictif)",
+      "poste": "Enseignant",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2021-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 106500
+    },
+    "propriete": {
+      "adresse": "2125, rue Saint-Denis, Drummondville",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 331000
+    },
+    "mise_de_fonds": {
+      "montant": 33100,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": []
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 297900
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Drummondville."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}
