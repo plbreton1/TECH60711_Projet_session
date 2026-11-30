@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "copilote"))
-from noyau import comparer, comparer_releve  # noqa: E402
+from noyau import comparer, comparer_releve, detail_ecarts  # noqa: E402
 
 ATTENDUS = Path(__file__).parent / "attendus"
 MESURES = ["courriels_rappel", "courriels_precision", "signalements_rappel", "signalements_precision",
@@ -71,7 +71,10 @@ def main():
                 for cle in jetons:
                     jetons[cle] += (source or {}).get(cle, 0)
             ligne = {"dossier": dossier_id, "essai": essai, "nb_ecarts_caches": len(attendus["signalements"]),
-                     "duree_s": resultat.get("duree_s"), **comparer_releve(releve["courriels"], attendus), **comparer(resultat, attendus)}
+                     "duree_s": resultat.get("duree_s"), "duree_releve_s": releve.get("duree_s"),
+                     "jetons": {"releve": releve.get("jetons"), "analyse": resultat.get("_jetons")},
+                     **comparer_releve(releve["courriels"], attendus), **comparer(resultat, attendus),
+                     **detail_ecarts(resultat, attendus)}
             lignes.append(ligne)
             print(f"[{n}/{len(fichiers)}] {dossier_id} essai {essai} : "
                   f"écarts trouvés {ligne['signalements_rappel']}, précision {ligne['signalements_precision']}, "
@@ -87,7 +90,7 @@ def main():
     print("\nRésumé :")
     for cle, valeur in resume.items():
         print(f"  {cle} : {valeur}")
-    print(f"\nDétails dans {sortie}. Coût : multipliez les jetons par le prix du modèle (page de tarifs d'OpenAI).")
+    print(f"\nDétails dans {sortie}. Pour le rapport de KPI : python /mesures/rapport.py (voir le README).")
 
 
 if __name__ == "__main__":

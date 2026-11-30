@@ -252,6 +252,31 @@ def comparer(resultat: dict, attendus: dict) -> dict:
     }
 
 
+def categorie(champ: str) -> str:
+    """Regroupe les champs en catégories lisibles pour le rapport de KPI."""
+    c = _sans_accents(champ or "")
+    for mots, nom in ((("mise_de_fonds", "don"), "Mise de fonds"), (("emploi",), "Emploi"), (("revenu", "cotisation"), "Revenus"),
+                      (("passif", "dette", "credit"), "Dettes"), (("propriete", "prix", "usage"), "Propriété")):
+        if any(m in c for m in mots):
+            return nom
+    return "Autre"
+
+
+def detail_ecarts(resultat: dict, attendus: dict) -> dict:
+    """Détail pour le rapport : chaque écart relevé (vrai ou fausse alerte, vu hors BOSS ou non)
+    et chaque écart caché (retrouvé ou manqué), avec sa catégorie."""
+    obtenus = resultat.get("signalements", [])
+    releves = []
+    for o in obtenus:
+        cotes = o.get("sources") or []
+        releves.append({"type": o.get("type"), "champ": o.get("champ"), "categorie": categorie(o.get("champ")),
+                        "vrai": any(_correspond(a, o) for a in attendus["signalements"]),
+                        "hors_boss": any(c[:1] in ("C", "T") for c in cotes), "non_source": bool(o.get("non_source"))})
+    caches = [{"champ": a["champ"], "categorie": categorie(a["champ"]), "type": a["type"],
+               "retrouve": any(_correspond(a, o) for o in obtenus)} for a in attendus["signalements"]]
+    return {"releves": releves, "caches": caches}
+
+
 # ---------- Rétroaction ----------
 
 def ampleur_correction(brouillon: str, final: str) -> float:

@@ -1,0 +1,10 @@
+{
+  "_note": "Hypothèses de l'ÉQUIPE pour traduire les mesures en temps et en coût. Les durées ne sont PAS mesurées : ce sont des estimations à valider auprès de conseillers et de souscripteurs, et à présenter comme telles dans le rapport. Les prix sont ceux de gpt-5-mini (page de tarifs d'OpenAI, consultée le 29 novembre 2026).",
+  "minutes_redaction_note_manuelle": 20,
+  "minutes_relecture_brouillon": 7,
+  "minutes_par_aller_retour_evite": 15,
+  "jours_de_delai_par_aller_retour": 1,
+  "prix_jetons_entree_par_million": 0.25,
+  "prix_jetons_sortie_par_million": 2.00,
+  "dossiers_par_conseiller_par_mois": 15
+}

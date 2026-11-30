@@ -132,4 +132,14 @@ Pour chaque dossier, le script fait ce que ferait le conseiller : repérer les c
 
 Les résultats sont enregistrés dans `mesures/resultats.json` (résumé et détail par dossier).
 
+### Le rapport de KPI
+
+```bash
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml run --rm --entrypoint python mesures /mesures/rapport.py
+```
+
+Il produit `mesures/rapport_kpi.html` (à ouvrir dans un navigateur) : écarts relevés par dossier, écarts cachés retrouvés (au total et par catégorie), part des signalements justes et fausses alertes, part des écarts vus hors de BOSS (dans un appel ou un courriel), éléments non sourcés, temps économisé et délai évité par dossier, coût par dossier.
+
+Le temps et le coût reposent sur `mesures/hypotheses.json` : des **hypothèses de l'équipe** (minutes de rédaction, minutes par aller-retour évité, etc.), à valider auprès de conseillers et à présenter comme telles.
+
 Tests du cœur, sans réseau ni LLM : `python -m unittest discover tests`
