@@ -61,9 +61,16 @@ class TestNoyau(unittest.TestCase):
 
     def test_correspondance_documents(self):
         attendu = {"signalements": [{"id": "E", "type": "manquant", "champ": "document:lettre_de_don"}], "points_attention": []}
-        for champ, ok in (("document:lettre_don_parents", True), ("document:lettre_emploi", False), ("mise_de_fonds", False)):
-            r = {"signalements": [{"type": "manquant", "champ": champ}], "points_attention": []}
-            self.assertEqual(comparer(r, attendu)["signalements_rappel"], 1.0 if ok else 0.0, champ)
+        for champ, texte, ok in (("document:lettre_don_parents", "", True), ("document:lettre_emploi", "", False),
+                                 ("mise_de_fonds", "Don non déclaré.", False),
+                                 ("mise_de_fonds", "Don non déclaré. Demander la lettre de don signée.", True)):
+            r = {"signalements": [{"type": "manquant", "champ": champ, "description": texte}], "points_attention": []}
+            self.assertEqual(comparer(r, attendu)["signalements_rappel"], 1.0 if ok else 0.0, champ + texte)
+
+    def test_correspondance_par_categorie(self):
+        attendu = {"signalements": [{"id": "E", "type": "contradiction", "champ": "revenus"}], "points_attention": []}
+        r = {"signalements": [{"type": "contradiction", "champ": "revenu_annuel_brut"}], "points_attention": []}
+        self.assertEqual(comparer(r, attendu)["signalements_rappel"], 1.0)
 
     def test_releve_fictif_et_prompt(self):
         r = valider_releve(releve_fictif(BOITE, DOSSIER), DOSSIER, BOITE)

@@ -132,6 +132,12 @@ Pour chaque dossier, le script fait ce que ferait le conseiller : repérer les c
 
 Les résultats sont enregistrés dans `mesures/resultats.json` (résumé et détail par dossier).
 
+Si la règle de comptage change, on recalcule à partir des brouillons déjà produits, sans nouvel appel au modèle (gratuit) :
+
+```bash
+docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml run --rm --entrypoint python mesures /mesures/recalculer.py --donnees /mesures/donnees
+```
+
 ### Le rapport de KPI
 
 ```bash

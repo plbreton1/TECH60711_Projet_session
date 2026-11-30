@@ -218,14 +218,32 @@ def _mots_document(champ: str) -> set:
     return {m for m in re.split(r"[^a-z]+", _sans_accents(champ.split(":", 1)[-1])) if m and m not in MOTS_VIDES}
 
 
+def _mots_texte(texte: str) -> set:
+    return {m[:-1] if m.endswith("s") and len(m) > 3 else m for m in re.split(r"[^a-z]+", _sans_accents(texte)) if m}
+
+
 def _correspond(attendu: dict, obtenu: dict) -> bool:
-    """Même champ (ou sous-champ). Pour un document attendu, il suffit qu'un mot clé coïncide
-    (« document:lettre_de_don » ~ « document:lettre_don_parents »)."""
-    a_doc, o_doc = attendu["champ"].startswith("document:"), (obtenu.get("champ") or "").startswith("document:")
-    if a_doc or o_doc:
-        mots_a, mots_o = _mots_document(attendu["champ"]), _mots_document(obtenu.get("champ") or "")
-        return a_doc and o_doc and bool(mots_a & mots_o - {"lettre", "preuve", "releve", "attestation"})
-    return _correspond_champ(attendu, obtenu)
+    """Un signalement obtenu correspond-il à un écart caché ?
+
+    - Document attendu (« document:lettre_de_don ») : un signalement du même document (un mot clé en commun),
+      OU un autre signalement dont la description ou l'action demande ce document
+      (ex. « Don non déclaré → demander la lettre de don ») : le conseiller est bien invité à l'obtenir.
+    - Autre champ : même champ ou sous-champ, ou même catégorie (« revenu_annuel_brut » ~ « revenus »).
+    """
+    champ_o = obtenu.get("champ") or ""
+    a_doc, o_doc = attendu["champ"].startswith("document:"), champ_o.startswith("document:")
+    if a_doc:
+        mots_a = _mots_document(attendu["champ"])
+        if o_doc and mots_a & _mots_document(champ_o) - {"lettre", "preuve", "releve", "attestation"}:
+            return True
+        texte = _mots_texte(f"{obtenu.get('description', '')} {obtenu.get('action', '')}")
+        return bool(mots_a) and {m[:-1] if m.endswith("s") and len(m) > 3 else m for m in mots_a} <= texte
+    if o_doc:
+        return False
+    if _correspond_champ(attendu, obtenu):
+        return True
+    cat = categorie(attendu["champ"])
+    return cat != "Autre" and cat == categorie(champ_o)
 
 
 ALIAS_CHAMPS = {"propriete": ("montant_demande", "p:montant_demande", "produit_demande", "prix_achat")}
