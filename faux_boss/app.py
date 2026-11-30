@@ -31,8 +31,14 @@ def charger(dossier_id: str) -> dict:
 
 @app.get("/dossiers")
 def lister():
-    return [{"id": f.stem, "client": json.loads(f.read_text(encoding="utf-8"))["formulaire"]["emprunteur"]["nom"]}
-            for f in sorted(DOSSIERS.glob("*.json"))]
+    """Liste des dossiers avec le nom du client, le statut BOSS et la date de dernière modification."""
+    liste = []
+    for f in sorted(DOSSIERS.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        moments = [f.stat().st_mtime] + [n.stat().st_mtime for n in NOTES_ECRITES.glob(f"{f.stem}_*.json")]
+        liste.append({"id": f.stem, "client": d["formulaire"]["emprunteur"]["nom"], "statut_boss": d.get("statut", ""),
+                      "modifie": datetime.fromtimestamp(max(moments)).isoformat(timespec="minutes")})
+    return liste
 
 
 @app.get("/dossiers/{dossier_id}")

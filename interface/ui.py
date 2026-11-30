@@ -40,10 +40,10 @@ CSS = f"""
   [data-testid="stHeader"] {{ background: transparent; }}
 
   /* Barre latérale claire */
-  [data-testid="stSidebar"] {{ border-right: 1px solid #E7E3DA; }}
+  [data-testid="stSidebar"] {{ border-right: 1px solid #E1E7EF; }}
 
   /* Panneaux : st.container(border=True, key="panneau-...") */
-  [class*="st-key-panneau"] {{ background: #FFFFFF; border-radius: 12px !important; border-color: #E7E3DA !important;
+  [class*="st-key-panneau"] {{ background: #FFFFFF; border-radius: 14px !important; border-color: #E1E7EF !important;
                                box-shadow: 0 1px 2px rgba(11,36,64,.04), 0 2px 8px rgba(11,36,64,.04); }}
   [class*="st-key-panneau-approbation"] {{ border-top: 3px solid {MARINE_700} !important; }}
   [class*="st-key-carte"] {{ border-radius: 10px !important; border-color: #E7E3DA !important; background:#FFFFFF; }}
@@ -103,8 +103,46 @@ CSS = f"""
   [class*="st-key-pas-"][class*="-encours"] button::before {{ background: {MARINE_900}; border-color: {MARINE_900}; color: #FFFFFF;
       box-shadow: 0 0 0 4px rgba(194,149,69,.35); }}
   [class*="st-key-pas-"][class*="-encours"] button p {{ color: {MARINE_900}; font-weight: 600; }}
+  /* Bandeau du dossier : la couleur de la marque en haut de page */
+  .bandeau {{ background: {MARINE_900}; border-radius: 14px; padding: 20px 24px 18px; margin: 0 0 16px;
+              border-bottom: 3px solid {OR_FOND_FONCE}; color: {CREME}; }}
+  .b-haut {{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }}
+  .b-ariane {{ color:{PIERRE[300]}; font-size:12px; }}
+  .b-ariane .mono {{ color:#FFFFFF; }}
+  .b-nom {{ font-size:26px; line-height:34px; font-weight:600; color:#FFFFFF; letter-spacing:-.01em; }}
+  .b-sous {{ color:{PIERRE[300]}; font-size:13px; margin-top:2px; }}
+  .b-chiffres {{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }}
+  .b-chiffre {{ flex:1; min-width:130px; background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10);
+                border-radius:10px; padding:8px 12px; }}
+  .b-chiffre .lib {{ display:block; color:{PIERRE[300]}; font-size:12px; }}
+  .b-chiffre .val {{ display:block; color:#FFFFFF; font-size:18px; line-height:26px; font-weight:600; font-variant-numeric: tabular-nums; }}
+
+  /* Liste des clients (barre latérale) : boutons radio présentés en lignes */
+  [class*="st-key-liste-clients"] [role="radiogroup"] {{ gap: 2px; }}
+  [class*="st-key-liste-clients"] label[data-baseweb="radio"] {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
+      border-left:3px solid transparent; cursor:pointer; transition: background .15s; }}
+  [class*="st-key-liste-clients"] label[data-baseweb="radio"] > div:first-child {{ display:none; }}
+  [class*="st-key-liste-clients"] label[data-baseweb="radio"]:hover {{ background:{MARINE_50}; }}
+  [class*="st-key-liste-clients"] label[data-baseweb="radio"]:has(input:checked) {{ background:{MARINE_50};
+      border-left-color:{OR_FOND_CLAIR}; }}
+  [class*="st-key-liste-clients"] label[data-baseweb="radio"] p {{ font-weight:600; color:{MARINE_900}; }}
+
+  /* Carte de la frise : les étapes se lisent comme des boutons */
+  [class*="st-key-carte-frise"] {{ background:#FFFFFF; border:1px solid #E1E7EF; border-radius:14px; padding:12px 16px 6px; }}
+  .frise-titre {{ font-size:12px; font-weight:600; color:{MARINE_900}; text-transform:uppercase; letter-spacing:.06em; }}
+  .frise-titre span {{ text-transform:none; letter-spacing:0; font-weight:400; color:{PIERRE[500]}; }}
+  [class*="st-key-pas-"] button {{ cursor:pointer; border-radius:10px !important; transition: background .15s; }}
+  [class*="st-key-pas-"] button:hover {{ background:{MARINE_50} !important; }}
+  [class*="st-key-pas-"] button:hover::before {{ border-color:{MARINE_700}; }}
+  [class*="st-key-pas-"] button:hover p {{ text-decoration: underline; text-underline-offset: 3px; }}
+  [class*="st-key-pas-"][class*="-afaire"] button::before {{ background:{MARINE_50}; border-color:#C5D3E3; color:{MARINE_700}; }}
+
+  /* Titres de panneau en marine, onglets et mesures teintés */
+  [class*="st-key-panneau"] h3 {{ color:{MARINE_900}; }}
+  .mesure {{ background:{MARINE_50} !important; }}
 </style>
 """
+
 
 def appliquer_style():
     st.markdown(CSS, unsafe_allow_html=True)
@@ -171,3 +209,20 @@ def css_frise(etapes):
     regles = [f'.st-key-pas-{rang}-{etat} button::before {{ content: "{"✓" if etat == "fait" else rang}"; }}'
               for rang, etat in etapes]
     st.markdown("<style>" + "\n".join(regles) + "</style>", unsafe_allow_html=True)
+
+
+def date_courte(iso):
+    """« 2026-11-29T19:12 » -> « 29 nov. » (ou « 29 nov. 2025 » si ce n'est pas l'année en cours)."""
+    try:
+        moment = datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return "—"
+    mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."]
+    texte = f"{moment.day} {mois[moment.month - 1]}"
+    return texte if moment.year == datetime.now().year else f"{texte} {moment.year}"
+
+
+def pastille_statut(statut):
+    """Statut du dossier dans la liste, en couleur (Markdown de Streamlit)."""
+    couleur = {"Note approuvée": "green", "Analysé": "blue", "Brouillon rejeté": "gray"}.get(statut, "orange")
+    return f":{couleur}[{statut}]"

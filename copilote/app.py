@@ -59,9 +59,40 @@ def sante():
     return {"statut": "ok", "mode_llm": os.getenv("LLM_MODE", "openai"), "modele": os.getenv("OPENAI_MODEL")}
 
 
+def etat_dossiers() -> dict:
+    """État de chaque dossier dans Nota Bene : dernière activité et avancement (analysé, approuvé…)."""
+    etats = {}
+
+    def noter(dossier_id, moment, statut=None, rang=0):
+        e = etats.setdefault(dossier_id, {"activite": 0, "statut_nb": "À analyser", "rang": 0})
+        e["activite"] = max(e["activite"], moment)
+        if statut and rang >= e["rang"]:
+            e["statut_nb"], e["rang"] = statut, rang
+
+    for f in (DATA / "brouillons").glob("*.json"):
+        noter(json.loads(f.read_text(encoding="utf-8"))["dossier_id"], f.stat().st_mtime, "Analysé", 1)
+    for f in (DATA / "corrections").glob("*.json"):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        noter(c["dossier_id"], f.stat().st_mtime, "Note approuvée" if c["approuve"] else "Brouillon rejeté", 2)
+    for sous in ("courriels", "appels"):
+        for dossier_ajouts in (DATA / sous).glob("*"):
+            for f in dossier_ajouts.glob("*.json"):
+                noter(dossier_ajouts.name, f.stat().st_mtime)
+    return etats
+
+
 @app.get("/dossiers")
 def dossiers():
-    return boss.lister_dossiers()
+    """Dossiers BOSS enrichis de leur état dans Nota Bene, du plus récemment modifié au plus ancien."""
+    etats = etat_dossiers()
+    liste = []
+    for d in boss.lister_dossiers():
+        e = etats.get(d["id"], {})
+        modifie = d.get("modifie", "")
+        if e.get("activite"):
+            modifie = max(modifie, datetime.fromtimestamp(e["activite"]).isoformat(timespec="minutes"))
+        liste.append({**d, "modifie": modifie, "statut_nb": e.get("statut_nb", "À analyser")})
+    return sorted(liste, key=lambda d: d["modifie"], reverse=True)
 
 
 @app.get("/dossiers/{dossier_id}")
