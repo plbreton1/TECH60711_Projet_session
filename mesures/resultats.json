@@ -1,0 +1,162 @@
+{
+  "resume": {
+    "courriels_rappel": 1.0,
+    "courriels_precision": 0.95,
+    "signalements_rappel": 0.95,
+    "signalements_precision": 0.418,
+    "points_rappel": 1.0,
+    "points_precision": 0.75,
+    "elements_non_sources": 0.0,
+    "analyses": 10,
+    "duree_totale_min": 12.7,
+    "jetons_entree": 28739,
+    "jetons_sortie": 72197,
+    "dossiers_sans_ecart_avec_fausse_alerte": 0
+  },
+  "details": [
+    {
+      "dossier": "D-001",
+      "essai": 1,
+      "nb_ecarts_caches": 6,
+      "duree_s": 49.6,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.83,
+      "signalements_precision": 0.71,
+      "ecarts_manques": [
+        "E4"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-002",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 56.8,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.4,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-003",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 43.2,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.4,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-004",
+      "essai": 1,
+      "nb_ecarts_caches": 3,
+      "duree_s": 51.2,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 0.67,
+      "signalements_precision": 0.5,
+      "ecarts_manques": [
+        "E1"
+      ],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-005",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 66.5,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.57,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-006",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 62.5,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.17,
+      "ecarts_manques": [],
+      "points_rappel": null,
+      "points_precision": 0.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-007",
+      "essai": 1,
+      "nb_ecarts_caches": 4,
+      "duree_s": 63.6,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 0.5,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.57,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-008",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 45.8,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-009",
+      "essai": 1,
+      "nb_ecarts_caches": 2,
+      "duree_s": 46.8,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.33,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 1.0,
+      "elements_non_sources": 0
+    },
+    {
+      "dossier": "D-010",
+      "essai": 1,
+      "nb_ecarts_caches": 1,
+      "duree_s": 38.0,
+      "courriels_rappel": 1.0,
+      "courriels_precision": 1.0,
+      "signalements_rappel": 1.0,
+      "signalements_precision": 0.2,
+      "ecarts_manques": [],
+      "points_rappel": 1.0,
+      "points_precision": 0.5,
+      "elements_non_sources": 0
+    }
+  ]
+}
