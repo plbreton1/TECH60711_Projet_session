@@ -49,7 +49,8 @@ CSS = f"""
   [data-testid="stSidebarContent"] {{ background: #FFFFFF; }}
   /* En-tête (bouton de repli) et bloc de marque restent fixes ; la liste défile dessous. */
   [data-testid="stSidebarHeader"] {{ background: {MARINE_900}; position: sticky; top: 0; z-index: 5;
-                                      height: 3.75rem; min-height: 3.75rem; box-sizing: border-box; }}
+                                      height: 3.75rem; min-height: 3.75rem; box-sizing: border-box; margin-bottom: 0;
+                                      box-shadow: -60px 0 0 {MARINE_900}, 60px 0 0 {MARINE_900}; }}
   [data-testid="stSidebarHeader"] button, [data-testid="stSidebarHeader"] svg {{ color: {CREME} !important; }}
   [class*="st-key-rail-haut"],
   [data-testid="stLayoutWrapper"]:has(> [class*="st-key-rail-haut"]) {{
@@ -61,14 +62,16 @@ CSS = f"""
   .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
                  color:{PIERRE[500]}; margin:4px 0 6px; }}
 
-  [class*="st-key-liste-clients"] [role="radiogroup"] {{ gap: 2px; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
+  [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {{ gap: 2px; }}
+  [data-testid="stSidebar"] [data-testid="stRadio"] label {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
       border-left:3px solid transparent; cursor:pointer; transition: background .15s; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] label > div:not(:has(p, [data-testid="stMarkdownContainer"])) {{ display:none !important; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] label input {{ display:none; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label:hover {{ background:{MARINE_50}; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label:has(input:checked) {{ background:{MARINE_50}; border-left-color:{OR_FOND_CLAIR}; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label p {{ font-weight:600; color:{MARINE_900}; }}
+  /* Pas de pastille ronde : la ligne entière sert de bouton. */
+  [data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child:not(:has(p)),
+  [data-testid="stSidebar"] [data-testid="stRadio"] label > div:not(:has(p, [data-testid="stMarkdownContainer"])) {{ display:none !important; }}
+  [data-testid="stSidebar"] [data-testid="stRadio"] label input {{ display:none; }}
+  [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{ background:{MARINE_50}; }}
+  [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{ background:{MARINE_50}; border-left-color:{OR_FOND_CLAIR}; }}
+  [data-testid="stSidebar"] [data-testid="stRadio"] label p {{ font-weight:600; color:{MARINE_900}; }}
 
   /* ===== Le dossier : un onglet de chemise posé sur une feuille ===== */
   .dossier {{ margin: 0 0 18px; }}
