@@ -46,10 +46,17 @@ CSS = f"""
 
   /* ===== Barre latérale : bloc de marque marine, puis liste des clients ===== */
   [data-testid="stSidebar"] {{ border-right: 1px solid #E1E7EF; overflow-x: hidden; }}
-  [data-testid="stSidebarContent"] {{ background: linear-gradient({MARINE_900} 0 9rem, #FFFFFF 9rem); }}
-  [data-testid="stSidebarHeader"] {{ background: {MARINE_900}; }}
+  [data-testid="stSidebarContent"] {{ background: #FFFFFF; }}
+  /* En-tête (bouton de repli) et bloc de marque restent fixes ; la liste défile dessous. */
+  [data-testid="stSidebarHeader"] {{ background: {MARINE_900}; position: sticky; top: 0; z-index: 5;
+                                      height: 3.75rem; min-height: 3.75rem; box-sizing: border-box; }}
   [data-testid="stSidebarHeader"] button, [data-testid="stSidebarHeader"] svg {{ color: {CREME} !important; }}
-  .marque {{ background: {MARINE_900}; margin: -1.25rem -60px 18px; padding: 6px 60px 34px; }}
+  [class*="st-key-rail-haut"],
+  [data-testid="stLayoutWrapper"]:has(> [class*="st-key-rail-haut"]) {{
+      position: sticky; top: 3.75rem; z-index: 4; background: #FFFFFF; }}
+  [class*="st-key-rail-haut"] {{ padding-bottom: 10px; border-bottom: 1px solid #E1E7EF;
+                                  box-shadow: -60px 0 0 #FFFFFF, 60px 0 0 #FFFFFF; }}
+  .marque {{ background: {MARINE_900}; margin: -1.25rem -60px 8px; padding: 6px 60px 34px; }}
   .marque img {{ width: 172px; display: block; }}
   .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
                  color:{PIERRE[500]}; margin:4px 0 6px; }}
@@ -57,8 +64,8 @@ CSS = f"""
   [class*="st-key-liste-clients"] [role="radiogroup"] {{ gap: 2px; }}
   [class*="st-key-liste-clients"] [role="radiogroup"] > label {{ width:100%; padding:8px 10px; margin:0; border-radius:8px;
       border-left:3px solid transparent; cursor:pointer; transition: background .15s; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label > div:not(:has(p)) {{ display:none !important; }}
-  [class*="st-key-liste-clients"] [role="radiogroup"] > label input {{ display:none; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] label > div:not(:has(p, [data-testid="stMarkdownContainer"])) {{ display:none !important; }}
+  [class*="st-key-liste-clients"] [role="radiogroup"] label input {{ display:none; }}
   [class*="st-key-liste-clients"] [role="radiogroup"] > label:hover {{ background:{MARINE_50}; }}
   [class*="st-key-liste-clients"] [role="radiogroup"] > label:has(input:checked) {{ background:{MARINE_50}; border-left-color:{OR_FOND_CLAIR}; }}
   [class*="st-key-liste-clients"] [role="radiogroup"] > label p {{ font-weight:600; color:{MARINE_900}; }}
@@ -88,9 +95,19 @@ CSS = f"""
   .f-pied {{ color:{PIERRE[500]}; font-size:12px; margin-top:10px; position:relative; }}
 
   /* ===== Frise des étapes : chevrons accolés, comme le toit du logo ===== */
-  [class*="st-key-carte-frise"] {{ margin-bottom: 6px; }}
-  .frise-titre {{ font-size:12px; color:{PIERRE[500]}; margin-bottom:2px; }}
+  /* La frise reste fixée en haut au défilement, avec l'essentiel du dossier. */
+  [class*="st-key-carte-frise"],
+  [data-testid="stLayoutWrapper"]:has(> [class*="st-key-carte-frise"]) {{
+      position: sticky; top: 0; z-index: 999991; background: #EDF1F6; }}
+  [class*="st-key-carte-frise"] {{ padding: 10px 0 12px; margin-bottom: 6px; border-bottom: 1px solid #DCE4EE;
+                                    box-shadow: -32px 0 0 #EDF1F6, 32px 0 0 #EDF1F6; }}
+  .frise-titre {{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
+                  font-size:12px; color:{PIERRE[500]}; margin-bottom:2px; }}
   .frise-titre b {{ color:{MARINE_900}; font-weight:600; }}
+  .frise-client {{ font-size:14px; color:{MARINE_900}; }}
+  .frise-client .nom {{ font-family:"Lora", Georgia, serif; font-weight:600; font-size:17px; }}
+  .frise-client .mono {{ font-size:12px; color:{PIERRE[500]}; margin-right:8px; }}
+  .frise-client .chiffres {{ color:{PIERRE[500]}; font-size:13px; margin-left:10px; }}
   [class*="st-key-carte-frise"] [data-testid="stHorizontalBlock"] {{ gap: 4px !important; }}
   [class*="st-key-pas-"] {{ width:100% !important; }}
   [class*="st-key-pas-"] .stButton, [class*="st-key-pas-"] button {{ width:100%; }}
@@ -127,7 +144,8 @@ CSS = f"""
   .paire:last-child {{ border-bottom:none; }}
   .paire .lib {{ color:{PIERRE[500]}; }}
   .paire .val {{ color:{MARINE_900}; font-weight:500; text-align:right; font-variant-numeric: tabular-nums; }}
-  .mesure {{ background:{MARINE_50}; border-radius:10px; padding:10px 14px; }}
+  .mesure {{ background:{MARINE_50}; border-radius:10px; padding:12px 16px; margin-bottom:14px; min-height:78px;
+              box-sizing:border-box; }}
   .mesure .lib {{ display:block; color:{PIERRE[500]}; font-size:12px; }}
   .mesure .val {{ display:block; font-size:22px; line-height:30px; font-weight:600; color:{MARINE_900};
                   font-variant-numeric: tabular-nums; }}

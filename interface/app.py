@@ -69,11 +69,12 @@ sante = sante or {"mode_llm": "inconnu"}
 par_id = {d["id"]: d for d in dossiers}
 
 with st.sidebar:
-    st.markdown('<div class="marque"><img src="app/static/nota-bene-logo-principal-clair.svg" alt="Nota Bene"></div>',
-                unsafe_allow_html=True)
-    st.markdown(f'<div class="rail-titre">Dossiers clients · {len(dossiers)}</div>', unsafe_allow_html=True)
-    recherche = st.text_input("Rechercher un dossier", placeholder="Rechercher un nom ou un numéro",
-                              label_visibility="collapsed", icon=":material/search:")
+    with st.container(key="rail-haut"):  # logo et recherche fixes, la liste défile dessous
+        st.markdown('<div class="marque"><img src="app/static/nota-bene-logo-principal-clair.svg" alt="Nota Bene"></div>',
+                    unsafe_allow_html=True)
+        st.markdown(f'<div class="rail-titre">Dossiers clients · {len(dossiers)}</div>', unsafe_allow_html=True)
+        recherche = st.text_input("Rechercher un dossier", placeholder="Rechercher un nom ou un numéro",
+                                  label_visibility="collapsed", icon=":material/search:")
     visibles = [d for d in dossiers if recherche.lower() in f"{d['id']} {d['client']}".lower()] if recherche else dossiers
     actuel = etat("dossier_choisi")
     if actuel in par_id and actuel not in [d["id"] for d in visibles]:
@@ -171,8 +172,11 @@ etats = [(rang, "encours" if cle == vue else "fait" if faits[cle] else "afaire")
 rang_actuel = next(rang for rang, (cle, _) in enumerate(ETAPES, start=1) if cle == vue)
 nb_faites = sum(faits.values())
 with st.container(key="carte-frise"):
-    st.markdown(f'<div class="frise-titre"><b>Étape {rang_actuel} sur 5 · {dict(ETAPES)[vue]}</b> · '
-                f'{ui.pluriel(nb_faites, "étape terminée", "étapes terminées")} · cliquez sur une étape pour y aller</div>',
+    st.markdown(f'<div class="frise-titre"><span class="frise-client"><span class="mono">{dossier_id}</span>'
+                f'<span class="nom">{f["emprunteur"]["nom"]}</span>'
+                f'<span class="chiffres">{chiffres[0][1]} demandés · prêt-valeur {chiffres[4][1]}</span></span>'
+                f'<span><b>Étape {rang_actuel} sur 5 · {dict(ETAPES)[vue]}</b> · '
+                f'{ui.pluriel(nb_faites, "étape terminée", "étapes terminées")} · cliquez sur une étape pour y aller</span></div>',
                 unsafe_allow_html=True)
     colonnes = st.columns(5)
     for (rang, etat_), (cle, nom), colonne in zip(etats, ETAPES, colonnes):
