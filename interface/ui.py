@@ -54,7 +54,7 @@ CSS = f"""
   [data-testid="stSidebarHeader"] button, [data-testid="stSidebarHeader"] svg {{ color: {CREME} !important; }}
   [class*="st-key-rail-haut"],
   [data-testid="stLayoutWrapper"]:has(> [class*="st-key-rail-haut"]) {{
-      position: sticky; top: 3.75rem; z-index: 4; background: #FFFFFF; }}
+      position: sticky; top: 3.75rem; z-index: 6; background: #FFFFFF; }}
   [class*="st-key-rail-haut"] {{ padding-bottom: 10px; border-bottom: 1px solid #E1E7EF;
                                   box-shadow: -60px 0 0 #FFFFFF, 60px 0 0 #FFFFFF; }}
   .marque {{ background: {MARINE_900}; margin: -1.25rem -60px 8px; padding: 6px 60px 34px; }}
