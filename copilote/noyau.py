@@ -228,10 +228,15 @@ def _correspond(attendu: dict, obtenu: dict) -> bool:
     return _correspond_champ(attendu, obtenu)
 
 
+ALIAS_CHAMPS = {"propriete": ("montant_demande", "p:montant_demande", "produit_demande", "prix_achat")}
+
+
 def _correspond_champ(attendu: dict, obtenu: dict) -> bool:
     # Correspondance sur le champ seulement : « contradiction » et « contexte » se chevauchent souvent.
     a, o = attendu["champ"].lower(), (obtenu.get("champ") or "").lower()
-    return o == a or o.startswith(a + ".") or o.startswith(a + "_")
+    if o == a or o.startswith(a + ".") or o.startswith(a + "_"):
+        return True
+    return any(o == x or o.startswith(x + ".") for x in ALIAS_CHAMPS.get(a, ()))  # conséquence directe du même écart
 
 
 def comparer(resultat: dict, attendus: dict) -> dict:

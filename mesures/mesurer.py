@@ -13,7 +13,9 @@ Les résultats sont écrits dans mesures/resultats.json (une ligne par dossier e
 import argparse
 import json
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -44,6 +46,7 @@ def main():
     p.add_argument("--repetitions", type=int, default=1)
     p.add_argument("--limite", type=int, help="nombre maximal de dossiers (pour un essai)")
     p.add_argument("--dossiers", help="liste de dossiers séparés par des virgules, ex. D-001,D-002")
+    p.add_argument("--parallele", type=int, default=1, help="nombre de dossiers traités en même temps (ex. 4)")
     args = p.parse_args()
 
     fichiers = sorted(ATTENDUS.glob("D-*.json"))
@@ -54,8 +57,10 @@ def main():
         fichiers = fichiers[:args.limite]
 
     lignes, jetons = [], {"entree": 0, "sortie": 0}
+    verrou = threading.Lock()
     debut = time.perf_counter()
-    for n, f in enumerate(fichiers, start=1):
+
+    def traiter(n, f):
         attendus = json.loads(f.read_text(encoding="utf-8"))
         dossier_id = attendus["dossier"]
         for essai in range(1, args.repetitions + 1):
@@ -64,21 +69,27 @@ def main():
                 for c in releve["courriels"]:
                     appel(args.url, "POST", f"/dossiers/{dossier_id}/courriels/joindre", {"boite_id": c["id"]})
                 resultat = appel(args.url, "POST", f"/dossiers/{dossier_id}/brouillon")
-            except urllib.error.HTTPError as e:
-                print(f"{dossier_id} : erreur {e.code} : {e.read().decode('utf-8')[:200]}")
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+                detail = e.read().decode("utf-8")[:200] if isinstance(e, urllib.error.HTTPError) else str(e)
+                print(f"{dossier_id} : erreur : {detail}")
                 continue
-            for source in (releve.get("jetons"), resultat.get("_jetons")):
-                for cle in jetons:
-                    jetons[cle] += (source or {}).get(cle, 0)
             ligne = {"dossier": dossier_id, "essai": essai, "nb_ecarts_caches": len(attendus["signalements"]),
                      "duree_s": resultat.get("duree_s"), "duree_releve_s": releve.get("duree_s"),
                      "jetons": {"releve": releve.get("jetons"), "analyse": resultat.get("_jetons")},
                      **comparer_releve(releve["courriels"], attendus), **comparer(resultat, attendus),
                      **detail_ecarts(resultat, attendus)}
-            lignes.append(ligne)
-            print(f"[{n}/{len(fichiers)}] {dossier_id} essai {essai} : "
-                  f"écarts trouvés {ligne['signalements_rappel']}, précision {ligne['signalements_precision']}, "
-                  f"non sourcés {ligne['elements_non_sources']}, courriels {ligne['courriels_rappel']}")
+            with verrou:
+                for source in (releve.get("jetons"), resultat.get("_jetons")):
+                    for cle in jetons:
+                        jetons[cle] += (source or {}).get(cle, 0)
+                lignes.append(ligne)
+                print(f"[{len(lignes)}/{len(fichiers) * args.repetitions}] {dossier_id} essai {essai} : "
+                      f"écarts trouvés {ligne['signalements_rappel']}, précision {ligne['signalements_precision']}, "
+                      f"non sourcés {ligne['elements_non_sources']}, courriels {ligne['courriels_rappel']}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=max(1, args.parallele)) as executeur:
+        list(executeur.map(lambda p: traiter(*p), enumerate(fichiers, start=1)))
+    lignes.sort(key=lambda l: (l["dossier"], l["essai"]))
 
     resume = {m: moyenne([l.get(m) for l in lignes]) for m in MESURES}
     resume.update({"analyses": len(lignes), "duree_totale_min": round((time.perf_counter() - debut) / 60, 1),

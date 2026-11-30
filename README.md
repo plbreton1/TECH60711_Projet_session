@@ -120,7 +120,7 @@ docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml
 docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml down
 ```
 
-La deuxième commande fait un essai sur 10 dossiers (pour estimer le coût), la troisième mesure tous les dossiers. Options : `--dossiers D-001,D-002`, `--repetitions 3`.
+La deuxième commande fait un essai sur 10 dossiers (pour estimer le coût), la troisième mesure tous les dossiers. Options : `--parallele 4` (4 dossiers à la fois, beaucoup plus rapide), `--dossiers D-001,D-002`, `--repetitions 3`. Avant de relancer une série complète, vider `mesures/donnees/` pour repartir de zéro.
 
 Pour chaque dossier, le script fait ce que ferait le conseiller : repérer les courriels du dossier, les ajouter, puis lancer l'analyse. Il mesure :
 - le **tri des courriels** : rappel (courriels pertinents retenus) et précision (courriels retenus qui sont vraiment pertinents) ;

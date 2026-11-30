@@ -29,7 +29,8 @@
       "montant": 73400,
       "provenance": "Vente d'une propriété"
     },
-    "passifs": []
+    "passifs": [],
+    "passifs_declaration": "Aucune dette déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -57,6 +58,18 @@
       "type": "avis_de_cotisation",
       "date": "2026-05-01",
       "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 949, rue Saint-Denis, Blainville"
+    },
+    {
+      "id": "D4",
+      "type": "acte_vente",
+      "date": "2026-10-05",
+      "description": "Acte de vente de la propriété actuelle et état de compte du notaire (mise de fonds)"
     }
   ],
   "courriels": [],

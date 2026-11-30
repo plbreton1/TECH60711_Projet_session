@@ -35,7 +35,8 @@
         "paiement_mensuel": 530,
         "solde": 30300
       }
-    ]
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -63,6 +64,24 @@
       "type": "avis_de_cotisation",
       "date": "2026-05-01",
       "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Centre de services scolaire des Rivières (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 96, rue des Bouleaux, Laval"
+    },
+    {
+      "id": "D5",
+      "type": "acte_vente",
+      "date": "2026-10-05",
+      "description": "Acte de vente de la propriété actuelle et état de compte du notaire (mise de fonds)"
     }
   ],
   "courriels": [],

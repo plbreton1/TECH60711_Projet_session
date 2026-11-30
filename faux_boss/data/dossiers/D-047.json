@@ -35,7 +35,8 @@
         "paiement_mensuel": 580,
         "solde": 27000
       }
-    ]
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -63,6 +64,18 @@
       "type": "avis_de_cotisation",
       "date": "2026-05-01",
       "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 1302, rue des Ormes, Montréal"
+    },
+    {
+      "id": "D4",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
     }
   ],
   "courriels": [],

@@ -135,6 +135,18 @@ class Generateur:
                      {"id": "D2", "type": "avis_de_cotisation", "date": "2026-05-01", "description": "Avis de cotisation 2025"}]
         if employeur == "Travailleur autonome":
             documents.append({"id": "D3", "type": "avis_de_cotisation", "date": "2025-05-03", "description": "Avis de cotisation 2024"})
+        # Documents habituels d'un dossier complet (sans tirage au hasard : la suite aléatoire reste la même)
+        if employeur != "Travailleur autonome":
+            documents.append({"id": "", "type": "lettre_emploi", "date": "2026-09-30",
+                              "description": f"Lettre d'emploi de {employeur}, confirmant le poste, la date d'embauche et le salaire"})
+        documents.append({"id": "", "type": "promesse_achat", "date": "2026-09-25",
+                          "description": f"Promesse d'achat acceptée pour le {adresse}"})
+        preuve = {"Épargnes personnelles": ("releve_placement", "Relevé de compte d'épargne des 90 derniers jours"),
+                  "REER (Régime d'accession à la propriété)": ("releve_reer", "Relevé REER et formulaire de retrait du RAP"),
+                  "Vente d'une propriété": ("acte_vente", "Acte de vente de la propriété actuelle et état de compte du notaire")}[provenance]
+        documents.append({"id": "", "type": preuve[0], "date": "2026-10-05", "description": f"{preuve[1]} (mise de fonds)"})
+        for i, doc in enumerate(documents, start=1):
+            doc["id"] = f"D{i}"
 
         d = {"id": did, "statut": "En préparation", "conseiller": "Conseiller test",
              "formulaire": {
@@ -146,7 +158,9 @@ class Generateur:
                  "propriete": {"adresse": adresse, "type": r.choice(["Maison unifamiliale", "Condominium", "Jumelé", "Maison de ville"]),
                                "usage": "Occupation par le propriétaire", "prix_achat": prix},
                  "mise_de_fonds": {"montant": mise, "provenance": provenance},
-                 "passifs": passifs},
+                 "passifs": passifs,
+                 "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur" if passifs
+                                        else "Aucune dette déclarée par l'emprunteur"},
              "produit_demande": {"type": "Prêt hypothécaire à l'achat", "terme": r.choice(["5 ans fixe", "5 ans fixe", "3 ans fixe", "5 ans variable"]),
                                  "amortissement_ans": r.choice([25, 25, 30]), "montant_demande": prix - mise},
              "notes_anterieures": [{"id": "N1", "date": "2026-09-2" + str(r.randint(0, 9)), "auteur": "Conseiller test",
@@ -220,7 +234,9 @@ class Generateur:
             ecart("contexte", "propriete", "Intention de louer une partie de la propriété, non déclarée (usage)")
             attendus["points_attention"].append("propriete_particuliere")
         if "avis_manquant" in ecarts:
-            d["documents_deposes"] = [doc for doc in d["documents_deposes"] if doc["id"] != "D3"]
+            d["documents_deposes"] = [doc for doc in d["documents_deposes"] if doc["description"] != "Avis de cotisation 2024"]
+            for i, doc in enumerate(d["documents_deposes"], start=1):
+                doc["id"] = f"D{i}"
             ecart("manquant", "document:avis_de_cotisation", "Un seul avis de cotisation pour un travailleur autonome (deux années requises)")
 
         # Appel transcrit : tours de base + faits cachés + conclusion

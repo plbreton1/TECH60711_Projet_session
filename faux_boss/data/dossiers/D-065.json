@@ -35,7 +35,8 @@
         "paiement_mensuel": 560,
         "solde": 13300
       }
-    ]
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -69,6 +70,18 @@
       "type": "avis_de_cotisation",
       "date": "2025-05-03",
       "description": "Avis de cotisation 2024"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 2586, rue du Collège, Laval"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
     }
   ],
   "courriels": [],

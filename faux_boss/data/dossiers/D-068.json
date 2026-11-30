@@ -35,7 +35,8 @@
         "paiement_mensuel": 290,
         "solde": 9900
       }
-    ]
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -63,6 +64,24 @@
       "type": "avis_de_cotisation",
       "date": "2026-05-01",
       "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Pharmacie du Quartier (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 1772, rue Principale, Québec"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
     }
   ],
   "courriels": [],
