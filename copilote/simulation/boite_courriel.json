@@ -1,0 +1,19 @@
+{
+  "_note": "Boîte courriel SIMULÉE du conseiller (données fictives). Dans la solution complète, Nota Bene se connecterait à la vraie boîte (Outlook ou Gmail). Elle mélange volontairement des courriels pertinents pour D-001, des courriels d'autres clients et des courriels sans rapport, pour démontrer le tri.",
+  "courriels": [
+    {"id": "M1", "date": "2026-10-14", "de": "marie-eve.tremblay@exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Documents pour ma demande",
+     "corps": "Bonjour, je vous envoie mon talon de paie et mon avis de cotisation. Pour la mise de fonds, je voulais préciser que 15 000 $ viennent d'un don de mes parents, le reste vient de mes épargnes. Merci !"},
+    {"id": "M2", "date": "2026-10-15", "de": "taux@preteur-exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Nouveaux taux fixes 5 ans – semaine du 15 octobre",
+     "corps": "Bonjour à tous nos partenaires courtiers, voici la grille de taux en vigueur cette semaine. Le taux fixe 5 ans assuré passe à 4,39 %. Communiquez avec votre directeur de compte pour toute question."},
+    {"id": "M3", "date": "2026-10-17", "de": "julien.gagnon@exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Question sur mon renouvellement",
+     "corps": "Bonjour, mon hypothèque arrive à échéance en mars. Est-ce que je peux commencer à magasiner un taux dès maintenant ? Mon condo est à Laval."},
+    {"id": "M4", "date": "2026-10-20", "de": "s.lavoie@immobilier-exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "123, rue des Érables – promesse d'achat acceptée",
+     "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Tremblay sur le 123, rue des Érables à Sherbrooke a été acceptée au prix de 425 000 $. La prise de possession est prévue le 15 janvier. Le vendeur a accepté une condition d'inspection jusqu'au 28 octobre. Sophie Lavoie, courtière immobilière"},
+    {"id": "M5", "date": "2026-10-21", "de": "infolettre@association-exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Infolettre – formation continue de novembre",
+     "corps": "Inscrivez-vous à nos formations de novembre : conformité, cybersécurité et nouvelles règles de qualification."},
+    {"id": "M6", "date": "2026-10-23", "de": "marie-eve.tremblay@exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Re: Documents pour ma demande",
+     "corps": "Petite précision : mes parents vont signer la lettre de don ce week-end, je vous l'envoie lundi. Aussi, la Clinique Boréale m'offre une prime de signature de 3 000 $ versée en janvier."},
+    {"id": "M7", "date": "2026-10-24", "de": "sylvie.roy@exemple.ca", "a": "conseiller@courtier-exemple.ca", "objet": "Pré-approbation",
+     "corps": "Bonjour, nous aimerions obtenir une pré-approbation pour un jumelé à Longueuil, budget autour de 550 000 $. Quand seriez-vous disponible ?"}
+  ]
+}

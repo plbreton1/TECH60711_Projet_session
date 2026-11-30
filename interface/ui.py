@@ -14,7 +14,6 @@ OR_FOND_FONCE = "#C29545"   # or-500
 CREME, IVOIRE = "#F3EEE2", "#F7F5F0"
 PIERRE = {500: "#5A6573", 400: "#8C939C", 300: "#C9D1DA", 200: "#DED9CF", 100: "#EEEAE2"}
 ROUGE, VERT = "#B42318", "#1E6B3A"
-LUEUR = "radial-gradient(ellipse 110% 90% at 50% 0%, #174A78 0%, #0B2440 55%, #06182B 100%)"
 
 # Losanges : style -> (texte, fond)
 ETIQUETTES = {
@@ -32,60 +31,80 @@ TYPES_ECART = {  # type renvoyé par le modèle -> (libellé, style, ordre de gr
 }
 ICONES_SOURCE = {"F": "description", "P": "description", "C": "mail", "T": "call", "D": "attach_file", "N": "sticky_note_2"}
 NOMS_TYPE = {"F": "Formulaire", "P": "Produit demandé", "C": "Courriel", "T": "Appel", "D": "Document", "N": "Note"}
-PROVENANCES = {"boss": "Dossier BOSS", "nota_bene": "Ajouté dans Nota Bene"}
+PROVENANCES = {"boss": "Dossier BOSS", "boite_courriel": "Boîte courriel", "nota_bene": "Ajouté dans Nota Bene"}
+STATUTS_FAIT = {"nouveau": ("Nouveau", "contexte"), "contradiction": ("Contradiction", "contradiction"), "confirme": ("Confirmé", "succes")}
 
 CSS = f"""
 <style>
-  .block-container {{ padding-top: 1.5rem; max-width: 1200px; }}
+  .block-container {{ padding-top: 1.75rem; max-width: 1200px; }}
   [data-testid="stHeader"] {{ background: transparent; }}
 
-  /* Barre latérale : la lueur marine, seul dégradé de l'interface */
-  [data-testid="stSidebar"] > div:first-child {{ background: {LUEUR}; }}
-  [data-testid="stSidebar"] code {{ color: {CREME}; }}
+  /* Barre latérale claire */
+  [data-testid="stSidebar"] {{ border-right: 1px solid #E7E3DA; }}
 
   /* Panneaux : st.container(border=True, key="panneau-...") */
-  [class*="st-key-panneau"] {{ background: #FFFFFF; }}
+  [class*="st-key-panneau"] {{ background: #FFFFFF; border-radius: 12px !important; border-color: #E7E3DA !important;
+                               box-shadow: 0 1px 2px rgba(11,36,64,.04), 0 2px 8px rgba(11,36,64,.04); }}
   [class*="st-key-panneau-approbation"] {{ border-top: 3px solid {MARINE_700} !important; }}
+  [class*="st-key-carte"] {{ border-radius: 10px !important; border-color: #E7E3DA !important; background:#FFFFFF; }}
 
   /* Ligne d'écart non sourcé : seul élément avec une bordure de couleur */
   [class*="st-key-nonsource"] {{ border-left: 3px solid {ROUGE}; padding-left: 12px; }}
-  [class*="st-key-traite"] {{ opacity: .6; }}
+  [class*="st-key-traite"] {{ opacity: .55; }}
 
   /* Chiffres tabulaires */
-  [data-testid="stMetricValue"], .montant, .paire .val {{ font-variant-numeric: tabular-nums; }}
+  .montant, .paire .val, .mesure .val {{ font-variant-numeric: tabular-nums; }}
 
   /* Losanges */
   .etq {{ display:inline-block; font-size:11px; font-weight:600; line-height:16px; letter-spacing:.04em;
-          text-transform:uppercase; padding:2px 6px; border-radius:3px; vertical-align:middle; white-space:nowrap; }}
+          text-transform:uppercase; padding:2px 8px; border-radius:6px; vertical-align:middle; white-space:nowrap; }}
 
   /* En-tête du dossier */
-  .ariane {{ color:{PIERRE[500]}; font-size:12px; margin-bottom:2px; }}
-  .entete {{ display:flex; align-items:center; justify-content:space-between; gap:16px; }}
-  .entete .nom {{ font-size:22px; line-height:28px; font-weight:600; color:{MARINE_900}; }}
-  .sous-titre {{ color:{PIERRE[500]}; font-size:14px; margin:4px 0 12px; }}
-  .cle {{ font-family:"IBM Plex Mono", Consolas, monospace; font-weight:500; color:{MARINE_900}; }}
+  .ariane {{ color:{PIERRE[500]}; font-size:12px; margin-bottom:4px; }}
+  .entete {{ display:flex; align-items:center; gap:12px; }}
+  .entete .nom {{ font-size:26px; line-height:32px; font-weight:600; color:{MARINE_900}; letter-spacing:-.01em; }}
+  .sous-titre {{ color:{PIERRE[500]}; font-size:14px; margin:6px 0 8px; }}
+  .cle {{ font-family:"IBM Plex Mono", Consolas, monospace; font-weight:500; color:{MARINE_900};
+          background:{PIERRE[100]}; padding:1px 6px; border-radius:4px; }}
   .mono {{ font-family:"IBM Plex Mono", Consolas, monospace; }}
 
-  /* Légende sous un titre de panneau */
-  .legende {{ color:{PIERRE[500]}; font-size:12px; line-height:16px; margin:-4px 0 12px; }}
+  /* Légende sous un titre */
+  .legende {{ color:{PIERRE[500]}; font-size:13px; line-height:18px; margin:-6px 0 14px; }}
 
   /* Barre latérale : sections et paires libellé / valeur */
-  .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
-                 color:{PIERRE[400]}; margin:20px 0 6px; }}
-  .paire {{ display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:3px 0; }}
-  .paire .lib {{ color:{PIERRE[300]}; }}
-  .paire .val {{ color:{CREME}; text-align:right; }}
+  .rail-titre {{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+                 color:{PIERRE[500]}; margin:22px 0 6px; }}
+  .paire {{ display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:4px 0;
+            border-bottom:1px solid #F0EDE7; }}
+  .paire:last-child {{ border-bottom:none; }}
+  .paire .lib {{ color:{PIERRE[500]}; }}
+  .paire .val {{ color:{MARINE_900}; font-weight:500; text-align:right; }}
 
-  /* Paires sur fond clair (récapitulatif d'approbation, reçu) */
-  .paire.claire .lib {{ color:{PIERRE[500]}; }}
-  .paire.claire .val {{ color:{MARINE_900}; }}
-
-  /* Mesures sans boîte */
+  /* Mesures */
+  .mesure {{ background:#F6F5F2; border-radius:10px; padding:10px 14px; }}
   .mesure .lib {{ display:block; color:{PIERRE[500]}; font-size:12px; }}
-  .mesure .val {{ display:block; font-size:20px; line-height:28px; font-weight:500; font-variant-numeric: tabular-nums; }}
+  .mesure .val {{ display:block; font-size:22px; line-height:30px; font-weight:600; color:{MARINE_900}; }}
+
+  /* Frise des étapes : boutons ronds reliés par une ligne */
+  [class*="st-key-pas-"] {{ position: relative; width: 100% !important; }}
+  [class*="st-key-pas-"] .stButton, [class*="st-key-pas-"] button {{ width: 100%; }}
+  [class*="st-key-pas-"] button {{ background: transparent !important; border: none !important; box-shadow: none !important;
+                                   padding: 46px 4px 2px !important; min-height: 0 !important; position: relative; }}
+  [class*="st-key-pas-"] button p {{ font-size: 13px; font-weight: 500; color: {PIERRE[500]}; }}
+  [class*="st-key-pas-"] button:hover p {{ color: {MARINE_700}; }}
+  [class*="st-key-pas-"] button::before {{ position: absolute; top: 2px; left: 50%; transform: translateX(-50%); z-index: 2;
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font: 600 14px "IBM Plex Mono", Consolas, monospace; background: #FFFFFF; color: {PIERRE[500]};
+      border: 2px solid {PIERRE[200]}; box-sizing: border-box; }}
+  [class*="st-key-pas-"]:not([class*="-5-"])::after {{ content: ""; position: absolute; top: 20px; height: 2px; z-index: 0;
+      left: calc(50% + 24px); right: calc(-50% - 1rem + 24px); background: {PIERRE[200]}; }}
+  [class*="st-key-pas-"][class*="-fait"]::after {{ background: {MARINE_700} !important; }}
+  [class*="st-key-pas-"][class*="-fait"] button::before {{ background: {MARINE_700}; border-color: {MARINE_700}; color: #FFFFFF; }}
+  [class*="st-key-pas-"][class*="-encours"] button::before {{ background: {MARINE_900}; border-color: {MARINE_900}; color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(194,149,69,.35); }}
+  [class*="st-key-pas-"][class*="-encours"] button p {{ color: {MARINE_900}; font-weight: 600; }}
 </style>
 """
-
 
 def appliquer_style():
     st.markdown(CSS, unsafe_allow_html=True)
@@ -145,3 +164,10 @@ def heure_qc(moment=None):
     moment = moment or datetime.now()
     mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."]
     return f"{moment.day} {mois[moment.month - 1]} {moment.year}, {moment.hour} h {moment.minute:02d}"
+
+
+def css_frise(etapes):
+    """Numéro (ou crochet) dans le rond de chaque étape de la frise. etapes : liste de (rang, etat)."""
+    regles = [f'.st-key-pas-{rang}-{etat} button::before {{ content: "{"✓" if etat == "fait" else rang}"; }}'
+              for rang, etat in etapes]
+    st.markdown("<style>" + "\n".join(regles) + "</style>", unsafe_allow_html=True)

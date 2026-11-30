@@ -1,6 +1,6 @@
 {
   "dossier": "D-001",
-  "_note": "Écarts plantés volontairement dans le dossier synthétique. Ce fichier n'est JAMAIS servi au copilote : il sert seulement à l'évaluation. La correspondance se fait sur le champ ; le type est indicatif.",
+  "_note": "Écarts cachés volontairement dans le dossier synthétique et sa boîte courriel simulée (M1, M6). Ce fichier n'est JAMAIS servi à Nota Bene : il sert seulement aux mesures. La correspondance se fait sur le champ ; le type est indicatif.",
   "signalements": [
     {
       "id": "E1",
@@ -43,5 +43,10 @@
     "stabilite_emploi",
     "provenance_mise_de_fonds",
     "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M1",
+    "M4",
+    "M6"
   ]
 }

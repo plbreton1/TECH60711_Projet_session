@@ -1,10 +1,10 @@
 """Nota Bene : interface du conseiller hypothécaire.
 
-Parcours : choisir le dossier (barre latérale), puis
-01 Ajout · 02 Consultation · 03 Analyse · 04 Consolidation · 05 Transmission.
+Parcours : choisir le dossier (barre latérale), puis suivre la frise
+1 Ajout · 2 Consultation · 3 Analyse · 4 Consolidation · 5 Transmission.
 """
 import os
-from datetime import date, datetime
+from datetime import datetime
 
 import requests
 import streamlit as st
@@ -16,14 +16,8 @@ API = os.getenv("COPILOTE_URL", "http://localhost:8000")
 st.set_page_config(page_title="Nota Bene", page_icon="static/favicon-32.png", layout="wide")
 ui.appliquer_style()
 
-VUES = {
-    "ajout": "01 Ajout",
-    "consultation": "02 Consultation",
-    "analyse": "03 Analyse",
-    "consolidation": "04 Consolidation",
-    "transmission": "05 Transmission",
-}
-ORDRE = list(VUES)
+ETAPES = [("ajout", "Ajout"), ("consultation", "Consultation"), ("analyse", "Analyse"),
+          ("consolidation", "Consolidation"), ("transmission", "Transmission")]
 
 
 # ---------- Accès au service ----------
@@ -48,12 +42,12 @@ def etat(cle, defaut=None):
 
 
 def aller_a(vue):
-    """Change d'onglet au prochain affichage (un widget ne peut pas être modifié après son affichage)."""
-    st.session_state["vue_suivante"] = vue
+    st.session_state["vue"] = vue
     st.rerun()
 
 
 def bouton_suivant(vue, texte):
+    st.write("")
     if st.button(texte, icon=":material/arrow_forward:", key=f"suivant-{vue}"):
         aller_a(vue)
 
@@ -74,7 +68,7 @@ sante, _ = api("GET", "/sante")
 sante = sante or {"mode_llm": "inconnu", "modele": None}
 
 with st.sidebar:
-    st.markdown('<img src="app/static/nota-bene-logo-horizontal-clair.svg" height="34" alt="Nota Bene">', unsafe_allow_html=True)
+    st.markdown('<img src="app/static/nota-bene-logo-horizontal-fonce.svg" height="36" alt="Nota Bene">', unsafe_allow_html=True)
     st.markdown('<div class="rail-titre">Dossier</div>', unsafe_allow_html=True)
     choix = st.selectbox("Dossier", dossiers, format_func=lambda d: f"{d['id']} · {d['client']}", label_visibility="collapsed")
     if etat("dossier_id") != choix["id"]:  # nouveau dossier : on repart de zéro
@@ -97,30 +91,30 @@ with st.sidebar:
         ui.paire("Prix d'achat", ui.montant(f["propriete"]["prix_achat"])),
     ]), unsafe_allow_html=True)
 
-    def compte(type_, provenance):
-        ids = {c.split("-")[0] if type_ == "T" else c for c, s in sources.items() if s["type"] == type_ and s["provenance"] == provenance}
-        return len(ids)
+    def compte(type_):
+        return len({c.split("-")[0] for c, s in sources.items() if s["type"] == type_})
 
-    st.markdown('<div class="rail-titre">Au dossier</div>', unsafe_allow_html=True)
-    lignes = []
-    for type_, nom in (("C", "Courriels"), ("T", "Appels"), ("D", "Documents"), ("N", "Notes")):
-        boss_n, nb_n = compte(type_, "boss"), compte(type_, "nota_bene")
-        detail = f"{boss_n} BOSS" + (f" + {nb_n} ajouté{'s' if nb_n > 1 else ''}" if nb_n else "")
-        lignes.append(ui.paire(nom, detail))
-    st.markdown("".join(lignes), unsafe_allow_html=True)
+    st.markdown('<div class="rail-titre">Sources au dossier</div>', unsafe_allow_html=True)
+    st.markdown("".join([
+        ui.paire("Courriels joints", compte("C")),
+        ui.paire("Appels transcrits", compte("T")),
+        ui.paire("Documents (BOSS)", compte("D")),
+        ui.paire("Notes (BOSS)", compte("N")),
+    ]), unsafe_allow_html=True)
 
     st.divider()
     if sante["mode_llm"] == "fictif":
         st.markdown(ui.etiquette("Mode fictif", "manquant"), unsafe_allow_html=True)
         st.caption("Réponses fixes, sans appel au modèle de langue.")
     else:
-        st.caption(f"Modèle : `{sante.get('modele') or 'non défini'}`")
         st.markdown(ui.etiquette("Données synthétiques", "neutre"), unsafe_allow_html=True)
+        st.caption(f"Modèle : `{sante.get('modele') or 'non défini'}`")
 
 res = etat("res")
 decision = etat("decision")
 nb_ecarts = len(res["signalements"]) if res else 0
 nb_traites = sum(bool(etat(f"traite_{res['brouillon_id']}_{i}")) for i in range(nb_ecarts)) if res else 0
+releve, _ = api("GET", f"/dossiers/{choix['id']}/courriels/releve")
 
 # ---------- En-tête du dossier ----------
 
@@ -138,27 +132,29 @@ else:
 st.markdown(
     f'<div class="ariane">Dossiers / {choix["id"]}</div>'
     f'<div class="entete"><span class="nom">{f["emprunteur"]["nom"]}</span>{statut}</div>'
-    f'<div class="sous-titre"><span class="cle">{choix["id"]}</span> · {prod["type"]} · {prod["terme"]} · '
+    f'<div class="sous-titre"><span class="cle">{choix["id"]}</span> &nbsp;{prod["type"]} · {prod["terme"]} · '
     f'<span class="montant">{ui.montant(prod["montant_demande"])}</span></div>',
     unsafe_allow_html=True)
 
-# ---------- Navigation entre les étapes ----------
+# ---------- Frise des étapes (cliquable) ----------
 
-if "vue_suivante" in st.session_state:
-    st.session_state["vue"] = st.session_state.pop("vue_suivante")
 st.session_state.setdefault("vue", "ajout")
-
+vue = st.session_state["vue"]
 faits = {
-    "ajout": False,
-    "consultation": False,
+    "ajout": bool(releve) or bool(dossier.get("courriels")),
+    "consultation": bool(res),
     "analyse": bool(res),
     "consolidation": bool(res) and nb_ecarts > 0 and nb_traites == nb_ecarts,
     "transmission": bool(decision),
 }
-vue = st.segmented_control(
-    "Étape", ORDRE, key="vue", label_visibility="collapsed",
-    format_func=lambda v: VUES[v] + ("  ✓" if faits[v] else ""),
-) or "ajout"
+etats = [(rang, "encours" if cle == vue else "fait" if faits[cle] else "afaire")
+         for rang, (cle, _) in enumerate(ETAPES, start=1)]
+ui.css_frise(etats)
+colonnes = st.columns(5)
+for (rang, etat_), (cle, nom), colonne in zip(etats, ETAPES, colonnes):
+    with colonne:
+        if st.button(nom, key=f"pas-{rang}-{etat_}"):
+            aller_a(cle)
 
 if etat("message"):
     st.success(st.session_state.pop("message"), icon=":material/check:")
@@ -171,17 +167,68 @@ def extraits(cotes):
         if not trouves:
             st.markdown(f":red[`{cote}` introuvable au dossier]")
         for k, v in trouves:
-            st.markdown(f"{ui.puce(k)} · *{ui.PROVENANCES[v['provenance']]}*  \n{v['texte']}")
+            st.markdown(f"{ui.puce(k)} · *{ui.PROVENANCES.get(v['provenance'], v['provenance'])}*  \n{v['texte']}")
 
 
-# ---------- 01 Ajout ----------
+# ---------- 1 Ajout ----------
 
 if vue == "ajout":
     with st.container(border=True, key="panneau-ajout"):
-        st.subheader(":material/add_notes: Ajouter une information au dossier", anchor=False)
-        ui.legende("Ce qui s'est dit hors de BOSS : un appel avec le client, un courriel, une note. "
-                   "Chaque ajout reçoit une cote et devient une source de l'analyse.")
-        t_appel, t_courriel, t_note = st.tabs([":material/call: Appel", ":material/mail: Courriel", ":material/sticky_note_2: Note du conseiller"])
+        st.subheader("Ce qui s'est dit hors de BOSS", anchor=False)
+        ui.legende("BOSS ne capte ni vos courriels ni vos appels. Nota Bene les relève et les joint au dossier ; "
+                   "chaque ajout reçoit une cote et devient une source de l'analyse.")
+        t_courriel, t_appel = st.tabs([":material/mail: Boîte courriel", ":material/call: Appel avec le client"])
+
+        with t_courriel:
+            g, d = st.columns([3, 2])
+            with g:
+                st.markdown("Nota Bene parcourt votre boîte courriel et ne retient que les courriels qui concernent **ce dossier**, "
+                            "même s'ils ne viennent pas du client, avec ce que chacun apporte.")
+                st.caption("Boîte courriel simulée pour le prototype.")
+            with d:
+                if st.button("Parcourir la boîte courriel" if not releve else "Parcourir de nouveau",
+                             icon=":material/travel_explore:", type="primary" if not releve else "secondary"):
+                    with st.spinner("Lecture de la boîte courriel… (environ 10 à 30 s)"):
+                        r, err = api("POST", f"/dossiers/{choix['id']}/courriels/releve", timeout=300)
+                    if err:
+                        st.error(f"Le relevé n'a pas abouti : {err}")
+                    else:
+                        st.rerun()
+            if releve:
+                retenus = releve["courriels"]
+                a_joindre = [c for c in retenus if not c.get("cote")]
+                st.caption(f"Relevé du {releve['date'].replace('T', ' à ')} · {ui.pluriel(releve['parcourus'], 'courriel parcouru', 'courriels parcourus')} · "
+                           f"{ui.pluriel(len(retenus), 'retenu')} pour ce dossier")
+                if not retenus:
+                    st.caption("Aucun courriel ne concerne ce dossier.")
+                for c in retenus:
+                    with st.container(border=True, key=f"carte-{c['id']}"):
+                        h, b = st.columns([4, 1])
+                        h.markdown(f"**{c['objet']}**  \n:gray[{c['date']} · {c['de']}]")
+                        if c.get("cote"):
+                            b.markdown(ui.etiquette(f"Joint · {c['cote']}", "succes"), unsafe_allow_html=True)
+                        elif b.button("Joindre", key=f"joindre-{c['id']}", icon=":material/add:"):
+                            j, err = api("POST", f"/dossiers/{choix['id']}/courriels/joindre", json={"boite_id": c["id"]})
+                            if err:
+                                st.error(err)
+                            else:
+                                dossier_modifie()
+                                st.session_state["message"] = f"Courriel joint au dossier sous la cote {j['id']}."
+                                st.rerun()
+                        if c.get("raison"):
+                            st.caption(c["raison"])
+                        for fait in c.get("faits", []):
+                            libelle, style = ui.STATUTS_FAIT.get(fait["statut"], ("Nouveau", "contexte"))
+                            cotes = f" &nbsp; {ui.puces(fait['cotes'])}" if fait.get("cotes") else ""
+                            st.markdown(f"{ui.etiquette(libelle, style)} &nbsp; {fait['texte']}{cotes}", unsafe_allow_html=True)
+                        with st.expander("Lire le courriel"):
+                            st.markdown(c["corps"])
+                if len(a_joindre) > 1 and st.button(f"Joindre les {len(a_joindre)} courriels retenus", icon=":material/done_all:"):
+                    for c in a_joindre:
+                        api("POST", f"/dossiers/{choix['id']}/courriels/joindre", json={"boite_id": c["id"]})
+                    dossier_modifie()
+                    st.session_state["message"] = f"{len(a_joindre)} courriels joints au dossier."
+                    st.rerun()
 
         with t_appel:
             consentement = st.checkbox("Le client a consenti à l'enregistrement et à l'analyse de l'appel.")
@@ -207,89 +254,53 @@ if vue == "ajout":
                                                    f"{t['duree_audio_s']} s d'audio transcrites en {t['duree_traitement_s']} s")
                     st.rerun()
 
-        with t_courriel:
-            with st.form("form-courriel", clear_on_submit=True, border=False):
-                c1, c2 = st.columns([1, 2])
-                date_c = c1.date_input("Date", value=date.today(), format="YYYY-MM-DD")
-                de = c2.text_input("De", value="Client")
-                objet = st.text_input("Objet")
-                corps = st.text_area("Contenu du courriel", height=160, placeholder="Collez le texte du courriel.")
-                if st.form_submit_button("Ajouter le courriel", icon=":material/add:", type="primary"):
-                    if not corps.strip():
-                        st.error("Le contenu du courriel est vide.")
-                    else:
-                        c, err = api("POST", f"/dossiers/{choix['id']}/courriels",
-                                     json={"date": date_c.isoformat(), "de": de, "objet": objet, "corps": corps})
-                        if err:
-                            st.error(err)
-                        else:
-                            dossier_modifie()
-                            st.session_state["message"] = f"Courriel {c['id']} ajouté au dossier."
-                            st.rerun()
-
-        with t_note:
-            with st.form("form-note", clear_on_submit=True, border=False):
-                auteur = st.text_input("Conseiller", value="Conseiller test")
-                texte = st.text_area("Note", height=140, placeholder="Ex. : la cliente confirme que la lettre de don suivra cette semaine.")
-                if st.form_submit_button("Ajouter la note", icon=":material/add:", type="primary"):
-                    if not texte.strip():
-                        st.error("La note est vide.")
-                    else:
-                        n, err = api("POST", f"/dossiers/{choix['id']}/notes", json={"auteur": auteur, "texte": texte})
-                        if err:
-                            st.error(err)
-                        else:
-                            dossier_modifie()
-                            st.session_state["message"] = f"Note {n['id']} ajoutée au dossier."
-                            st.rerun()
-
     bouton_suivant("consultation", "Consulter le dossier")
 
-# ---------- 02 Consultation ----------
+# ---------- 2 Consultation ----------
 
 elif vue == "consultation":
     with st.container(border=True, key="panneau-consultation"):
-        st.subheader(":material/folder_open: Contenu du dossier", anchor=False)
+        st.subheader("Contenu du dossier", anchor=False)
         ui.legende("Toutes les sources que l'analyse lira, avec leur cote et leur provenance.")
         col_boss, col_nb = st.columns(2, gap="large")
 
-        def liste(provenance, colonne):
+        def liste(provenances, titre, colonne, vide):
             with colonne:
-                st.markdown(f"**{ui.PROVENANCES[provenance]}**")
-                elements = {c: s for c, s in sources.items() if s["provenance"] == provenance and s["type"] not in ("F", "P")}
-                if provenance == "boss":
-                    with st.expander(":material/description: Formulaire et produit demandé", expanded=False):
+                st.markdown(f"**{titre}**")
+                if "boss" in provenances:
+                    with st.expander(":material/description: Formulaire et produit demandé"):
                         lignes = ["| Cote | Valeur |", "|---|---|"]
-                        for c, s in sources.items():
-                            if s["type"] in ("F", "P"):
-                                lignes.append(f"| `{c}` | {s['texte']} |")
+                        lignes += [f"| `{c}` | {s['texte']} |" for c, s in sources.items() if s["type"] in ("F", "P")]
                         st.markdown("\n".join(lignes))
+                elements = {c: s for c, s in sources.items() if s["provenance"] in provenances and s["type"] not in ("F", "P")}
                 if not elements:
-                    st.caption("Rien pour l'instant." if provenance == "nota_bene" else "Aucun courriel, appel, note ou document.")
-                # Regroupe les tours d'un même appel sous un seul dépliant
-                groupes = {}
+                    st.caption(vide)
+                groupes = {}  # les segments d'un même appel sous un seul dépliant
                 for c, s in elements.items():
                     groupes.setdefault(c.split("-")[0] if s["type"] == "T" else c, []).append((c, s))
                 for cle, items in groupes.items():
-                    type_ = items[0][1]["type"]
-                    titre = f":material/{ui.ICONES_SOURCE[type_]}: `{cle}` · {ui.NOMS_TYPE[type_]}"
-                    if type_ == "T":
-                        titre += f" · {ui.pluriel(len(items), 'segment')}"
-                    with st.expander(titre):
+                    s0 = items[0][1]
+                    titre_e = f":material/{ui.ICONES_SOURCE[s0['type']]}: `{cle}` · {ui.NOMS_TYPE[s0['type']]}"
+                    if s0["provenance"] != "boss":
+                        titre_e += f" · {ui.PROVENANCES.get(s0['provenance'], '')}"
+                    if s0["type"] == "T":
+                        titre_e += f" · {ui.pluriel(len(items), 'segment')}"
+                    with st.expander(titre_e):
                         for c, s in items:
-                            st.markdown(f"`{c}` {s['texte']}" if type_ == "T" else s["texte"])
+                            st.markdown(f"`{c}` {s['texte']}" if s0["type"] == "T" else s["texte"])
 
-        liste("boss", col_boss)
-        liste("nota_bene", col_nb)
+        liste({"boss"}, "Dossier BOSS", col_boss, "Aucun appel, note ou document.")
+        liste({"boite_courriel", "nota_bene"}, "Ajouté dans Nota Bene", col_nb,
+              "Rien pour l'instant : joignez des courriels ou transcrivez un appel à l'étape 1.")
 
     bouton_suivant("analyse", "Passer à l'analyse")
 
-# ---------- 03 Analyse ----------
+# ---------- 3 Analyse ----------
 
 elif vue == "analyse":
     with st.container(border=True, key="panneau-analyse"):
-        st.subheader(":material/manage_search: Analyse du dossier", anchor=False)
-        ui.legende("Lecture du formulaire, des courriels, des appels, des notes et des documents, puis relevé des écarts "
+        st.subheader("Analyse du dossier", anchor=False)
+        ui.legende("Lecture du formulaire, des courriels joints, des appels, des notes et des documents, puis relevé des écarts "
                    "et rédaction du brouillon de note-client.")
         if etat("analyse_perimee"):
             st.warning("Le dossier a changé depuis la dernière analyse. Relancez l'analyse pour en tenir compte.", icon=":material/update:")
@@ -306,6 +317,7 @@ elif vue == "analyse":
                     st.session_state.pop(cle, None)
                 st.rerun()
         if res:
+            st.write("")
             c = res["controles"]
             m = st.columns(4)
             m[0].markdown(ui.mesure("Écarts relevés", len(res["signalements"])), unsafe_allow_html=True)
@@ -318,7 +330,7 @@ elif vue == "analyse":
     if res:
         bouton_suivant("consolidation", "Passer à la consolidation")
 
-# ---------- 04 Consolidation ----------
+# ---------- 4 Consolidation ----------
 
 elif vue == "consolidation":
     if not res:
@@ -327,7 +339,7 @@ elif vue == "consolidation":
         st.stop()
     with st.container(border=True, key="panneau-consolidation"):
         g, d = st.columns([4, 1])
-        g.subheader(":material/rule: Consolidation", anchor=False)
+        g.subheader("Consolidation", anchor=False)
         if nb_ecarts:
             d.caption(f"{nb_traites} sur {nb_ecarts} traités")
         ui.legende("Réglez chaque écart avec le client, puis cochez-le.")
@@ -351,7 +363,7 @@ elif vue == "consolidation":
                 if s.get("action"):
                     st.markdown(f":material/arrow_forward: {s['action']}")
                 if s.get("non_source"):
-                    st.markdown(f":red[Aucune cote valide. À vérifier ou retirer.]")
+                    st.markdown(":red[Aucune cote valide. À vérifier ou retirer.]")
                 st.markdown(ui.puces(s.get("sources")), unsafe_allow_html=True)
                 with st.expander("Voir les extraits"):
                     extraits(s.get("sources"))
@@ -361,7 +373,7 @@ elif vue == "consolidation":
             st.progress(nb_traites / nb_ecarts)
     bouton_suivant("transmission", "Passer à la transmission")
 
-# ---------- 05 Transmission ----------
+# ---------- 5 Transmission ----------
 
 elif vue == "transmission":
     if not res:
@@ -369,7 +381,7 @@ elif vue == "transmission":
         bouton_suivant("analyse", "Aller à l'analyse")
         st.stop()
     with st.container(border=True, key="panneau-transmission"):
-        st.subheader(":material/outbox: Transmission au souscripteur", anchor=False)
+        st.subheader("Transmission au souscripteur", anchor=False)
         ui.legende("Corrigez au besoin le résumé et la note avant l'approbation.")
         gauche, droite = st.columns([2, 3], gap="large")
         with gauche:
@@ -408,14 +420,15 @@ elif vue == "transmission":
                 st.markdown(ui.etiquette("Brouillon rejeté", "neutre"), unsafe_allow_html=True)
                 st.markdown("Rien n'a été écrit dans BOSS.")
         else:
-            st.subheader(":material/verified: Approbation", anchor=False)
+            st.subheader("Approbation", anchor=False)
             nb_sections = len(res["note"])
             couleur_traites = "#8A5300" if nb_traites < nb_ecarts else ui.MARINE_900
             st.markdown("".join([
-                ui.paire("Destination", f'Dossier BOSS <span class="mono">{choix["id"]}</span>', claire=True),
-                ui.paire("Contenu", f"Note-client ({ui.pluriel(nb_sections, 'section')}) et résumé pour le souscripteur", claire=True),
-                ui.paire("Écarts traités", f'<span style="color:{couleur_traites}">{nb_traites} sur {nb_ecarts}</span>', claire=True),
+                ui.paire("Destination", f'Dossier BOSS <span class="mono">{choix["id"]}</span>'),
+                ui.paire("Contenu", f"Note-client ({ui.pluriel(nb_sections, 'section')}) et résumé pour le souscripteur"),
+                ui.paire("Écarts traités", f'<span style="color:{couleur_traites}">{nb_traites} sur {nb_ecarts}</span>'),
             ]), unsafe_allow_html=True)
+            st.write("")
             c1, c2 = st.columns(2)
             conseiller = c1.text_input("Conseiller responsable", "Conseiller test")
             commentaire = c2.text_input("Commentaire (facultatif)")

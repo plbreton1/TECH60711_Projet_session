@@ -1,4 +1,4 @@
-"""Tests du cœur du copilote, sans réseau ni LLM : python -m unittest discover tests"""
+"""Tests du cœur de Nota Bene, sans réseau ni LLM : python -m unittest discover tests"""
 import json
 import sys
 import unittest
@@ -6,16 +6,20 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "copilote"))
-from llm import reponse_fictive  # noqa: E402
-from noyau import comparer, construire_messages, inventaire_sources, source_valide, sources_detaillees, valider  # noqa: E402
+from llm import releve_fictif, reponse_fictive  # noqa: E402
+from noyau import (comparer, comparer_releve, construire_messages, construire_messages_releve, inventaire_sources,  # noqa: E402
+                   source_valide, sources_detaillees, valider, valider_releve)
 
 DOSSIER = json.loads((RACINE / "faux_boss/data/dossiers/D-001.json").read_text(encoding="utf-8"))
 ATTENDUS = json.loads((RACINE / "mesures/attendus/D-001.json").read_text(encoding="utf-8"))
+BOITE = json.loads((RACINE / "copilote/simulation/boite_courriel.json").read_text(encoding="utf-8"))["courriels"]
+JOINT = {"id": "C1", "boite_id": "M1", "provenance": "boite_courriel", "date": "2026-10-14", "de": "cliente", "objet": "x", "corps": "don de 15 000 $"}
 
 
 class TestNoyau(unittest.TestCase):
     def test_sources(self):
-        s = inventaire_sources(DOSSIER)
+        d = {**DOSSIER, "courriels": [JOINT]}
+        s = inventaire_sources(d)
         for ident in ("F:revenus.revenu_annuel_brut", "P:terme", "C1", "T1-05", "N1", "D2"):
             self.assertIn(ident, s)
         self.assertTrue(source_valide("F:emploi", s))   # groupe de champs
@@ -28,16 +32,34 @@ class TestNoyau(unittest.TestCase):
         self.assertEqual(inventaire_sources(d)["T2-01"], "Appel du 2026-10-20 (01:32) : Bonjour")
 
     def test_provenance(self):
-        d = json.loads(json.dumps(DOSSIER))
-        d["courriels"].append({"id": "C2", "provenance": "nota_bene", "date": "2026-11-01", "de": "Cliente", "objet": "x", "corps": "y"})
+        d = {**DOSSIER, "courriels": [JOINT]}
         s = sources_detaillees(d)
-        self.assertEqual((s["C1"]["provenance"], s["C2"]["provenance"]), ("boss", "nota_bene"))
+        self.assertEqual((s["N1"]["provenance"], s["C1"]["provenance"]), ("boss", "boite_courriel"))
         self.assertEqual((s["F:revenus.revenu_annuel_brut"]["type"], s["T1-02"]["type"]), ("F", "T"))
 
     def test_attendus_jamais_dans_le_prompt(self):
         texte = json.dumps(construire_messages(DOSSIER), ensure_ascii=False)
         self.assertNotIn("E1", texte.replace("Érables", ""))
         self.assertNotIn("lettre_de_don", texte)
+
+    def test_releve_filtre_et_valide(self):
+        brut = {"courriels": [
+            {"id": "M1", "raison": "don", "faits": [{"texte": "Don de 15 000 $", "statut": "contradiction", "cotes": ["F:mise_de_fonds.provenance", "X9"]}]},
+            {"id": "M99", "raison": "inexistant", "faits": []},          # n'existe pas dans la boîte : retiré
+            {"id": "M1", "raison": "doublon", "faits": []},              # doublon : retiré
+            {"id": "M4", "raison": "propriété", "faits": [{"texte": "Promesse acceptée", "statut": "bizarre"}]}]}
+        r = valider_releve(brut, DOSSIER, BOITE)
+        self.assertEqual([c["id"] for c in r], ["M1", "M4"])
+        self.assertEqual(r[0]["faits"][0]["cotes"], ["F:mise_de_fonds.provenance"])  # cote inventée retirée
+        self.assertEqual(r[1]["faits"][0]["statut"], "nouveau")                      # statut inconnu normalisé
+        self.assertEqual(comparer_releve(r, ATTENDUS), {"courriels_rappel": 0.67, "courriels_precision": 1.0})
+
+    def test_releve_fictif_et_prompt(self):
+        r = valider_releve(releve_fictif(BOITE, DOSSIER), DOSSIER, BOITE)
+        self.assertEqual([c["id"] for c in r], ["M1", "M6"])  # courriels de l'adresse de l'emprunteur
+        texte = json.dumps(construire_messages_releve(DOSSIER, BOITE), ensure_ascii=False)
+        self.assertIn("[M4]", texte)
+        self.assertNotIn("courriels_pertinents", texte)
 
     def test_garde_fou_sources(self):
         r = valider(reponse_fictive(DOSSIER), DOSSIER)

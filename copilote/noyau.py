@@ -103,6 +103,49 @@ def construire_messages(dossier: dict) -> list:
     return [{"role": "system", "content": prompt}, {"role": "user", "content": utilisateur}]
 
 
+# ---------- Relevé de la boîte courriel ----------
+
+STATUTS_FAIT = {"nouveau", "contradiction", "confirme"}
+
+
+def construire_messages_releve(dossier: dict, boite: list) -> list:
+    prompt = (CONFIG / "prompt_releve.md").read_text(encoding="utf-8")
+    sources = inventaire_sources(dossier)
+    lignes = "\n".join(f"[{k}] {v}" for k, v in sources.items())
+    courriels = "\n\n".join(f"[{c['id']}] {c['date']} · de {c['de']} · objet « {c['objet']} »\n{c['corps']}" for c in boite)
+    utilisateur = (f"Dossier {dossier['id']}.\n\nSOURCES DU DOSSIER :\n{lignes}\n\n"
+                   f"BOÎTE COURRIEL DU CONSEILLER ({len(boite)} courriels) :\n{courriels}")
+    return [{"role": "system", "content": prompt}, {"role": "user", "content": utilisateur}]
+
+
+def valider_releve(brut: dict, dossier: dict, boite: list) -> list:
+    """Garde les courriels qui existent dans la boîte ; normalise les faits et vérifie les cotes citées."""
+    sources = inventaire_sources(dossier)
+    par_id = {c["id"]: c for c in boite}
+    retenus, vus = [], set()
+    for r in brut.get("courriels", []):
+        cid = r.get("id")
+        if cid not in par_id or cid in vus:
+            continue
+        vus.add(cid)
+        faits = []
+        for f in r.get("faits", []):
+            statut = f.get("statut") if f.get("statut") in STATUTS_FAIT else "nouveau"
+            cotes = [c for c in f.get("cotes") or [] if source_valide(c, sources)]
+            faits.append({"texte": f.get("texte", ""), "statut": statut, "cotes": cotes})
+        retenus.append({**par_id[cid], "raison": r.get("raison", ""), "faits": faits})
+    return retenus
+
+
+def comparer_releve(retenus: list, attendus: dict) -> dict:
+    """Rappel et précision du tri des courriels par rapport aux courriels pertinents connus."""
+    obtenus = {r["id"] for r in retenus}
+    attendus_ids = set(attendus.get("courriels_pertinents", []))
+    ratio = lambda n, d: round(n / d, 2) if d else None
+    return {"courriels_rappel": ratio(len(obtenus & attendus_ids), len(attendus_ids)),
+            "courriels_precision": ratio(len(obtenus & attendus_ids), len(obtenus))}
+
+
 # ---------- Contrôles après génération ----------
 
 def _controler(element: dict, sources: dict) -> dict:

@@ -12,12 +12,13 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 import boss_adaptateur as boss
-from llm import appeler_llm
-from noyau import ampleur_correction, construire_messages, note_en_texte, sources_detaillees, valider
+from llm import appeler_llm, releve_fictif
+from noyau import (ampleur_correction, construire_messages, construire_messages_releve, note_en_texte,
+                   sources_detaillees, valider, valider_releve)
 
 DATA = Path(os.getenv("DATA_DIR", Path(__file__).parent / "data"))
 TRANSCRIPTION_URL = os.getenv("TRANSCRIPTION_URL", "http://localhost:8002")
-for sous in ("brouillons", "corrections", "appels", "courriels", "notes"):
+for sous in ("brouillons", "corrections", "appels", "courriels", "releves"):
     (DATA / sous).mkdir(parents=True, exist_ok=True)
 JOURNAL = DATA / "journal_audit.jsonl"
 
@@ -29,14 +30,16 @@ def journaliser(evenement: str, **details):
         f.write(json.dumps({"horodatage": datetime.now().isoformat(timespec="seconds"), "evenement": evenement, **details}, ensure_ascii=False) + "\n")
 
 
-AJOUTS = {"appels": "transcriptions", "courriels": "courriels", "notes": "notes_anterieures"}
+AJOUTS = {"appels": "transcriptions", "courriels": "courriels"}
+BOITE = Path(os.getenv("BOITE_COURRIEL", Path(__file__).parent / "simulation" / "boite_courriel.json"))
 
 
 def dossier_complet(dossier_id: str) -> dict:
     """Dossier lu dans BOSS + informations ajoutées dans Nota Bene.
 
-    BOSS ne capte pas les appels, et le conseiller peut ajouter des courriels et des notes :
-    ces ajouts sont conservés par Nota Bene (provenance « nota_bene ») et fusionnés au dossier.
+    BOSS ne capte ni les appels ni les courriels : les appels transcrits (provenance « nota_bene ») et les
+    courriels joints depuis la boîte courriel (provenance « boite_courriel ») sont conservés par Nota Bene
+    et fusionnés au dossier. Les notes restent dans BOSS, seule source pour les notes.
     """
     dossier = boss.lire_dossier(dossier_id)
     for sous, cle in AJOUTS.items():
@@ -72,38 +75,58 @@ def sources(dossier_id: str):
     return sources_detaillees(dossier_complet(dossier_id))
 
 
-class Courriel(BaseModel):
-    date: str
-    de: str
-    objet: str
-    corps: str
+def lire_boite() -> list:
+    return json.loads(BOITE.read_text(encoding="utf-8"))["courriels"]
 
 
-@app.post("/dossiers/{dossier_id}/courriels", status_code=201)
-def ajouter_courriel(dossier_id: str, courriel: Courriel):
-    if not courriel.corps.strip():
-        raise HTTPException(400, "Le courriel est vide.")
+@app.get("/dossiers/{dossier_id}/courriels/releve")
+def dernier_releve(dossier_id: str):
+    """Dernier relevé de la boîte courriel pour ce dossier (évite de relancer le modèle à chaque affichage)."""
+    chemin = DATA / "releves" / f"{dossier_id}.json"
+    if not chemin.exists():
+        return None
+    releve = json.loads(chemin.read_text(encoding="utf-8"))
+    joints = {c.get("boite_id"): c["id"] for c in dossier_complet(dossier_id).get("courriels", [])}
+    for c in releve["courriels"]:
+        c["cote"] = joints.get(c["id"])
+    return releve
+
+
+@app.post("/dossiers/{dossier_id}/courriels/releve")
+def relever_courriels(dossier_id: str):
+    """Parcourt la boîte courriel du conseiller et retient les courriels qui concernent ce dossier."""
     dossier = dossier_complet(dossier_id)
-    element = {"id": f"C{len(dossier.get('courriels', [])) + 1}", "provenance": "nota_bene", **courriel.model_dump()}
+    boite = lire_boite()
+    debut = time.perf_counter()
+    try:
+        brut = appeler_llm(construire_messages_releve(dossier, boite), dossier, fictif=lambda d: releve_fictif(boite, d))
+    except Exception as e:
+        raise HTTPException(502, f"Le relevé des courriels n'a pas abouti : {e}")
+    releve = {"date": datetime.now().isoformat(timespec="minutes"), "parcourus": len(boite),
+              "duree_s": round(time.perf_counter() - debut, 1), "courriels": valider_releve(brut, dossier, boite)}
+    (DATA / "releves" / f"{dossier_id}.json").write_text(json.dumps(releve, ensure_ascii=False, indent=2), encoding="utf-8")
+    journaliser("courriels_releves", dossier_id=dossier_id, parcourus=len(boite), retenus=[c["id"] for c in releve["courriels"]])
+    return dernier_releve(dossier_id)
+
+
+class Jonction(BaseModel):
+    boite_id: str
+
+
+@app.post("/dossiers/{dossier_id}/courriels/joindre", status_code=201)
+def joindre_courriel(dossier_id: str, jonction: Jonction):
+    """Joint un courriel de la boîte au dossier ; il devient une source avec sa cote (C1, C2…)."""
+    dossier = dossier_complet(dossier_id)
+    for c in dossier.get("courriels", []):
+        if c.get("boite_id") == jonction.boite_id:
+            return c  # déjà joint
+    courriel = next((c for c in lire_boite() if c["id"] == jonction.boite_id), None)
+    if not courriel:
+        raise HTTPException(404, "Courriel introuvable dans la boîte.")
+    element = {"id": f"C{len(dossier.get('courriels', [])) + 1}", "boite_id": courriel["id"], "provenance": "boite_courriel",
+               "date": courriel["date"], "de": courriel["de"], "objet": courriel["objet"], "corps": courriel["corps"]}
     enregistrer_ajout("courriels", dossier_id, element)
-    journaliser("courriel_ajoute", dossier_id=dossier_id, cote=element["id"])
-    return element
-
-
-class NoteConseiller(BaseModel):
-    auteur: str
-    texte: str
-
-
-@app.post("/dossiers/{dossier_id}/notes", status_code=201)
-def ajouter_note(dossier_id: str, note: NoteConseiller):
-    if not note.texte.strip():
-        raise HTTPException(400, "La note est vide.")
-    dossier = dossier_complet(dossier_id)
-    element = {"id": f"N{len(dossier.get('notes_anterieures', [])) + 1}", "provenance": "nota_bene",
-               "date": datetime.now().date().isoformat(), **note.model_dump()}
-    enregistrer_ajout("notes", dossier_id, element)
-    journaliser("note_ajoutee", dossier_id=dossier_id, cote=element["id"])
+    journaliser("courriel_joint", dossier_id=dossier_id, cote=element["id"], boite_id=courriel["id"])
     return element
 
 

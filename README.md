@@ -19,23 +19,24 @@ Seul prérequis : [Docker Desktop](https://www.docker.com/products/docker-deskto
    ```
 
    La première fois, comptez quelques minutes. C'est prêt quand le terminal affiche `You can now view your Streamlit app`.
-4. Ouvrir http://localhost:8501. Choisir le dossier dans la barre latérale (un dossier par client), puis suivre les onglets :
-   1. **01 Ajout** : ajouter ce qui s'est dit hors de BOSS : un appel (cocher le consentement, puis s'enregistrer ou téléverser un fichier), un courriel ou une note ;
-   2. **02 Consultation** : voir toutes les sources du dossier, séparées entre « Dossier BOSS » et « Ajouté dans Nota Bene », chacune avec sa cote (`C1`, `T1-02`…) ;
-   3. **03 Analyse** : lancer l'analyse ;
-   4. **04 Consolidation** : parcourir les écarts relevés, leurs cotes et leurs extraits, et les cocher une fois réglés ;
-   5. **05 Transmission** : corriger le résumé et la note, puis approuver pour écrire la note dans le faux BOSS.
+4. Ouvrir http://localhost:8501. Choisir le dossier dans la barre latérale (un dossier par client), puis suivre la frise des 5 étapes en haut de la page (chaque étape est cliquable) :
+   1. **Ajout** : ce qui s'est dit hors de BOSS. *Boîte courriel* : Nota Bene parcourt une boîte courriel simulée, ne retient que les courriels qui concernent le dossier et indique ce que chacun apporte (fait nouveau, contradiction, confirmation) ; on les joint au dossier. *Appel* : cocher le consentement, puis s'enregistrer ou téléverser un fichier ;
+   2. **Consultation** : voir toutes les sources du dossier, séparées entre « Dossier BOSS » et « Ajouté dans Nota Bene », chacune avec sa cote (`C1`, `T1-02`…) ;
+   3. **Analyse** : lancer l'analyse ;
+   4. **Consolidation** : parcourir les écarts relevés, leurs cotes et leurs extraits, et les cocher une fois réglés ;
+   5. **Transmission** : corriger le résumé et la note, puis approuver pour écrire la note dans le faux BOSS.
 5. Pour arrêter : `Ctrl + C` dans le terminal, puis `docker compose down`.
 
 À savoir :
+- La boîte courriel simulée (`copilote/simulation/boite_courriel.json`) contient 7 courriels fictifs : 3 concernent D-001 (dont un de la courtière immobilière, qui ne vient pas de la cliente), les autres concernent d'autres clients ou sont sans rapport. BOSS ne stocke pas les courriels : c'est pourquoi ils sont dans une boîte à part.
 - D-001 est un dossier fictif dans lequel nous avons caché 6 écarts (don des parents non déclaré, changement d'emploi, revenu différent, carte de crédit omise, deux lettres manquantes). En mode `openai`, Nota Bene devrait les relever.
 - La première transcription télécharge le modèle Whisper (quelques centaines de Mo, une seule fois). Un appel de deux minutes se transcrit en environ une minute. Pour aller plus vite : `WHISPER_MODEL=base` dans `.env`.
 - Le fichier `.env` contient votre clé : il ne doit jamais être versionné (il est exclu par `.gitignore`).
 
 ## Comment ça fonctionne
 
-0. (Facultatif) Le conseiller enregistre ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée de Nota Bene.
-1. Nota Bene lit le dossier dans le faux BOSS (formulaire, produit, notes, documents, courriels) et y ajoute les appels, courriels et notes ajoutés par le conseiller.
+0. Nota Bene parcourt la boîte courriel du conseiller et retient, par le sens, les courriels qui concernent le dossier ; le conseiller les joint au dossier. Le conseiller peut aussi enregistrer ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée de Nota Bene.
+1. Nota Bene lit le dossier dans le faux BOSS (formulaire, produit, notes, documents) et y ajoute les courriels joints depuis la boîte courriel et les appels transcrits. Les notes restent dans BOSS, seule source pour les notes.
 2. Le LLM produit les signalements, les points d'attention, le résumé et le brouillon de note. Chaque élément cite ses sources.
 3. Nota Bene vérifie les sources citées : un élément sans source valide est marqué « non sourcé » (garde-fou contre les informations inventées).
 4. Le conseiller corrige dans l'interface, puis approuve ou rejette.
@@ -81,6 +82,7 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 ## Limites et écarts avec la solution complète
 
 - **BOSS simulé** : le format des dossiers est une hypothèse, à ajuster à la liste réelle des champs BOSS. Seul `boss_adaptateur.py` changerait.
+- **Boîte courriel simulée** : un fichier de courriels fictifs. La vraie connexion (Outlook ou Gmail, avec l'autorisation du conseiller) fait partie de la vision complète.
 - **Pas de connexion au système téléphonique** : le conseiller enregistre ou téléverse l'appel. La connexion directe (Teams, centrale téléphonique) fait partie de la vision complète.
 - **Locuteurs non identifiés** : Whisper découpe l'appel en segments horodatés sans savoir qui parle. Les sources sont donc citées par horodatage (ex. « T2-04 (01:32) »).
 - **Consentement simplifié** : une case à cocher, sans preuve conservée ni gestion de la durée de conservation de l'audio.
