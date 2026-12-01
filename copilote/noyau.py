@@ -141,7 +141,7 @@ def construire_messages_releve(dossier: dict, boite: list) -> list:
     lignes = "\n".join(f"[{k}] {v}" for k, v in sources.items())
     courriels = "\n\n".join(f"[{c['id']}] {c['date']} · de {c['de']} · objet « {c['objet']} »\n{c['corps']}" for c in boite)
     utilisateur = (f"Dossier {dossier['id']}.\n\nSOURCES DU DOSSIER :\n{lignes}\n\n"
-                   f"BOÎTE COURRIEL DU CONSEILLER ({len(boite)} courriels) :\n{courriels}")
+                   f"BOÎTE COURRIEL DU COURTIER ({len(boite)} courriels) :\n{courriels}")
     return [{"role": "system", "content": prompt}, {"role": "user", "content": utilisateur}]
 
 

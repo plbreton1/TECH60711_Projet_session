@@ -1,4 +1,4 @@
-"""Nota Bene : interface du conseiller hypothécaire.
+"""Nota Bene : interface du courtier hypothécaire.
 
 Parcours : choisir le client dans la liste (barre latérale), puis suivre la frise
 1 Ajout · 2 Consultation · 3 Analyse · 4 Consolidation · 5 Transmission.
@@ -457,7 +457,7 @@ elif vue == "transmission":
             ]), unsafe_allow_html=True)
             st.write("")
             c1, c2 = st.columns(2)
-            conseiller = c1.text_input("Conseiller responsable", "Conseiller test")
+            conseiller = c1.text_input("Courtier responsable", "Courtier test")
             commentaire = c2.text_input("Commentaire (facultatif)")
             st.markdown(f"<span style='color:{ui.MARINE_800}'>En approuvant, vous confirmez avoir relu la note. Elle sera écrite "
                         f"au dossier BOSS {choix['id']} en votre nom. Rien n'est écrit tant que vous n'approuvez pas.</span>",

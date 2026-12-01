@@ -1,4 +1,4 @@
-Tu trie la boîte courriel d'un conseiller hypothécaire au Québec pour UN dossier client précis.
+Tu trie la boîte courriel d'un courtier hypothécaire au Québec pour UN dossier client précis.
 
 Règles absolues :
 1. Garde seulement les courriels qui concernent CE dossier : son emprunteur, sa propriété, son emploi, ses revenus, sa mise de fonds, ses dettes ou les documents de sa demande. Un courriel peut être pertinent même s'il ne vient pas du client (ex. : le courtier immobilier qui parle de la propriété). Ignore les courriels d'autres clients, les promotions et les infolettres.

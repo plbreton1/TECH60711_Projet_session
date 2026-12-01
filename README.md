@@ -1,6 +1,6 @@
 # Nota Bene — prototype
 
-Prototype du travail de session TECH 60711 (HEC Montréal). Nota Bene aide le conseiller hypothécaire à **consolider** un dossier (faits tirés des échanges, informations manquantes, contradictions), puis à le **transmettre** au souscripteur (note-client et résumé avec points d'attention). Le conseiller relit, corrige et approuve ; seule une note approuvée est écrite dans BOSS.
+Prototype du travail de session TECH 60711 (HEC Montréal). Nota Bene aide le courtier hypothécaire à **consolider** un dossier (faits tirés des échanges, informations manquantes, contradictions), puis à le **transmettre** au souscripteur (note-client et résumé avec points d'attention). Le courtier relit, corrige et approuve ; seule une note approuvée est écrite dans BOSS.
 
 > Données entièrement synthétiques. BOSS est simulé par une API factice.
 
@@ -35,11 +35,11 @@ Seul prérequis : [Docker Desktop](https://www.docker.com/products/docker-deskto
 
 ## Comment ça fonctionne
 
-0. Nota Bene parcourt la boîte courriel du conseiller et retient, par le sens, les courriels qui concernent le dossier ; le conseiller les joint au dossier. Le conseiller peut aussi enregistrer ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée de Nota Bene.
+0. Nota Bene parcourt la boîte courriel du courtier et retient, par le sens, les courriels qui concernent le dossier ; le courtier les joint au dossier. Le courtier peut aussi enregistrer ou téléverse un appel avec le client, après avoir confirmé son consentement. L'appel est transcrit **localement** par Whisper : l'audio ne quitte pas le poste. BOSS ne capte pas les appels ; c'est une valeur ajoutée de Nota Bene.
 1. Nota Bene lit le dossier dans le faux BOSS (formulaire, produit, notes, documents) et y ajoute les courriels joints depuis la boîte courriel et les appels transcrits. Les notes restent dans BOSS, seule source pour les notes.
 2. Le LLM produit les signalements, les points d'attention, le résumé et le brouillon de note. Chaque élément cite ses sources.
 3. Nota Bene vérifie les sources citées : un élément sans source valide est marqué « non sourcé » (garde-fou contre les informations inventées).
-4. Le conseiller corrige dans l'interface, puis approuve ou rejette.
+4. Le courtier corrige dans l'interface, puis approuve ou rejette.
 5. Si la note est approuvée, elle est écrite dans le faux BOSS. L'ampleur de la correction est enregistrée pour évaluer la qualité des brouillons.
 
 ## Architecture
@@ -58,7 +58,7 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 | `copilote/noyau.py` | Sources citables, messages au LLM, contrôles, mesures (Python standard) |
 | `copilote/config/` | Gabarit de note, points d'attention et prompt système (provisoires) |
 | `transcription/` | Service Whisper local (faster-whisper, sur le processeur) |
-| `interface/` | Écran du conseiller (Streamlit) : identité visuelle Nota Bene dans `ui.py`, `.streamlit/config.toml` et `static/` |
+| `interface/` | Écran du courtier (Streamlit) : identité visuelle Nota Bene dans `ui.py`, `.streamlit/config.toml` et `static/` |
 | `copilote/simulation/` | Boîte courriel simulée et appels déjà transcrits (données synthétiques) |
 | `generation/` | Générateur des dossiers synthétiques |
 | `mesures/` | Bonnes réponses de chaque dossier (`attendus/`), script et environnement de mesure |
@@ -84,8 +84,8 @@ interface (Streamlit, :8501) ──► copilote (FastAPI, :8000) ──► faux 
 ## Limites et écarts avec la solution complète
 
 - **BOSS simulé** : le format des dossiers est une hypothèse, à ajuster à la liste réelle des champs BOSS. Seul `boss_adaptateur.py` changerait.
-- **Boîte courriel simulée** : un fichier de courriels fictifs. La vraie connexion (Outlook ou Gmail, avec l'autorisation du conseiller) fait partie de la vision complète.
-- **Pas de connexion au système téléphonique** : le conseiller enregistre ou téléverse l'appel. La connexion directe (Teams, centrale téléphonique) fait partie de la vision complète.
+- **Boîte courriel simulée** : un fichier de courriels fictifs. La vraie connexion (Outlook ou Gmail, avec l'autorisation du courtier) fait partie de la vision complète.
+- **Pas de connexion au système téléphonique** : le courtier enregistre ou téléverse l'appel. La connexion directe (Teams, centrale téléphonique) fait partie de la vision complète.
 - **Locuteurs non identifiés** : Whisper découpe l'appel en segments horodatés sans savoir qui parle. Les sources sont donc citées par horodatage (ex. « T2-04 (01:32) »).
 - **Consentement simplifié** : une case à cocher, sans preuve conservée ni gestion de la durée de conservation de l'audio.
 - **Pas d'authentification** (RF-14).
@@ -122,7 +122,7 @@ docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml
 
 La deuxième commande fait un essai sur 10 dossiers (pour estimer le coût), la troisième mesure tous les dossiers. Options : `--parallele 4` (4 dossiers à la fois, beaucoup plus rapide), `--dossiers D-001,D-002`, `--repetitions 3`. Avant de relancer une série complète, vider `mesures/donnees/` pour repartir de zéro.
 
-Pour chaque dossier, le script fait ce que ferait le conseiller : repérer les courriels du dossier, les ajouter, puis lancer l'analyse. Il mesure :
+Pour chaque dossier, le script fait ce que ferait le courtier : repérer les courriels du dossier, les ajouter, puis lancer l'analyse. Il mesure :
 - le **tri des courriels** : rappel (courriels pertinents retenus) et précision (courriels retenus qui sont vraiment pertinents) ;
 - le **rappel des écarts** : part des écarts cachés que Nota Bene relève ;
 - la **précision des écarts** : part des écarts relevés qui correspondent à un écart caché (les autres sont des fausses alertes) ;
@@ -146,6 +146,6 @@ docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml
 
 Il produit `mesures/rapport_kpi.html` (à ouvrir dans un navigateur) : écarts relevés par dossier, écarts cachés retrouvés (au total et par catégorie), part des signalements justes et fausses alertes, part des écarts vus hors de BOSS (dans un appel ou un courriel), éléments non sourcés, temps économisé et délai évité par dossier, coût par dossier.
 
-Le temps et le coût reposent sur `mesures/hypotheses.json` : des **hypothèses de l'équipe** (minutes de rédaction, minutes par aller-retour évité, etc.), à valider auprès de conseillers et à présenter comme telles.
+Le temps et le coût reposent sur `mesures/hypotheses.json` : des **hypothèses de l'équipe** (minutes de rédaction, minutes par aller-retour évité, etc.), à valider auprès de courtiers et à présenter comme telles.
 
 Tests du cœur, sans réseau ni LLM : `python -m unittest discover tests`
