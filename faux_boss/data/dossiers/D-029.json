@@ -1,0 +1,89 @@
+{
+  "id": "D-029",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Nicolas Leclerc",
+      "date_naissance": "1967-09-15",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 1,
+      "courriel": "nicolas.leclerc@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Solutions Nordiques (fictif)",
+      "poste": "Analyste en informatique",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2014-08"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 124000
+    },
+    "propriete": {
+      "adresse": "477, rue Champlain, Gatineau",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 526000
+    },
+    "mise_de_fonds": {
+      "montant": 78900,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 380,
+        "solde": 25600
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 447100
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Gatineau."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Solutions Nordiques (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 477, rue Champlain, Gatineau"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

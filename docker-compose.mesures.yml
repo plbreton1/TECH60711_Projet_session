@@ -1,0 +1,15 @@
+# Environnement de MESURE : même code, mais données séparées de la démo (mesures/donnees au lieu de copilote/data).
+# La démo n'est jamais modifiée par les mesures.
+#
+#   docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml up --build -d
+#   docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml run --rm mesures --limite 10
+#   docker compose -p nb-mesures -f docker-compose.yml -f docker-compose.mesures.yml down
+services:
+  copilote:
+    volumes: ["./mesures/donnees:/app/data"]
+  mesures:
+    build: ./copilote
+    profiles: ["mesures"]
+    volumes: ["./mesures:/mesures", "./copilote:/copilote:ro"]
+    entrypoint: ["python", "/mesures/mesurer.py", "--url", "http://copilote:8000"]
+    depends_on: [copilote]

@@ -1,0 +1,45 @@
+{
+  "dossier": "D-092",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 16 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 85 000 $ au formulaire, environ 98 000 $ selon l'appel"
+    },
+    {
+      "id": "E4",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere",
+    "provenance_mise_de_fonds"
+  ],
+  "courriels_pertinents": [
+    "M152",
+    "M153"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu",
+      "locatif",
+      "don"
+    ],
+    "graine_dossier": 92
+  }
+}

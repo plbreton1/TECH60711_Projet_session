@@ -1,0 +1,22 @@
+{
+  "dossier": "D-091",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 276 000 $ au formulaire, 283 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [],
+  "courriels_pertinents": [
+    "M150",
+    "M151"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix"
+    ],
+    "graine_dossier": 91
+  }
+}

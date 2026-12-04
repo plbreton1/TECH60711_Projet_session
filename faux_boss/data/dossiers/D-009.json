@@ -1,0 +1,83 @@
+{
+  "id": "D-009",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Maude Leclerc",
+      "date_naissance": "1979-01-03",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 1,
+      "courriel": "maude.leclerc@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicienne comptable",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2020-08"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 89500
+    },
+    "propriete": {
+      "adresse": "503, rue Laurier, Trois-Rivières",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 324000
+    },
+    "mise_de_fonds": {
+      "montant": 32400,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [],
+    "passifs_declaration": "Aucune dette déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 291600
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Trois-Rivières."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Groupe Alpha Conseil (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 503, rue Laurier, Trois-Rivières"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

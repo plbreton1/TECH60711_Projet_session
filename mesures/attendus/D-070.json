@@ -1,0 +1,23 @@
+{
+  "dossier": "D-070",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "manquant",
+      "champ": "document:avis_de_cotisation",
+      "description": "Un seul avis de cotisation pour un travailleur autonome (deux années requises)"
+    }
+  ],
+  "points_attention": [
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M121"
+  ],
+  "_genere": {
+    "ecarts": [
+      "avis_manquant"
+    ],
+    "graine_dossier": 70
+  }
+}

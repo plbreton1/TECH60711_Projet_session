@@ -1,0 +1,52 @@
+{
+  "dossier": "D-020",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 17 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Groupe Cèdre (fictif)), en probation"
+    },
+    {
+      "id": "E4",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E5",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere",
+    "provenance_mise_de_fonds",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M36",
+    "M37"
+  ],
+  "_genere": {
+    "ecarts": [
+      "don",
+      "locatif",
+      "emploi"
+    ],
+    "graine_dossier": 20
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "dossier": "D-047",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 30 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~13 100 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E4",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    },
+    {
+      "id": "E5",
+      "type": "manquant",
+      "champ": "document:avis_de_cotisation",
+      "description": "Un seul avis de cotisation pour un travailleur autonome (deux années requises)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "provenance_mise_de_fonds",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M79",
+    "M80"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "locatif",
+      "avis_manquant",
+      "don"
+    ],
+    "graine_dossier": 47
+  }
+}

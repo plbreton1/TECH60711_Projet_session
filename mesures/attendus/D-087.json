@@ -1,0 +1,23 @@
+{
+  "dossier": "D-087",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~19 000 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M144"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette"
+    ],
+    "graine_dossier": 87
+  }
+}

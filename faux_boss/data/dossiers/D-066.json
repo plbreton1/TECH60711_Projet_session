@@ -1,0 +1,89 @@
+{
+  "id": "D-066",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Chloé Diallo",
+      "date_naissance": "1993-03-21",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 0,
+      "courriel": "chloe.diallo@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Assurances Méridien (fictif)",
+      "poste": "Courtière en assurance",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2014-02"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 124000
+    },
+    "propriete": {
+      "adresse": "387, rue Racine, Longueuil",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 638000
+    },
+    "mise_de_fonds": {
+      "montant": 51000,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 660,
+        "solde": 26100
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 587000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-23",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Assurances Méridien (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 387, rue Racine, Longueuil"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

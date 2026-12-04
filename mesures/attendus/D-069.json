@@ -1,0 +1,38 @@
+{
+  "dossier": "D-069",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 13 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~16 900 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "provenance_mise_de_fonds"
+  ],
+  "courriels_pertinents": [
+    "M119",
+    "M120"
+  ],
+  "_genere": {
+    "ecarts": [
+      "dette",
+      "don"
+    ],
+    "graine_dossier": 69
+  }
+}

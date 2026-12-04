@@ -1,0 +1,31 @@
+{
+  "dossier": "D-065",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 49 500 $ au formulaire, environ 54 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Carte de crédit (~4 000 $) non déclaré au formulaire"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M113"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu",
+      "dette"
+    ],
+    "graine_dossier": 65
+  }
+}

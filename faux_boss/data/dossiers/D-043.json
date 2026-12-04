@@ -1,0 +1,89 @@
+{
+  "id": "D-043",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Hugo Fournier",
+      "date_naissance": "1984-03-09",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 3,
+      "courriel": "hugo.fournier@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Structures Laurentides (fictif)",
+      "poste": "Ingénieur civil",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2023-01"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 119500
+    },
+    "propriete": {
+      "adresse": "1187, rue du Collège, Saguenay",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 423000
+    },
+    "mise_de_fonds": {
+      "montant": 84600,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 280,
+        "solde": 27200
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 30,
+    "montant_demande": 338400
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-20",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Saguenay."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Structures Laurentides (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 1187, rue du Collège, Saguenay"
+    },
+    {
+      "id": "D5",
+      "type": "acte_vente",
+      "date": "2026-10-05",
+      "description": "Acte de vente de la propriété actuelle et état de compte du notaire (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

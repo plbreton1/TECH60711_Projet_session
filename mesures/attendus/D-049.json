@@ -1,0 +1,37 @@
+{
+  "dossier": "D-049",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Studio Prisme (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 475 000 $ au formulaire, 495 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M83",
+    "M84"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi",
+      "prix"
+    ],
+    "graine_dossier": 49
+  }
+}

@@ -7,7 +7,8 @@
       "nom": "Marie-Ève Tremblay (fictive)",
       "date_naissance": "1990-04-12",
       "etat_civil": "Célibataire",
-      "personnes_a_charge": 0
+      "personnes_a_charge": 0,
+      "courriel": "marie-eve.tremblay@exemple.ca"
     },
     "emploi": {
       "employeur": "Centre de santé Haut-Bois (fictif)",
@@ -29,8 +30,13 @@
       "provenance": "Épargnes personnelles"
     },
     "passifs": [
-      { "type": "Prêt auto", "paiement_mensuel": 450, "solde": 14200 }
-    ]
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 450,
+        "solde": 14200
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
   },
   "produit_demande": {
     "type": "Prêt hypothécaire à l'achat",
@@ -39,25 +45,45 @@
     "montant_demande": 382500
   },
   "notes_anterieures": [
-    { "id": "N1", "date": "2026-10-02", "auteur": "Conseiller test",
-      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Sherbrooke cet automne." }
+    {
+      "id": "N1",
+      "date": "2026-10-02",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Sherbrooke cet automne."
+    }
   ],
   "documents_deposes": [
-    { "id": "D1", "type": "talon_de_paie", "date": "2026-10-10", "description": "Talon de paie, Centre de santé Haut-Bois" },
-    { "id": "D2", "type": "avis_de_cotisation", "date": "2026-05-01", "description": "Avis de cotisation 2025" }
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-10",
+      "description": "Talon de paie, Centre de santé Haut-Bois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi du Centre de santé Haut-Bois, confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 123, rue des Érables, Sherbrooke"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
   ],
-  "courriels": [
-    { "id": "C1", "date": "2026-10-14", "de": "Cliente", "objet": "Documents pour ma demande",
-      "corps": "Bonjour, je vous envoie mon talon de paie et mon avis de cotisation. Pour la mise de fonds, je voulais préciser que 15 000 $ viennent d'un don de mes parents, le reste vient de mes épargnes. Merci !" }
-  ],
-  "transcriptions": [
-    { "id": "T1", "date": "2026-10-16", "type": "appel_client", "consentement_enregistrement": true,
-      "tours": [
-        { "id": "T1-01", "locuteur": "Conseiller", "texte": "Merci pour les documents. Est-ce que votre situation d'emploi a changé depuis la préqualification ?" },
-        { "id": "T1-02", "locuteur": "Cliente", "texte": "Oui, j'ai accepté un poste dans une clinique privée, la Clinique Boréale. Je commence le 1er décembre, avec une période de probation de trois mois." },
-        { "id": "T1-03", "locuteur": "Cliente", "texte": "Le salaire est meilleur, environ 82 000 $ par année." },
-        { "id": "T1-04", "locuteur": "Conseiller", "texte": "Avez-vous d'autres dettes que le prêt auto ?" },
-        { "id": "T1-05", "locuteur": "Cliente", "texte": "J'ai une carte de crédit avec un solde d'environ 6 000 $, je paie à peu près 200 $ par mois." }
-      ] }
-  ]
+  "courriels": [],
+  "transcriptions": []
 }

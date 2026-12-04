@@ -1,0 +1,89 @@
+{
+  "id": "D-100",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Philippe Vachon",
+      "date_naissance": "2001-05-24",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 0,
+      "courriel": "philippe.vachon@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Groupe Alpha Conseil (fictif)",
+      "poste": "Technicien comptable",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2013-07"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 108500
+    },
+    "propriete": {
+      "adresse": "782, rue des Ormes, Saguenay",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 375000
+    },
+    "mise_de_fonds": {
+      "montant": 30000,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 280,
+        "solde": 14600
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 345000
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-21",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Saguenay."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Groupe Alpha Conseil (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 782, rue des Ormes, Saguenay"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,89 @@
+{
+  "id": "D-049",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Gabriel Gagnon",
+      "date_naissance": "1983-07-27",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 3,
+      "courriel": "gabriel.gagnon@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Air Fleuve (fictif)",
+      "poste": "Agent de bord",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2017-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 108500
+    },
+    "propriete": {
+      "adresse": "2644, boulevard des Laurentides, Lévis",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 475000
+    },
+    "mise_de_fonds": {
+      "montant": 118800,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 730,
+        "solde": 28000
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 356200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Lévis."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Air Fleuve (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 2644, boulevard des Laurentides, Lévis"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

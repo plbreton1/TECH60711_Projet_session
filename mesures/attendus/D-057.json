@@ -1,0 +1,52 @@
+{
+  "dossier": "D-057",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Technologies Aurore (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 136 500 $ au formulaire, environ 157 000 $ selon l'appel"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Marge de crédit (~7 400 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E5",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M98"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi",
+      "revenu",
+      "locatif",
+      "dette"
+    ],
+    "graine_dossier": 57
+  }
+}

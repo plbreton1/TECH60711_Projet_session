@@ -1,0 +1,89 @@
+{
+  "id": "D-017",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Julie Fortin",
+      "date_naissance": "1971-12-03",
+      "etat_civil": "Conjoint de fait",
+      "personnes_a_charge": 1,
+      "courriel": "julie.fortin@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "CIUSSS de la Rive (fictif)",
+      "poste": "Infirmière clinicienne",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2013-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 95500
+    },
+    "propriete": {
+      "adresse": "897, rue des Cèdres, Longueuil",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 369000
+    },
+    "mise_de_fonds": {
+      "montant": 73800,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 450,
+        "solde": 30800
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 295200
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-27",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de CIUSSS de la Rive (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 897, rue des Cèdres, Longueuil"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

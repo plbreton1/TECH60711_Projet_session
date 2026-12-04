@@ -1,0 +1,89 @@
+{
+  "id": "D-071",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Audrey Bergeron",
+      "date_naissance": "1997-01-11",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 1,
+      "courriel": "audrey.bergeron@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Usinage Précis (fictif)",
+      "poste": "Technicienne en génie mécanique",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2021-06"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 104500
+    },
+    "propriete": {
+      "adresse": "405, rue du Collège, Granby",
+      "type": "Maison unifamiliale",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 363000
+    },
+    "mise_de_fonds": {
+      "montant": 36300,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 440,
+        "solde": 19500
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans variable",
+    "amortissement_ans": 25,
+    "montant_demande": 326700
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Granby."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Usinage Précis (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 405, rue du Collège, Granby"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

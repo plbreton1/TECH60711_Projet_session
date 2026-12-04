@@ -1,0 +1,23 @@
+{
+  "dossier": "D-073",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere"
+  ],
+  "courriels_pertinents": [
+    "M124"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif"
+    ],
+    "graine_dossier": 73
+  }
+}

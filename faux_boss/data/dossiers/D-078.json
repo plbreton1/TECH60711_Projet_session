@@ -1,0 +1,83 @@
+{
+  "id": "D-078",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Hugo Bélanger",
+      "date_naissance": "1982-04-11",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 0,
+      "courriel": "hugo.belanger@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Distribution Delta (fictif)",
+      "poste": "Représentant des ventes",
+      "type_revenu": "Revenu à commission",
+      "depuis": "2015-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 115500
+    },
+    "propriete": {
+      "adresse": "376, rue Champlain, Trois-Rivières",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 431000
+    },
+    "mise_de_fonds": {
+      "montant": 43100,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [],
+    "passifs_declaration": "Aucune dette déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 387900
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Trois-Rivières."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Distribution Delta (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 376, rue Champlain, Trois-Rivières"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

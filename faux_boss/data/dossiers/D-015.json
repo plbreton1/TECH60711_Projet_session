@@ -1,0 +1,77 @@
+{
+  "id": "D-015",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Francis Martel",
+      "date_naissance": "1966-09-07",
+      "etat_civil": "Marié",
+      "personnes_a_charge": 3,
+      "courriel": "francis.martel@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Travailleur autonome",
+      "poste": "Graphiste à son compte",
+      "type_revenu": "Travailleur autonome",
+      "depuis": "2014-02"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 129500
+    },
+    "propriete": {
+      "adresse": "1538, rue des Cèdres, Longueuil",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 641000
+    },
+    "mise_de_fonds": {
+      "montant": 51300,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [],
+    "passifs_declaration": "Aucune dette déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 589700
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Longueuil."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "releve_bancaire",
+      "date": "2026-10-08",
+      "description": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 1538, rue des Cèdres, Longueuil"
+    },
+    {
+      "id": "D4",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

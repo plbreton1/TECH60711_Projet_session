@@ -1,0 +1,1733 @@
+{
+  "_note": "Boîte courriel SIMULÉE du conseiller (données fictives). Courriels M1 à M8 faits à la main pour D-001 ; les autres sont générés par generation/generer_dossiers.py (graine 2026), avec des courriels sans rapport et des pièges (homonymes de clients). Dans la solution complète, Nota Bene se connecterait à la vraie boîte (Outlook ou Gmail).",
+  "courriels": [
+    {
+      "id": "M1",
+      "date": "2026-10-14",
+      "de": "marie-eve.tremblay@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, je vous envoie mon talon de paie et mon avis de cotisation. Pour la mise de fonds, je voulais préciser que 15 000 $ viennent d'un don de mes parents, le reste vient de mes épargnes. Merci !"
+    },
+    {
+      "id": "M2",
+      "date": "2026-10-15",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Nouveaux taux fixes 5 ans – semaine du 15 octobre",
+      "corps": "Bonjour à tous nos partenaires courtiers, voici la grille de taux en vigueur cette semaine. Le taux fixe 5 ans assuré passe à 4,39 %. Communiquez avec votre directeur de compte pour toute question."
+    },
+    {
+      "id": "M3",
+      "date": "2026-10-17",
+      "de": "julien.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Question sur mon renouvellement",
+      "corps": "Bonjour, mon hypothèque arrive à échéance en mars. Est-ce que je peux commencer à magasiner un taux dès maintenant ? Mon condo est à Laval."
+    },
+    {
+      "id": "M4",
+      "date": "2026-10-20",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "123, rue des Érables – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Tremblay sur le 123, rue des Érables à Sherbrooke a été acceptée au prix de 425 000 $. La prise de possession est prévue le 15 janvier. Le vendeur a accepté une condition d'inspection jusqu'au 28 octobre. Sophie Lavoie, courtière immobilière"
+    },
+    {
+      "id": "M5",
+      "date": "2026-10-21",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue de novembre",
+      "corps": "Inscrivez-vous à nos formations de novembre : conformité, cybersécurité et nouvelles règles de qualification."
+    },
+    {
+      "id": "M6",
+      "date": "2026-10-23",
+      "de": "marie-eve.tremblay@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Re: Documents pour ma demande",
+      "corps": "Petite précision : mes parents vont signer la lettre de don ce week-end, je vous l'envoie lundi. Aussi, la Clinique Boréale m'offre une prime de signature de 3 000 $ versée en janvier."
+    },
+    {
+      "id": "M7",
+      "date": "2026-10-24",
+      "de": "sylvie.roy@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Pré-approbation",
+      "corps": "Bonjour, nous aimerions obtenir une pré-approbation pour un jumelé à Longueuil, budget autour de 550 000 $. Quand seriez-vous disponible ?"
+    },
+    {
+      "id": "M8",
+      "date": "2026-10-25",
+      "de": "julie.tremblay@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement de mon condo",
+      "corps": "Bonjour, je suis la sœur d'une de vos clientes. J'aimerais refinancer mon condo à Québec pour rénover la cuisine. Pouvez-vous me rappeler ?"
+    },
+    {
+      "id": "M9",
+      "date": "2026-10-25",
+      "de": "josiane.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Josiane"
+    },
+    {
+      "id": "M10",
+      "date": "2026-11-02",
+      "de": "amelie.vachon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Amélie"
+    },
+    {
+      "id": "M11",
+      "date": "2026-11-19",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2377, chemin du Lac – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Vachon sur le 2377, chemin du Lac, Rimouski a été acceptée au prix de 151 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M12",
+      "date": "2026-10-10",
+      "de": "philippe.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Philippe"
+    },
+    {
+      "id": "M13",
+      "date": "2026-11-08",
+      "de": "philippe.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 30 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M14",
+      "date": "2026-11-17",
+      "de": "etienne.poirier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Étienne"
+    },
+    {
+      "id": "M15",
+      "date": "2026-10-27",
+      "de": "etienne.poirier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 28 600 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M16",
+      "date": "2026-10-20",
+      "de": "alexandre.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Alexandre"
+    },
+    {
+      "id": "M17",
+      "date": "2026-10-25",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "506, rue Principale – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Gagnon sur le 506, rue Principale, Gatineau a été acceptée au prix de 276 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M18",
+      "date": "2026-11-13",
+      "de": "guillaume.fournier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Guillaume"
+    },
+    {
+      "id": "M19",
+      "date": "2026-10-20",
+      "de": "isabelle.cote@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Isabelle"
+    },
+    {
+      "id": "M20",
+      "date": "2026-11-20",
+      "de": "maude.leclerc@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Maude"
+    },
+    {
+      "id": "M21",
+      "date": "2026-10-08",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "503, rue Laurier – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Leclerc sur le 503, rue Laurier, Trois-Rivières a été acceptée au prix de 316 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M22",
+      "date": "2026-10-21",
+      "de": "antoine.desjardins@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Antoine"
+    },
+    {
+      "id": "M23",
+      "date": "2026-10-19",
+      "de": "julie.leclerc@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M24",
+      "date": "2026-11-07",
+      "de": "julie.boucher@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M25",
+      "date": "2026-11-10",
+      "de": "karine.fournier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karine"
+    },
+    {
+      "id": "M26",
+      "date": "2026-11-07",
+      "de": "isabelle.thibault@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Isabelle"
+    },
+    {
+      "id": "M27",
+      "date": "2026-10-10",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1312, rue Principale – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Thibault sur le 1312, rue Principale, Terrebonne a été acceptée au prix de 367 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M28",
+      "date": "2026-11-02",
+      "de": "francis.martel@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Francis"
+    },
+    {
+      "id": "M29",
+      "date": "2026-10-21",
+      "de": "karine.cloutier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karine"
+    },
+    {
+      "id": "M30",
+      "date": "2026-11-03",
+      "de": "julie.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M31",
+      "date": "2026-11-13",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "897, rue des Cèdres – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Fortin sur le 897, rue des Cèdres, Longueuil a été acceptée au prix de 376 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M32",
+      "date": "2026-10-29",
+      "de": "francis.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Francis"
+    },
+    {
+      "id": "M33",
+      "date": "2026-10-28",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2723, rue King – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Morin sur le 2723, rue King, Saguenay a été acceptée au prix de 280 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M34",
+      "date": "2026-10-23",
+      "de": "sophie.beaulieu@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Sophie"
+    },
+    {
+      "id": "M35",
+      "date": "2026-10-01",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1110, rue King – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Beaulieu sur le 1110, rue King, Drummondville a été acceptée au prix de 236 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M36",
+      "date": "2026-10-22",
+      "de": "vincent.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Vincent"
+    },
+    {
+      "id": "M37",
+      "date": "2026-10-30",
+      "de": "vincent.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 17 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M38",
+      "date": "2026-11-11",
+      "de": "david.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. David"
+    },
+    {
+      "id": "M39",
+      "date": "2026-10-09",
+      "de": "david.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 25 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M40",
+      "date": "2026-10-12",
+      "de": "vincent.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Vincent"
+    },
+    {
+      "id": "M41",
+      "date": "2026-11-03",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "906, rue Principale – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Nguyen sur le 906, rue Principale, Longueuil a été acceptée au prix de 600 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M42",
+      "date": "2026-10-10",
+      "de": "karim.bergeron@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karim"
+    },
+    {
+      "id": "M43",
+      "date": "2026-10-10",
+      "de": "hugo.bouchard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Hugo"
+    },
+    {
+      "id": "M44",
+      "date": "2026-10-21",
+      "de": "hugo.bouchard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 31 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M45",
+      "date": "2026-10-30",
+      "de": "julie.bouchard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M46",
+      "date": "2026-10-18",
+      "de": "gabriel.thibault@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Gabriel"
+    },
+    {
+      "id": "M47",
+      "date": "2026-11-20",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "334, rue Racine – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Thibault sur le 334, rue Racine, Laval a été acceptée au prix de 372 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M48",
+      "date": "2026-10-30",
+      "de": "francis.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Francis"
+    },
+    {
+      "id": "M49",
+      "date": "2026-11-04",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1348, rue de la Gare – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Nguyen sur le 1348, rue de la Gare, Terrebonne a été acceptée au prix de 276 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M50",
+      "date": "2026-10-26",
+      "de": "genevieve.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Geneviève"
+    },
+    {
+      "id": "M51",
+      "date": "2026-11-03",
+      "de": "nicolas.leclerc@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Nicolas"
+    },
+    {
+      "id": "M52",
+      "date": "2026-11-06",
+      "de": "nicolas.leclerc@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 13 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M53",
+      "date": "2026-11-11",
+      "de": "isabelle.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Isabelle"
+    },
+    {
+      "id": "M54",
+      "date": "2026-10-31",
+      "de": "isabelle.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 21 400 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M55",
+      "date": "2026-11-11",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1012, rue des Ormes – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Nguyen sur le 1012, rue des Ormes, Montréal a été acceptée au prix de 260 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M56",
+      "date": "2026-11-13",
+      "de": "julie.boucher81@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M57",
+      "date": "2026-11-05",
+      "de": "amelie.levesque@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Amélie"
+    },
+    {
+      "id": "M58",
+      "date": "2026-10-02",
+      "de": "karine.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karine"
+    },
+    {
+      "id": "M59",
+      "date": "2026-11-07",
+      "de": "jonathan.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Jonathan"
+    },
+    {
+      "id": "M60",
+      "date": "2026-10-15",
+      "de": "gabriel.gauthier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Gabriel"
+    },
+    {
+      "id": "M61",
+      "date": "2026-10-09",
+      "de": "gabriel.gauthier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 22 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M62",
+      "date": "2026-11-05",
+      "de": "guillaume.rousseau@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Guillaume"
+    },
+    {
+      "id": "M63",
+      "date": "2026-10-27",
+      "de": "guillaume.rousseau@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 19 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M64",
+      "date": "2026-10-28",
+      "de": "antoine.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Antoine"
+    },
+    {
+      "id": "M65",
+      "date": "2026-11-01",
+      "de": "maxime.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Maxime"
+    },
+    {
+      "id": "M66",
+      "date": "2026-10-12",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2125, rue Saint-Denis – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Fortin sur le 2125, rue Saint-Denis, Drummondville a été acceptée au prix de 351 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M67",
+      "date": "2026-10-07",
+      "de": "audrey.ouellet@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Audrey"
+    },
+    {
+      "id": "M68",
+      "date": "2026-11-08",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "96, rue des Bouleaux – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Ouellet sur le 96, rue des Bouleaux, Laval a été acceptée au prix de 560 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M69",
+      "date": "2026-10-29",
+      "de": "chloe.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Chloé"
+    },
+    {
+      "id": "M70",
+      "date": "2026-10-20",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2378, rue de la Gare – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Lavoie sur le 2378, rue de la Gare, Laval a été acceptée au prix de 271 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M71",
+      "date": "2026-11-20",
+      "de": "rosalie.paquette@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Rosalie"
+    },
+    {
+      "id": "M72",
+      "date": "2026-10-07",
+      "de": "catherine.carrier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Catherine"
+    },
+    {
+      "id": "M73",
+      "date": "2026-10-27",
+      "de": "catherine.carrier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 37 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M74",
+      "date": "2026-10-07",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1367, rue du Collège – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Carrier sur le 1367, rue du Collège, Laval a été acceptée au prix de 483 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M75",
+      "date": "2026-11-06",
+      "de": "hugo.fournier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Hugo"
+    },
+    {
+      "id": "M76",
+      "date": "2026-11-06",
+      "de": "gabriel.ouellet@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Gabriel"
+    },
+    {
+      "id": "M77",
+      "date": "2026-10-13",
+      "de": "guillaume.cloutier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Guillaume"
+    },
+    {
+      "id": "M78",
+      "date": "2026-10-04",
+      "de": "rosalie.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Rosalie"
+    },
+    {
+      "id": "M79",
+      "date": "2026-11-10",
+      "de": "chloe.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Chloé"
+    },
+    {
+      "id": "M80",
+      "date": "2026-10-22",
+      "de": "chloe.morin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 30 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M81",
+      "date": "2026-10-28",
+      "de": "antoine.martel@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Antoine"
+    },
+    {
+      "id": "M82",
+      "date": "2026-11-11",
+      "de": "antoine.martel@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 17 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M83",
+      "date": "2026-11-04",
+      "de": "gabriel.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Gabriel"
+    },
+    {
+      "id": "M84",
+      "date": "2026-11-19",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2644, boulevard des Laurentides – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Gagnon sur le 2644, boulevard des Laurentides, Lévis a été acceptée au prix de 495 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M85",
+      "date": "2026-11-14",
+      "de": "vincent.beaulieu@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Vincent"
+    },
+    {
+      "id": "M86",
+      "date": "2026-10-05",
+      "de": "vincent.beaulieu@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 35 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M87",
+      "date": "2026-10-12",
+      "de": "camille.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Camille"
+    },
+    {
+      "id": "M88",
+      "date": "2026-10-06",
+      "de": "camille.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 22 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M89",
+      "date": "2026-10-29",
+      "de": "mathieu.thibault@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mathieu"
+    },
+    {
+      "id": "M90",
+      "date": "2026-10-04",
+      "de": "noemie.martel@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Noémie"
+    },
+    {
+      "id": "M91",
+      "date": "2026-10-20",
+      "de": "noemie.martel@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 37 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M92",
+      "date": "2026-10-22",
+      "de": "mathieu.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mathieu"
+    },
+    {
+      "id": "M93",
+      "date": "2026-11-01",
+      "de": "mathieu.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 26 100 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M94",
+      "date": "2026-10-17",
+      "de": "karim.pelletier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karim"
+    },
+    {
+      "id": "M95",
+      "date": "2026-11-16",
+      "de": "audrey.cloutier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Audrey"
+    },
+    {
+      "id": "M96",
+      "date": "2026-11-15",
+      "de": "audrey.cloutier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 38 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M97",
+      "date": "2026-10-02",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1308, rue des Bouleaux – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Cloutier sur le 1308, rue des Bouleaux, Blainville a été acceptée au prix de 371 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M98",
+      "date": "2026-11-07",
+      "de": "karine.pelletier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karine"
+    },
+    {
+      "id": "M99",
+      "date": "2026-10-17",
+      "de": "melanie.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mélanie"
+    },
+    {
+      "id": "M100",
+      "date": "2026-10-09",
+      "de": "melanie.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 17 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M101",
+      "date": "2026-10-03",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2831, avenue Cartier – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Nguyen sur le 2831, avenue Cartier, Laval a été acceptée au prix de 655 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M102",
+      "date": "2026-10-21",
+      "de": "annie.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Annie"
+    },
+    {
+      "id": "M103",
+      "date": "2026-10-14",
+      "de": "annie.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 18 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M104",
+      "date": "2026-10-13",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "302, rue Champlain – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Fortin sur le 302, rue Champlain, Trois-Rivières a été acceptée au prix de 259 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M105",
+      "date": "2026-11-02",
+      "de": "olivier.belanger@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Olivier"
+    },
+    {
+      "id": "M106",
+      "date": "2026-11-13",
+      "de": "samuel.poirier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Samuel"
+    },
+    {
+      "id": "M107",
+      "date": "2026-10-24",
+      "de": "lea.lefebvre@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Léa"
+    },
+    {
+      "id": "M108",
+      "date": "2026-10-04",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2584, rue Champlain – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Lefebvre sur le 2584, rue Champlain, Saint-Jérôme a été acceptée au prix de 446 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M109",
+      "date": "2026-10-25",
+      "de": "audrey.leblanc@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Audrey"
+    },
+    {
+      "id": "M110",
+      "date": "2026-10-01",
+      "de": "josiane.lemieux@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Josiane"
+    },
+    {
+      "id": "M111",
+      "date": "2026-11-19",
+      "de": "josiane.lemieux@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 10 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M112",
+      "date": "2026-10-27",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2249, rue Principale – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Lemieux sur le 2249, rue Principale, Longueuil a été acceptée au prix de 274 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M113",
+      "date": "2026-10-25",
+      "de": "isabelle.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Isabelle"
+    },
+    {
+      "id": "M114",
+      "date": "2026-10-09",
+      "de": "chloe.diallo@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Chloé"
+    },
+    {
+      "id": "M115",
+      "date": "2026-10-19",
+      "de": "karine.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karine"
+    },
+    {
+      "id": "M116",
+      "date": "2026-10-22",
+      "de": "karine.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 11 800 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M117",
+      "date": "2026-10-18",
+      "de": "etienne.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Étienne"
+    },
+    {
+      "id": "M118",
+      "date": "2026-11-03",
+      "de": "etienne.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 32 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M119",
+      "date": "2026-10-24",
+      "de": "mathieu.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mathieu"
+    },
+    {
+      "id": "M120",
+      "date": "2026-10-23",
+      "de": "mathieu.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 13 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M121",
+      "date": "2026-10-20",
+      "de": "karim.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Karim"
+    },
+    {
+      "id": "M122",
+      "date": "2026-11-18",
+      "de": "audrey.bergeron@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Audrey"
+    },
+    {
+      "id": "M123",
+      "date": "2026-10-20",
+      "de": "chloe.gauthier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Chloé"
+    },
+    {
+      "id": "M124",
+      "date": "2026-11-11",
+      "de": "emilie.nguyen@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Émilie"
+    },
+    {
+      "id": "M125",
+      "date": "2026-11-01",
+      "de": "chloe.rousseau@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Chloé"
+    },
+    {
+      "id": "M126",
+      "date": "2026-11-06",
+      "de": "vincent.fournier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Vincent"
+    },
+    {
+      "id": "M127",
+      "date": "2026-11-01",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2060, rue de la Gare – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Fournier sur le 2060, rue de la Gare, Québec a été acceptée au prix de 290 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M128",
+      "date": "2026-11-03",
+      "de": "annie.beaulieu@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Annie"
+    },
+    {
+      "id": "M129",
+      "date": "2026-10-08",
+      "de": "olivier.gagnon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Olivier"
+    },
+    {
+      "id": "M130",
+      "date": "2026-11-19",
+      "de": "hugo.belanger@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Hugo"
+    },
+    {
+      "id": "M131",
+      "date": "2026-10-08",
+      "de": "lea.levesque@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Léa"
+    },
+    {
+      "id": "M132",
+      "date": "2026-11-16",
+      "de": "emilie.benali@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Émilie"
+    },
+    {
+      "id": "M133",
+      "date": "2026-10-21",
+      "de": "melanie.lapointe@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mélanie"
+    },
+    {
+      "id": "M134",
+      "date": "2026-10-06",
+      "de": "melanie.lapointe@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 21 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M135",
+      "date": "2026-11-20",
+      "de": "emilie.caron@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Émilie"
+    },
+    {
+      "id": "M136",
+      "date": "2026-11-07",
+      "de": "emilie.caron@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 20 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M137",
+      "date": "2026-10-03",
+      "de": "louis.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Louis"
+    },
+    {
+      "id": "M138",
+      "date": "2026-11-17",
+      "de": "louis.fortin@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 17 800 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M139",
+      "date": "2026-11-10",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "967, rue Wellington – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Fortin sur le 967, rue Wellington, Sherbrooke a été acceptée au prix de 207 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M140",
+      "date": "2026-10-31",
+      "de": "gabriel.bergeron@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Gabriel"
+    },
+    {
+      "id": "M141",
+      "date": "2026-11-14",
+      "de": "maude.levesque@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Maude"
+    },
+    {
+      "id": "M142",
+      "date": "2026-10-29",
+      "de": "isabelle.lapointe@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Isabelle"
+    },
+    {
+      "id": "M143",
+      "date": "2026-10-03",
+      "de": "isabelle.lapointe@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 25 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M144",
+      "date": "2026-11-17",
+      "de": "emilie.mercier@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Émilie"
+    },
+    {
+      "id": "M145",
+      "date": "2026-11-10",
+      "de": "noemie.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Noémie"
+    },
+    {
+      "id": "M146",
+      "date": "2026-10-14",
+      "de": "audrey.lefebvre@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Audrey"
+    },
+    {
+      "id": "M147",
+      "date": "2026-10-07",
+      "de": "audrey.lefebvre@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 15 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M148",
+      "date": "2026-11-02",
+      "de": "s.lavoie@immobilier-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "1262, rue de la Gare – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Lefebvre sur le 1262, rue de la Gare, Granby a été acceptée au prix de 458 000 $. La prise de possession est prévue au début de l'année. Sophie Lavoie, courtier immobilier"
+    },
+    {
+      "id": "M149",
+      "date": "2026-10-27",
+      "de": "vincent.levesque@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Vincent"
+    },
+    {
+      "id": "M150",
+      "date": "2026-11-02",
+      "de": "emilie.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Émilie"
+    },
+    {
+      "id": "M151",
+      "date": "2026-10-02",
+      "de": "l.ferreira@proprietes-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2457, rue des Bouleaux – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de Mme Gagné sur le 2457, rue des Bouleaux, Trois-Rivières a été acceptée au prix de 283 000 $. La prise de possession est prévue au début de l'année. Linda Ferreira, courtier immobilier"
+    },
+    {
+      "id": "M152",
+      "date": "2026-10-20",
+      "de": "guillaume.diallo@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Guillaume"
+    },
+    {
+      "id": "M153",
+      "date": "2026-11-08",
+      "de": "guillaume.diallo@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 16 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M154",
+      "date": "2026-11-18",
+      "de": "melanie.dube@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Mélanie"
+    },
+    {
+      "id": "M155",
+      "date": "2026-10-11",
+      "de": "maxime.lapointe@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Maxime"
+    },
+    {
+      "id": "M156",
+      "date": "2026-10-02",
+      "de": "julie.girard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M157",
+      "date": "2026-11-02",
+      "de": "julie.girard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 15 800 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M158",
+      "date": "2026-10-07",
+      "de": "genevieve.belanger@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Geneviève"
+    },
+    {
+      "id": "M159",
+      "date": "2026-10-05",
+      "de": "valerie.gagne@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Valérie"
+    },
+    {
+      "id": "M160",
+      "date": "2026-10-10",
+      "de": "maxime.girard@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Maxime"
+    },
+    {
+      "id": "M161",
+      "date": "2026-10-14",
+      "de": "julie.haddad@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Julie"
+    },
+    {
+      "id": "M162",
+      "date": "2026-11-20",
+      "de": "julie.haddad@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 15 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M163",
+      "date": "2026-11-20",
+      "de": "philippe.vachon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Philippe"
+    },
+    {
+      "id": "M164",
+      "date": "2026-10-21",
+      "de": "philippe.vachon@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Précision sur ma mise de fonds",
+      "corps": "Bonjour, je voulais préciser que 17 000 $ de ma mise de fonds viennent d'un don de mes parents. Le reste vient de mes économies."
+    },
+    {
+      "id": "M165",
+      "date": "2026-11-10",
+      "de": "olivier.lavoie@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Documents pour ma demande",
+      "corps": "Bonjour, voici les documents demandés pour ma demande hypothécaire. N'hésitez pas si vous avez besoin d'autre chose. Olivier"
+    },
+    {
+      "id": "M166",
+      "date": "2026-10-03",
+      "de": "ma.roy@courtage-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "2318, avenue Cartier – promesse d'achat acceptée",
+      "corps": "Bonjour, je vous confirme que la promesse d'achat de M. Lavoie sur le 2318, avenue Cartier, Trois-Rivières a été acceptée au prix de 221 000 $. La prise de possession est prévue au début de l'année. Marc-André Roy, courtier immobilier"
+    },
+    {
+      "id": "M167",
+      "date": "2026-11-25",
+      "de": "david.gagnon287@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle David Gagnon. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M168",
+      "date": "2026-10-05",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M169",
+      "date": "2026-10-08",
+      "de": "valerie.gagne900@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Valérie Gagné. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M170",
+      "date": "2026-10-23",
+      "de": "etienne.thibault371@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Étienne Thibault ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M171",
+      "date": "2026-11-10",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M172",
+      "date": "2026-11-01",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M173",
+      "date": "2026-10-18",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue",
+      "corps": "Inscrivez-vous à nos formations : conformité, cybersécurité et qualification."
+    },
+    {
+      "id": "M174",
+      "date": "2026-11-07",
+      "de": "gabriel.lapointe324@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Gabriel Lapointe. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M175",
+      "date": "2026-10-20",
+      "de": "lea.lavoie753@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Léa Lavoie. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M176",
+      "date": "2026-11-01",
+      "de": "valerie.desjardins705@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Valérie Desjardins. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M177",
+      "date": "2026-10-31",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M178",
+      "date": "2026-10-03",
+      "de": "antoine.gagnon771@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Antoine Gagnon. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M179",
+      "date": "2026-11-16",
+      "de": "catherine.ouellet884@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Catherine Ouellet ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M180",
+      "date": "2026-11-13",
+      "de": "louis.desjardins123@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Louis Desjardins ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M181",
+      "date": "2026-10-07",
+      "de": "emilie.cloutier166@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Émilie Cloutier. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M182",
+      "date": "2026-10-03",
+      "de": "mathieu.fortin247@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Mathieu Fortin. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M183",
+      "date": "2026-10-26",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M184",
+      "date": "2026-10-03",
+      "de": "julie.morin306@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Julie Morin ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M185",
+      "date": "2026-10-09",
+      "de": "nadia.beaulieu201@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Nadia Beaulieu ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M186",
+      "date": "2026-11-23",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M187",
+      "date": "2026-10-22",
+      "de": "lea.ouellet336@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Léa Ouellet ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M188",
+      "date": "2026-10-04",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M189",
+      "date": "2026-10-02",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M190",
+      "date": "2026-11-01",
+      "de": "mathieu.nguyen330@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Mathieu Nguyen. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M191",
+      "date": "2026-10-08",
+      "de": "julie.girard834@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Julie Girard. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M192",
+      "date": "2026-11-01",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue",
+      "corps": "Inscrivez-vous à nos formations : conformité, cybersécurité et qualification."
+    },
+    {
+      "id": "M193",
+      "date": "2026-10-09",
+      "de": "julie.thibault198@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Julie Thibault ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M194",
+      "date": "2026-10-20",
+      "de": "david.fortin272@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle David Fortin. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M195",
+      "date": "2026-11-25",
+      "de": "philippe.beaulieu390@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Philippe Beaulieu. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M196",
+      "date": "2026-11-15",
+      "de": "maxime.benali244@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est Maxime Benali. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M197",
+      "date": "2026-11-20",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M198",
+      "date": "2026-11-06",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue",
+      "corps": "Inscrivez-vous à nos formations : conformité, cybersécurité et qualification."
+    },
+    {
+      "id": "M199",
+      "date": "2026-11-16",
+      "de": "noemie.benali537@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Noémie Benali ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M200",
+      "date": "2026-11-03",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M201",
+      "date": "2026-11-10",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M202",
+      "date": "2026-10-25",
+      "de": "taux@preteur-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Grille de taux de la semaine",
+      "corps": "Bonjour à nos partenaires courtiers, voici la grille de taux en vigueur cette semaine."
+    },
+    {
+      "id": "M203",
+      "date": "2026-11-23",
+      "de": "audrey.vachon318@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Audrey Vachon. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M204",
+      "date": "2026-11-10",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M205",
+      "date": "2026-11-12",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M206",
+      "date": "2026-11-10",
+      "de": "philippe.lemieux696@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Demande d'information",
+      "corps": "Bonjour, Philippe Lemieux ici. Je songe à acheter un premier condo l'an prochain. Quelles sont les étapes ?"
+    },
+    {
+      "id": "M207",
+      "date": "2026-10-28",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    },
+    {
+      "id": "M208",
+      "date": "2026-10-08",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue",
+      "corps": "Inscrivez-vous à nos formations : conformité, cybersécurité et qualification."
+    },
+    {
+      "id": "M209",
+      "date": "2026-11-23",
+      "de": "david.benali231@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Refinancement",
+      "corps": "Bonjour, c'est David Benali. J'aimerais refinancer pour des rénovations. Êtes-vous disponible cette semaine ?"
+    },
+    {
+      "id": "M210",
+      "date": "2026-10-21",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M211",
+      "date": "2026-10-03",
+      "de": "emilie.lefebvre713@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Émilie Lefebvre. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M212",
+      "date": "2026-10-19",
+      "de": "maude.gauthier138@exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Renouvellement de mon hypothèque",
+      "corps": "Bonjour, je m'appelle Maude Gauthier. Mon hypothèque arrive à échéance au printemps, pouvez-vous m'aider ?"
+    },
+    {
+      "id": "M213",
+      "date": "2026-10-22",
+      "de": "infolettre@association-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Infolettre – formation continue",
+      "corps": "Inscrivez-vous à nos formations : conformité, cybersécurité et qualification."
+    },
+    {
+      "id": "M214",
+      "date": "2026-10-22",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M215",
+      "date": "2026-10-29",
+      "de": "evenements@chambre-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Cocktail réseautage de décembre",
+      "corps": "Joignez-vous à nous pour le cocktail annuel des professionnels de l'immobilier."
+    },
+    {
+      "id": "M216",
+      "date": "2026-10-18",
+      "de": "soutien@logiciel-exemple.ca",
+      "a": "conseiller@courtier-exemple.ca",
+      "objet": "Maintenance planifiée",
+      "corps": "Une maintenance de la plateforme est prévue dimanche de 2 h à 4 h."
+    }
+  ]
+}

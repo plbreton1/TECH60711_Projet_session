@@ -1,0 +1,31 @@
+{
+  "dossier": "D-003",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Marge de crédit (~5 300 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 159 000 $ au formulaire, 151 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares"
+  ],
+  "courriels_pertinents": [
+    "M10",
+    "M11"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix",
+      "dette"
+    ],
+    "graine_dossier": 3
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "dossier": "D-027",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 264 000 $ au formulaire, 276 000 $ selon la promesse acceptée"
+    },
+    {
+      "id": "E2",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "propriete_particuliere"
+  ],
+  "courriels_pertinents": [
+    "M48",
+    "M49"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "prix"
+    ],
+    "graine_dossier": 27
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "dossier": "D-004",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 30 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "manquant",
+      "champ": "document:avis_de_cotisation",
+      "description": "Un seul avis de cotisation pour un travailleur autonome (deux années requises)"
+    }
+  ],
+  "points_attention": [
+    "provenance_mise_de_fonds",
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M12",
+    "M13"
+  ],
+  "_genere": {
+    "ecarts": [
+      "don",
+      "avis_manquant"
+    ],
+    "graine_dossier": 4
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "dossier": "D-056",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "mise_de_fonds",
+      "description": "Don familial de 38 000 $ non déclaré au formulaire"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_de_don",
+      "description": "Lettre de don absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Groupe Cèdre (fictif)), en probation"
+    },
+    {
+      "id": "E4",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E5",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 101 000 $ au formulaire, environ 111 000 $ selon l'appel"
+    },
+    {
+      "id": "E6",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 379 000 $ au formulaire, 371 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [
+    "provenance_mise_de_fonds",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M95",
+    "M96",
+    "M97"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix",
+      "emploi",
+      "don",
+      "revenu"
+    ],
+    "graine_dossier": 56
+  }
+}

@@ -9,10 +9,11 @@ import os
 from noyau import charger_config
 
 
-def appeler_llm(messages: list, dossier: dict) -> dict:
+def appeler_llm(messages: list, dossier: dict, fictif=None) -> dict:
+    """fictif : fonction qui produit la réponse fixe du mode fictif (par défaut, celle de l'analyse)."""
     mode = os.getenv("LLM_MODE", "openai").lower()
     if mode == "fictif":
-        return reponse_fictive(dossier)
+        return (fictif or reponse_fictive)(dossier)
     from openai import OpenAI  # importé ici pour que le mode fictif fonctionne sans le paquet
 
     modele = os.getenv("OPENAI_MODEL")
@@ -23,7 +24,10 @@ def appeler_llm(messages: list, dossier: dict) -> dict:
         messages=messages,
         response_format={"type": "json_object"},
     )
-    return json.loads(reponse.choices[0].message.content)
+    resultat = json.loads(reponse.choices[0].message.content)
+    if reponse.usage:  # pour estimer les coûts réels
+        resultat["_jetons"] = {"entree": reponse.usage.prompt_tokens, "sortie": reponse.usage.completion_tokens}
+    return resultat
 
 
 def reponse_fictive(dossier: dict) -> dict:
@@ -45,3 +49,11 @@ def reponse_fictive(dossier: dict) -> dict:
         "resume": {"texte": "[mode fictif] Résumé du dossier pour le souscripteur.", "sources": ["F:emprunteur.nom", "P:montant_demande"]},
         "note": note,
     }
+
+
+def releve_fictif(boite: list, dossier: dict) -> dict:
+    """Relevé fixe : garde les courriels venant de l'adresse de l'emprunteur. Ne démontre PAS le tri par le sens."""
+    adresse = dossier["formulaire"]["emprunteur"].get("courriel", "")
+    return {"courriels": [{"id": c["id"], "raison": "[mode fictif] Courriel de l'emprunteur.",
+                           "faits": [{"texte": f"[mode fictif] Fait tiré de « {c['objet']} ».", "statut": "nouveau", "cotes": []}]}
+                          for c in boite if c["de"] == adresse]}

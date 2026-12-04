@@ -1,0 +1,89 @@
+{
+  "id": "D-081",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Mélanie Lapointe",
+      "date_naissance": "1976-08-26",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 0,
+      "courriel": "melanie.lapointe@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Centre de services scolaire des Rivières (fictif)",
+      "poste": "Enseignante",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2022-11"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 58000
+    },
+    "propriete": {
+      "adresse": "2935, avenue Cartier, Saguenay",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 151000
+    },
+    "mise_de_fonds": {
+      "montant": 30200,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 470,
+        "solde": 9000
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 120800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Saguenay."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Centre de services scolaire des Rivières (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 2935, avenue Cartier, Saguenay"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Nota Bene – KPI</title>
+<style>
+ body{font-family:"IBM Plex Sans",Arial,sans-serif;background:#F7F5F0;color:#0B2440;margin:0;padding:32px;}
+ h1{font-family:Lora,Georgia,serif;font-size:30px;margin:0 0 4px} .sous{color:#5A6573;margin:0 0 24px}
+ .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+ .tuile{background:#fff;border:1px solid #E6DCC6;border-radius:12px;padding:14px 16px;border-top:3px solid #C29545}
+ .tuile .lib{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5A6573}
+ .tuile .val{font-size:30px;font-weight:600;margin:4px 0;font-variant-numeric:tabular-nums}
+ .tuile .det{font-size:12px;color:#5A6573}
+ table{border-collapse:collapse;background:#fff;border:1px solid #E6DCC6;border-radius:12px;min-width:520px}
+ td,th{padding:8px 14px;border-bottom:1px solid #EEEAE2;text-align:left} th{font-size:12px;color:#5A6573;text-transform:uppercase}
+ .note{background:#FBF1E3;border:1px solid #E6DCC6;border-radius:12px;padding:12px 16px;max-width:900px;font-size:14px}
+</style></head><body>
+<h1>Nota Bene · indicateurs</h1>
+<p class="sous">101 dossiers synthétiques analysés · courriels : 100 % des courriels pertinents retenus, 93 % de tri juste · 14 des 14 dossiers sans écart ont reçu au moins une alerte</p>
+<div class="grille"><div class="tuile"><div class="lib">Écarts relevés par dossier</div><div class="val">3,1</div><div class="det">311 au total, sur 101 dossiers</div></div><div class="tuile"><div class="lib">Écarts cachés retrouvés</div><div class="val">97 %</div><div class="det">245 sur 252</div></div><div class="tuile"><div class="lib">Signalements justes</div><div class="val">68 %</div><div class="det">1,0 fausse alerte par dossier en moyenne</div></div><div class="tuile"><div class="lib">Vus hors de BOSS</div><div class="val">96 %</div><div class="det">des écarts justes viennent d'un appel ou d'un courriel</div></div><div class="tuile"><div class="lib">Éléments non sourcés</div><div class="val">0</div><div class="det">cible : 0 (aucune information inventée)</div></div><div class="tuile"><div class="lib">Temps économisé par dossier</div><div class="val">44 min</div><div class="det">estimation, selon les hypothèses ci-dessous</div></div><div class="tuile"><div class="lib">Délai évité par dossier</div><div class="val">2,1 j</div><div class="det">allers-retours avec le souscripteur évités</div></div><div class="tuile"><div class="lib">Coût par dossier</div><div class="val">0,015 $</div><div class="det">durée moyenne 71 s</div></div></div>
+<h2>Écarts cachés retrouvés, par catégorie</h2>
+<table><tr><th>Catégorie</th><th>Cachés</th><th>Retrouvés</th><th>Taux</th></tr><tr><td>Mise de fonds</td><td>66</td><td>64</td><td>97 %</td></tr><tr><td>Propriété</td><td>60</td><td>60</td><td>100 %</td></tr><tr><td>Emploi</td><td>54</td><td>54</td><td>100 %</td></tr><tr><td>Dettes</td><td>37</td><td>37</td><td>100 %</td></tr><tr><td>Revenus</td><td>35</td><td>30</td><td>86 %</td></tr></table>
+<h2>Comment le temps est estimé</h2>
+<div class="note"><p>Temps économisé par dossier = (rédaction manuelle − relecture du brouillon) + écarts justes relevés × minutes par aller-retour évité.
+Soit 13 min de rédaction + 31 min d'allers-retours évités,
+environ 11,0 h par conseiller et par mois à 15 dossiers.</p>
+<p><b>Hypothèses de l'équipe, à valider auprès de conseillers et de souscripteurs</b> (mesures/hypotheses.json) :</p><ul><li>minutes redaction note manuelle : <b>20</b></li><li>minutes relecture brouillon : <b>7</b></li><li>minutes par aller retour evite : <b>15</b></li><li>jours de delai par aller retour : <b>1</b></li><li>prix jetons entree par million : <b>0.25</b></li><li>prix jetons sortie par million : <b>2.0</b></li><li>dossiers par conseiller par mois : <b>15</b></li></ul>
+<p>On suppose que chaque écart juste relevé avant la transmission évite un aller-retour : c'est une borne haute. Les données sont synthétiques et générées par gabarits : les résultats sont probablement optimistes.</p></div>
+</body></html>

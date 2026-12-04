@@ -1,0 +1,4 @@
+Le mot-symbole « Nota Bene » est dessiné avec la police Lora (graisse 700),
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic),
+distribuée sous la SIL Open Font License, version 1.1 (https://scripts.sil.org/OFL).
+Les lettres sont vectorisées dans les fichiers SVG et PNG : aucune police n'est à installer.

@@ -1,0 +1,89 @@
+{
+  "id": "D-018",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Francis Morin",
+      "date_naissance": "1990-06-06",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "francis.morin@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Centre de services scolaire des Rivières (fictif)",
+      "poste": "Enseignant",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2016-05"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 111000
+    },
+    "propriete": {
+      "adresse": "2723, rue King, Saguenay",
+      "type": "Condominium",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 288000
+    },
+    "mise_de_fonds": {
+      "montant": 43200,
+      "provenance": "REER (Régime d'accession à la propriété)"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 710,
+        "solde": 31200
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 244800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-26",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Saguenay."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Centre de services scolaire des Rivières (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 2723, rue King, Saguenay"
+    },
+    {
+      "id": "D5",
+      "type": "releve_reer",
+      "date": "2026-10-05",
+      "description": "Relevé REER et formulaire de retrait du RAP (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

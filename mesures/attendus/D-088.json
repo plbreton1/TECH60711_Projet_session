@@ -1,0 +1,29 @@
+{
+  "dossier": "D-088",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Groupe Cèdre (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    }
+  ],
+  "points_attention": [
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M145"
+  ],
+  "_genere": {
+    "ecarts": [
+      "emploi"
+    ],
+    "graine_dossier": 88
+  }
+}

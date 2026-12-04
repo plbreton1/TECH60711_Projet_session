@@ -1,0 +1,23 @@
+{
+  "dossier": "D-044",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 60 000 $ au formulaire, environ 51 000 $ selon l'appel"
+    }
+  ],
+  "points_attention": [
+    "type_revenu"
+  ],
+  "courriels_pertinents": [
+    "M76"
+  ],
+  "_genere": {
+    "ecarts": [
+      "revenu"
+    ],
+    "graine_dossier": 44
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "dossier": "D-019",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "emploi",
+      "description": "Nouvel employeur annoncé à l'appel (Studio Prisme (fictif)), en probation"
+    },
+    {
+      "id": "E2",
+      "type": "manquant",
+      "champ": "document:lettre_emploi",
+      "description": "Lettre du nouvel employeur absente"
+    },
+    {
+      "id": "E3",
+      "type": "contradiction",
+      "champ": "passifs",
+      "description": "Prêt étudiant (~9 500 $) non déclaré au formulaire"
+    },
+    {
+      "id": "E4",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 244 000 $ au formulaire, 236 000 $ selon la promesse acceptée"
+    },
+    {
+      "id": "E5",
+      "type": "contexte",
+      "champ": "propriete",
+      "description": "Intention de louer une partie de la propriété, non déclarée (usage)"
+    }
+  ],
+  "points_attention": [
+    "passifs_non_declares",
+    "propriete_particuliere",
+    "stabilite_emploi"
+  ],
+  "courriels_pertinents": [
+    "M34",
+    "M35"
+  ],
+  "_genere": {
+    "ecarts": [
+      "locatif",
+      "prix",
+      "emploi",
+      "dette"
+    ],
+    "graine_dossier": 19
+  }
+}

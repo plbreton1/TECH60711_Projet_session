@@ -1,0 +1,89 @@
+{
+  "id": "D-062",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Léa Lefebvre",
+      "date_naissance": "1994-02-08",
+      "etat_civil": "Mariée",
+      "personnes_a_charge": 0,
+      "courriel": "lea.lefebvre@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Centre de services scolaire des Rivières (fictif)",
+      "poste": "Enseignante",
+      "type_revenu": "Salariée permanente",
+      "depuis": "2023-03"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 129000
+    },
+    "propriete": {
+      "adresse": "2584, rue Champlain, Saint-Jérôme",
+      "type": "Maison de ville",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 434000
+    },
+    "mise_de_fonds": {
+      "montant": 108500,
+      "provenance": "Vente d'une propriété"
+    },
+    "passifs": [
+      {
+        "type": "Prêt auto",
+        "paiement_mensuel": 270,
+        "solde": 20100
+      }
+    ],
+    "passifs_declaration": "Liste complète des dettes déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "5 ans fixe",
+    "amortissement_ans": 30,
+    "montant_demande": 325500
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-25",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. La cliente vise un achat à Saint-Jérôme."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Centre de services scolaire des Rivières (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 2584, rue Champlain, Saint-Jérôme"
+    },
+    {
+      "id": "D5",
+      "type": "acte_vente",
+      "date": "2026-10-05",
+      "description": "Acte de vente de la propriété actuelle et état de compte du notaire (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}

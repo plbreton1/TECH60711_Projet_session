@@ -1,0 +1,29 @@
+{
+  "dossier": "D-075",
+  "signalements": [
+    {
+      "id": "E1",
+      "type": "contradiction",
+      "champ": "revenus",
+      "description": "Revenu de 69 500 $ au formulaire, environ 80 000 $ selon l'appel"
+    },
+    {
+      "id": "E2",
+      "type": "contradiction",
+      "champ": "propriete",
+      "description": "Prix de 305 000 $ au formulaire, 290 000 $ selon la promesse acceptée"
+    }
+  ],
+  "points_attention": [],
+  "courriels_pertinents": [
+    "M126",
+    "M127"
+  ],
+  "_genere": {
+    "ecarts": [
+      "prix",
+      "revenu"
+    ],
+    "graine_dossier": 75
+  }
+}

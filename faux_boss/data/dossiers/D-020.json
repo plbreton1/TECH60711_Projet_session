@@ -1,0 +1,83 @@
+{
+  "id": "D-020",
+  "statut": "En préparation",
+  "conseiller": "Conseiller test",
+  "formulaire": {
+    "emprunteur": {
+      "nom": "Vincent Gagné",
+      "date_naissance": "1982-06-01",
+      "etat_civil": "Célibataire",
+      "personnes_a_charge": 2,
+      "courriel": "vincent.gagne@exemple.ca"
+    },
+    "emploi": {
+      "employeur": "Usinage Précis (fictif)",
+      "poste": "Technicien en génie mécanique",
+      "type_revenu": "Salarié permanent",
+      "depuis": "2019-08"
+    },
+    "revenus": {
+      "revenu_annuel_brut": 101000
+    },
+    "propriete": {
+      "adresse": "60, rue Principale, Sherbrooke",
+      "type": "Jumelé",
+      "usage": "Occupation par le propriétaire",
+      "prix_achat": 409000
+    },
+    "mise_de_fonds": {
+      "montant": 102200,
+      "provenance": "Épargnes personnelles"
+    },
+    "passifs": [],
+    "passifs_declaration": "Aucune dette déclarée par l'emprunteur"
+  },
+  "produit_demande": {
+    "type": "Prêt hypothécaire à l'achat",
+    "terme": "3 ans fixe",
+    "amortissement_ans": 25,
+    "montant_demande": 306800
+  },
+  "notes_anterieures": [
+    {
+      "id": "N1",
+      "date": "2026-09-28",
+      "auteur": "Conseiller test",
+      "texte": "Premier contact. Préqualification faite. Le client vise un achat à Sherbrooke."
+    }
+  ],
+  "documents_deposes": [
+    {
+      "id": "D1",
+      "type": "talon_de_paie",
+      "date": "2026-10-08",
+      "description": "Talon de paie récent"
+    },
+    {
+      "id": "D2",
+      "type": "avis_de_cotisation",
+      "date": "2026-05-01",
+      "description": "Avis de cotisation 2025"
+    },
+    {
+      "id": "D3",
+      "type": "lettre_emploi",
+      "date": "2026-09-30",
+      "description": "Lettre d'emploi de Usinage Précis (fictif), confirmant le poste, la date d'embauche et le salaire"
+    },
+    {
+      "id": "D4",
+      "type": "promesse_achat",
+      "date": "2026-09-25",
+      "description": "Promesse d'achat acceptée pour le 60, rue Principale, Sherbrooke"
+    },
+    {
+      "id": "D5",
+      "type": "releve_placement",
+      "date": "2026-10-05",
+      "description": "Relevé de compte d'épargne des 90 derniers jours (mise de fonds)"
+    }
+  ],
+  "courriels": [],
+  "transcriptions": []
+}
